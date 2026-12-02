@@ -1,0 +1,574 @@
+package com.sk.app.data.repo
+
+import android.content.Context
+import androidx.room.withTransaction
+import com.sk.app.data.db.SkDatabase
+import com.sk.app.data.db.entity.ProductAliasEntity
+import com.sk.app.data.db.entity.ProductCategoryEntity
+import com.sk.app.data.db.entity.ProductEntity
+import com.sk.app.data.db.entity.RecipeCategoryEntity
+import com.sk.app.data.db.entity.RecipeEntity
+import com.sk.app.data.db.entity.RecipeIngredientEntity
+import com.sk.app.data.db.entity.RecipeStepEntity
+import com.sk.app.data.db.entity.RecipeStepIngredientEntity
+import com.sk.app.data.db.entity.RecipeTimerEntity
+import com.sk.app.data.db.entity.ShoppingListEntity
+import com.sk.app.data.db.entity.ShoppingListItemEntity
+import com.sk.app.data.db.entity.ShoppingListRecipeEntity
+import com.sk.app.data.backup.BackupCategory
+import com.sk.app.data.backup.BackupIngredient
+import com.sk.app.data.backup.BackupManifest
+import com.sk.app.data.backup.BackupPayload
+import com.sk.app.data.backup.BackupProduct
+import com.sk.app.data.backup.BackupProductCategory
+import com.sk.app.data.backup.BackupRecipe
+import com.sk.app.data.backup.BackupSettings
+import com.sk.app.data.backup.BackupShoppingItem
+import com.sk.app.data.backup.BackupShoppingList
+import com.sk.app.data.backup.BackupStep
+import com.sk.app.data.backup.BackupTimer
+import com.sk.app.data.settings.AppSettings
+import com.sk.app.data.settings.RecipeSort
+import com.sk.app.data.settings.RecipeViewMode
+import com.sk.app.data.settings.ThemeMode
+import com.sk.app.domain.ProductMatcher
+import kotlinx.serialization.decodeFromString
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import java.io.File
+import java.io.InputStream
+import java.math.BigDecimal
+import java.util.zip.ZipEntry
+import java.util.zip.ZipInputStream
+import java.util.zip.ZipOutputStream
+
+/** Результат операции с резервной копией. */
+sealed interface BackupResult {
+    data class Success(val message: String, val file: File? = null) : BackupResult
+    data class Failure(val message: String) : BackupResult
+}
+
+class BackupRepository(
+    private val context: Context,
+    private val db: SkDatabase,
+    private val photoStorage: com.sk.app.data.PhotoStorage
+) {
+
+    private val json = Json {
+        prettyPrint = true
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
+
+    companion object {
+        const val FORMAT_VERSION = 1
+        const val MANIFEST_NAME = "manifest.json"
+        const val PAYLOAD_NAME = "data/payload.json"
+        const val PHOTOS_DIR = "photos/"
+    }
+
+    // ------------------------------------------------------------------ экспорт
+
+    /** Формирование полного содержимого для архива. */
+    suspend fun buildPayload(): BackupPayload {
+        val recipeDao = db.recipeDao()
+        val productDao = db.productDao()
+        val shoppingDao = db.shoppingDao()
+
+        val categories = recipeDao.recipeCategories().map {
+            BackupCategory(it.name, it.isCustom, it.sortOrder)
+        }
+        val productCategories = productDao.productCategories().map {
+            BackupProductCategory(it.name, it.isCustom)
+        }
+        val products = productDao.getAll().map { with ->
+            BackupProduct(
+                name = with.product.name,
+                categoryName = with.product.categoryId?.let { id ->
+                    productDao.productCategories().firstOrNull { it.id == id }?.name
+                },
+                manufacturer = with.product.manufacturer,
+                store = with.product.store,
+                packQuantity = with.product.packQuantity.toPlainString(),
+                packUnit = with.product.packUnit,
+                packPrice = with.product.packPrice?.toPlainString(),
+                currency = with.product.currency,
+                priceUpdatedAt = with.product.priceUpdatedAt,
+                notes = with.product.notes,
+                aliases = with.aliases.map { it.alias }
+            )
+        }
+
+        val recipes = mutableListOf<BackupRecipe>()
+        recipeDao.observeAll().let { _ -> Unit }
+        val allRecipes = recipeDao.getAllRecipes()
+        allRecipes.forEach { with ->
+            val links = recipeDao.stepLinks(with.recipe.id)
+            recipes += BackupRecipe(
+                name = with.recipe.name,
+                description = with.recipe.description,
+                categoryName = with.recipe.categoryId?.let { id ->
+                    recipeDao.recipeCategories().firstOrNull { it.id == id }?.name
+                },
+                photoFile = with.recipe.photoPath?.let { path -> File(path).name },
+                tags = with.recipe.tags,
+                difficulty = with.recipe.difficulty,
+                prepTimeMinutes = with.recipe.prepTimeMinutes,
+                cookTimeMinutes = with.recipe.cookTimeMinutes,
+                baseServings = with.recipe.baseServings,
+                actualServings = with.recipe.actualServings,
+                actualTotalCost = with.recipe.actualTotalCost?.toPlainString(),
+                tips = with.recipe.tips,
+                notes = with.recipe.notes,
+                isFavorite = with.recipe.isFavorite,
+                createdAt = with.recipe.createdAt,
+                updatedAt = with.recipe.updatedAt,
+                ingredients = with.ingredients.map { ing ->
+                    BackupIngredient(
+                        name = ing.name,
+                        quantity = ing.quantity.toPlainString(),
+                        unit = ing.unit,
+                        note = ing.note,
+                        isOptional = ing.isOptional,
+                        isToTaste = ing.isToTaste,
+                        productName = ing.productId?.let { pid ->
+                            productDao.getById(pid)?.product?.name
+                        },
+                        manualCost = ing.manualCost?.toPlainString(),
+                        customFactor = ing.customFactor?.toPlainString()
+                    )
+                },
+                steps = with.steps.map { step ->
+                    BackupStep(
+                        orderIndex = step.orderIndex,
+                        title = step.title,
+                        description = step.description,
+                        durationSeconds = step.durationSeconds,
+                        ingredientNames = links.filter { it.stepId == step.id }.mapNotNull { link ->
+                            with.ingredients.find { it.id == link.ingredientId }?.name
+                        },
+                        timers = recipeDao.timersOf(with.recipe.id).filter { it.stepId == step.id }.map {
+                            BackupTimer(it.name, it.durationSeconds, step.orderIndex)
+                        }
+                    )
+                }
+            )
+        }
+
+        val shoppingLists = mutableListOf<BackupShoppingList>()
+        shoppingDao.observeLists().let { _ -> Unit }
+        shoppingDao.getAllLists().forEach { list ->
+            val items = shoppingDao.itemsOf(list.id)
+            shoppingLists += BackupShoppingList(
+                name = list.name,
+                createdAt = list.createdAt,
+                updatedAt = list.updatedAt,
+                isArchived = list.isArchived,
+                isCompleted = list.isCompleted,
+                recipeNames = shoppingDao.listRecipesOf(list.id).mapNotNull { link ->
+                    recipeDao.getById(link.recipeId)?.recipe?.name
+                },
+                items = items.map { item ->
+                    BackupShoppingItem(
+                        name = item.name,
+                        productName = item.productId?.let { pid -> productDao.getById(pid)?.product?.name },
+                        quantityNeeded = item.quantityNeeded.toPlainString(),
+                        unit = item.unit,
+                        packQuantity = item.packQuantity?.toPlainString(),
+                        packUnit = item.packUnit,
+                        packPrice = item.packPrice?.toPlainString(),
+                        atHomeQuantity = item.atHomeQuantity.toPlainString(),
+                        isBought = item.isBought,
+                        actualPrice = item.actualPrice?.toPlainString(),
+                        note = item.note,
+                        categoryName = item.categoryId?.let { id ->
+                            productDao.productCategories().firstOrNull { it.id == id }?.name
+                        }
+                    )
+                }
+            )
+        }
+
+        val settings = contextSettings()
+
+        return BackupPayload(
+            categories = categories,
+            productCategories = productCategories,
+            products = products,
+            recipes = recipes,
+            shoppingLists = shoppingLists,
+            settings = settings
+        )
+    }
+
+    private suspend fun contextSettings(): BackupSettings {
+        val settings = com.sk.app.data.settings.SettingsRepository(context).snapshot()
+        return BackupSettings(
+            themeMode = settings.themeMode.name,
+            recipeViewMode = settings.recipeViewMode.name,
+            sortField = settings.sortField.name,
+            sortAscending = settings.sortAscending,
+            currency = settings.currency,
+            customCurrency = settings.customCurrency,
+            keepScreenOn = settings.keepScreenOn,
+            timerSound = settings.timerSound,
+            timerVibration = settings.timerVibration,
+            timerNotifications = settings.timerNotifications,
+            quickAddSmallSeconds = settings.quickAddSmallSeconds,
+            quickAddMediumSeconds = settings.quickAddMediumSeconds,
+            quickAddLargeSeconds = settings.quickAddLargeSeconds
+        )
+    }
+
+    /** Запись архива в файл. */
+    suspend fun exportTo(file: File): BackupResult = try {
+        val payload = buildPayload()
+        val manifest = BackupManifest(
+            format_version = FORMAT_VERSION,
+            app_version = "1.0.0",
+            schema_version = 1,
+            created_at = System.currentTimeMillis(),
+            counts = mapOf(
+                "recipes" to payload.recipes.size,
+                "products" to payload.products.size,
+                "recipe_categories" to payload.categories.size,
+                "shopping_lists" to payload.shoppingLists.size
+            ),
+            files = listOf(MANIFEST_NAME, PAYLOAD_NAME)
+        )
+
+        file.parentFile?.mkdirs()
+        ZipOutputStream(file.outputStream().buffered()).use { zip ->
+            zip.putNextEntry(ZipEntry(MANIFEST_NAME))
+            zip.write(json.encodeToString(BackupManifest.serializer(), manifest).toByteArray())
+            zip.closeEntry()
+
+            zip.putNextEntry(ZipEntry(PAYLOAD_NAME))
+            zip.write(json.encodeToString(BackupPayload.serializer(), payload).toByteArray())
+            zip.closeEntry()
+
+            payload.recipes.forEach { recipe ->
+                recipe.photoFile?.let { name ->
+                    val source = File(photoStorage.photoDirectory(), name)
+                    if (source.exists()) {
+                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
+                        source.inputStream().use { it.copyTo(zip) }
+                        zip.closeEntry()
+                    }
+                }
+            }
+        }
+        BackupResult.Success("Резервная копия создана: ${file.name}", file)
+    } catch (e: Exception) {
+        BackupResult.Failure("Не удалось создать резервную копию: ${e.message ?: "неизвестная ошибка"}")
+    }
+
+    /** Локальная автоматическая копия перед восстановлением. */
+    suspend fun createAutoBackup(): File? = try {
+        val dir = File(context.filesDir, "backups").apply { mkdirs() }
+        val file = File(dir, "auto_before_restore_${System.currentTimeMillis()}.skbackup")
+        val result = exportTo(file)
+        if (result is BackupResult.Success) file else null
+    } catch (_: Exception) {
+        null
+    }
+
+    // ------------------------------------------------------------------ импорт
+
+    /** Чтение и проверка архива без изменения данных. */
+    suspend fun inspect(file: File): BackupResult {
+        val parsed = readArchive(file)
+        return when (parsed) {
+            is ArchiveRead.Failure -> BackupResult.Failure(parsed.message)
+            is ArchiveRead.Ok -> BackupResult.Success(
+                "Архив корректен: рецептов ${parsed.payload.recipes.size}, продуктов ${parsed.payload.products.size}, " +
+                    "списков ${parsed.payload.shoppingLists.size}"
+            )
+        }
+    }
+
+    private sealed interface ArchiveRead {
+        data class Ok(val payload: BackupPayload, val photos: Map<String, ByteArray>) : ArchiveRead
+        data class Failure(val message: String) : ArchiveRead
+    }
+
+    private fun readArchive(file: File): ArchiveRead {
+        if (!file.exists()) return ArchiveRead.Failure("Файл резервной копии не найден.")
+        return try {
+            val entries = mutableMapOf<String, ByteArray>()
+            ZipInputStream(file.inputStream().buffered()).use { zip ->
+                var entry: ZipEntry? = zip.nextEntry
+                while (entry != null) {
+                    if (!entry.isDirectory) {
+                        entries[entry.name] = zip.readBytes()
+                    }
+                    zip.closeEntry()
+                    entry = zip.nextEntry
+                }
+            }
+
+            val manifestBytes = entries[MANIFEST_NAME]
+                ?: return ArchiveRead.Failure("В архиве отсутствует манифест ($MANIFEST_NAME).")
+            val manifest = runCatching {
+                json.decodeFromString(BackupManifest.serializer(), manifestBytes.toString(Charsets.UTF_8))
+            }.getOrElse { return ArchiveRead.Failure("Манифест повреждён: ${it.message}") }
+
+            if (manifest.format_version > FORMAT_VERSION) {
+                return ArchiveRead.Failure("Формат архива новее приложения (${manifest.format_version} > $FORMAT_VERSION).")
+            }
+
+            val payloadBytes = entries[PAYLOAD_NAME]
+                ?: return ArchiveRead.Failure("В архиве отсутствует файл данных ($PAYLOAD_NAME).")
+            val payload = runCatching {
+                json.decodeFromString(BackupPayload.serializer(), payloadBytes.toString(Charsets.UTF_8))
+            }.getOrElse { return ArchiveRead.Failure("Данные архива повреждены: ${it.message}") }
+
+            val missing = manifest.files.filter { !entries.containsKey(it) }
+            if (missing.isNotEmpty()) {
+                return ArchiveRead.Failure("В архиве отсутствуют файлы: ${missing.joinToString(", ")}.")
+            }
+
+            val photos = entries.filterKeys { it.startsWith(PHOTOS_DIR) }
+            ArchiveRead.Ok(payload, photos)
+        } catch (e: Exception) {
+            ArchiveRead.Failure("Не удалось прочитать архив: ${e.message ?: "повреждённый файл"}")
+        }
+    }
+
+    /**
+     * Восстановление данных из архива.
+     * Сначала создаётся локальная копия текущего состояния, затем данные заменяются транзакционно.
+     */
+    suspend fun importFrom(file: File): BackupResult {
+        val parsed = readArchive(file)
+        if (parsed is ArchiveRead.Failure) return BackupResult.Failure(parsed.message)
+        val ok = parsed as ArchiveRead.Ok
+
+        createAutoBackup()
+
+        return try {
+            db.withTransaction {
+                val recipeDao = db.recipeDao()
+                val productDao = db.productDao()
+                val shoppingDao = db.shoppingDao()
+
+                // Очистка пользовательских данных (таблицы каскадно чистят зависимые).
+                recipeDao.clearAll()
+                productDao.clearAll()
+                shoppingDao.clearAll()
+
+                // Категории
+                val recipeCategoryIds = mutableMapOf<String, Long>()
+                ok.payload.categories.forEach { category ->
+                    recipeCategoryIds[category.name] = recipeDao.insertRecipeCategory(
+                        RecipeCategoryEntity(
+                            name = category.name,
+                            isCustom = category.isCustom,
+                            sortOrder = category.sortOrder
+                        )
+                    )
+                }
+                val productCategoryIds = mutableMapOf<String, Long>()
+                ok.payload.productCategories.forEach { category ->
+                    productCategoryIds[category.name] = productDao.insertProductCategory(
+                        ProductCategoryEntity(name = category.name, isCustom = category.isCustom)
+                    )
+                }
+
+                // Продукты
+                val productIds = mutableMapOf<String, Long>()
+                ok.payload.products.forEach { product ->
+                    val id = productDao.insertProduct(
+                        ProductEntity(
+                            name = product.name,
+                            categoryId = product.categoryName?.let { productCategoryIds[it] },
+                            manufacturer = product.manufacturer,
+                            store = product.store,
+                            packQuantity = product.packQuantity.toBigDecimalOrZero(),
+                            packUnit = product.packUnit,
+                            packPrice = product.packPrice?.toBigDecimalOrNull(),
+                            currency = product.currency,
+                            priceUpdatedAt = product.priceUpdatedAt,
+                            notes = product.notes
+                        )
+                    )
+                    productIds[ProductMatcher.normalize(product.name)] = id
+                    if (product.aliases.isNotEmpty()) {
+                        productDao.insertAliases(
+                            product.aliases.map { ProductAliasEntity(productId = id, alias = it) }
+                        )
+                    }
+                }
+
+                // Рецепты
+                ok.payload.recipes.forEach { recipe ->
+                    val recipeId = recipeDao.insertRecipe(
+                        RecipeEntity(
+                            name = recipe.name,
+                            description = recipe.description,
+                            categoryId = recipe.categoryName?.let { recipeCategoryIds[it] },
+                            photoPath = recipe.photoFile?.let { name ->
+                                photoStorage.restorePhoto(name, ok.photos[name])
+                            },
+                            tags = recipe.tags,
+                            difficulty = recipe.difficulty,
+                            prepTimeMinutes = recipe.prepTimeMinutes,
+                            cookTimeMinutes = recipe.cookTimeMinutes,
+                            baseServings = recipe.baseServings,
+                            actualServings = recipe.actualServings,
+                            actualTotalCost = recipe.actualTotalCost?.toBigDecimalOrNull(),
+                            tips = recipe.tips,
+                            notes = recipe.notes,
+                            isFavorite = recipe.isFavorite,
+                            createdAt = recipe.createdAt,
+                            updatedAt = recipe.updatedAt
+                        )
+                    )
+
+                    val ingredientIds = mutableMapOf<String, Long>()
+                    recipe.ingredients.forEachIndexed { index, ingredient ->
+                        val id = recipeDao.insertIngredient(
+                            RecipeIngredientEntity(
+                                recipeId = recipeId,
+                                name = ingredient.name,
+                                quantity = ingredient.quantity.toBigDecimalOrZero(),
+                                unit = ingredient.unit,
+                                note = ingredient.note,
+                                isOptional = ingredient.isOptional,
+                                isToTaste = ingredient.isToTaste,
+                                productId = ingredient.productName?.let { productIds[ProductMatcher.normalize(it)] },
+                                manualCost = ingredient.manualCost?.toBigDecimalOrNull(),
+                                customFactor = ingredient.customFactor?.toBigDecimalOrNull(),
+                                sortOrder = index
+                            )
+                        )
+                        ingredientIds[ProductMatcher.normalize(ingredient.name)] = id
+                    }
+
+                    recipe.steps.forEachIndexed { index, step ->
+                        val stepId = recipeDao.insertStep(
+                            RecipeStepEntity(
+                                recipeId = recipeId,
+                                orderIndex = index,
+                                title = step.title,
+                                description = step.description,
+                                durationSeconds = step.durationSeconds
+                            )
+                        )
+                        val links = step.ingredientNames.mapNotNull { name ->
+                            ingredientIds[ProductMatcher.normalize(name)]?.let { RecipeStepIngredientEntity(stepId = stepId, ingredientId = it) }
+                        }
+                        if (links.isNotEmpty()) recipeDao.insertStepLinks(links)
+                        step.timers.forEach { timer ->
+                            recipeDao.insertTimer(
+                                RecipeTimerEntity(
+                                    recipeId = recipeId,
+                                    stepId = stepId,
+                                    name = timer.name,
+                                    durationSeconds = timer.durationSeconds.coerceAtLeast(1)
+                                )
+                            )
+                        }
+                    }
+                }
+
+                // Списки покупок
+                ok.payload.shoppingLists.forEach { list ->
+                    val listId = shoppingDao.insertList(
+                        ShoppingListEntity(
+                            name = list.name,
+                            createdAt = list.createdAt,
+                            updatedAt = list.updatedAt,
+                            isArchived = list.isArchived,
+                            isCompleted = list.isCompleted
+                        )
+                    )
+                    val items = list.items.map { item ->
+                        ShoppingListItemEntity(
+                            listId = listId,
+                            productId = item.productName?.let { productIds[ProductMatcher.normalize(it)] },
+                            name = item.name,
+                            quantityNeeded = item.quantityNeeded.toBigDecimalOrZero(),
+                            unit = item.unit,
+                            packQuantity = item.packQuantity?.toBigDecimalOrNull(),
+                            packUnit = item.packUnit,
+                            packPrice = item.packPrice?.toBigDecimalOrNull(),
+                            atHomeQuantity = item.atHomeQuantity.toBigDecimalOrZero(),
+                            isBought = item.isBought,
+                            actualPrice = item.actualPrice?.toBigDecimalOrNull(),
+                            note = item.note,
+                            categoryId = item.categoryName?.let { productCategoryIds[it] }
+                        )
+                    }
+                    if (items.isNotEmpty()) shoppingDao.insertItems(items)
+                }
+
+                // Настройки
+                val settings = ok.payload.settings
+                com.sk.app.data.settings.SettingsRepository(context).restore(
+                    AppSettings(
+                        themeMode = runCatching { ThemeMode.valueOf(settings.themeMode) }.getOrDefault(ThemeMode.SYSTEM),
+                        recipeViewMode = runCatching { RecipeViewMode.valueOf(settings.recipeViewMode) }.getOrDefault(RecipeViewMode.CARDS),
+                        sortField = runCatching { RecipeSort.valueOf(settings.sortField) }.getOrDefault(RecipeSort.NAME),
+                        sortAscending = settings.sortAscending,
+                        currency = settings.currency,
+                        customCurrency = settings.customCurrency,
+                        keepScreenOn = settings.keepScreenOn,
+                        timerSound = settings.timerSound,
+                        timerVibration = settings.timerVibration,
+                        timerNotifications = settings.timerNotifications,
+                        quickAddSmallSeconds = settings.quickAddSmallSeconds,
+                        quickAddMediumSeconds = settings.quickAddMediumSeconds,
+                        quickAddLargeSeconds = settings.quickAddLargeSeconds
+                    )
+                )
+            }
+            BackupResult.Success("Резервная копия восстановлена.")
+        } catch (e: Exception) {
+            BackupResult.Failure("Не удалось восстановить данные: ${e.message ?: "неизвестная ошибка"}. Текущие данные не изменены.")
+        }
+    }
+
+    /** Размер базы данных в байтах. */
+    fun databaseSize(): Long = try {
+        context.getDatabasePath("sk.db").length()
+    } catch (_: Exception) {
+        0L
+    }
+
+    /** Экспорт в файл, выбранный пользователем через системный диалог (Storage Access Framework). */
+    suspend fun exportToUri(uri: android.net.Uri): BackupResult {
+        return try {
+            val temp = File(context.cacheDir, "export_${System.currentTimeMillis()}.skbackup")
+            val result = exportTo(temp)
+            if (result is BackupResult.Success) {
+                val stream = context.contentResolver.openOutputStream(uri)
+                if (stream == null) {
+                    return BackupResult.Failure("Не удалось открыть выбранный файл для записи.")
+                }
+                stream.use { output -> temp.inputStream().use { it.copyTo(output) } }
+            }
+            result
+        } catch (e: Exception) {
+            BackupResult.Failure("Не удалось сохранить резервную копию: ${e.message ?: "ошибка записи"}")
+        }
+    }
+
+    /** Импорт из файла, выбранного пользователем через системный диалог. */
+    suspend fun importFromUri(uri: android.net.Uri): BackupResult {
+        return try {
+            val temp = File(context.cacheDir, "import_${System.currentTimeMillis()}.skbackup")
+            val stream = context.contentResolver.openInputStream(uri)
+            if (stream == null) {
+                return BackupResult.Failure("Не удалось прочитать выбранный файл.")
+            }
+            stream.use { input -> temp.outputStream().use { output -> input.copyTo(output) } }
+            importFrom(temp)
+        } catch (e: Exception) {
+            BackupResult.Failure("Не удалось прочитать резервную копию: ${e.message ?: "ошибка чтения"}")
+        }
+    }
+}
+
+private fun String.toBigDecimalOrNull(): BigDecimal? = runCatching { BigDecimal(this) }.getOrNull()
+private fun String.toBigDecimalOrZero(): BigDecimal = runCatching { BigDecimal(this) }.getOrDefault(BigDecimal.ZERO)

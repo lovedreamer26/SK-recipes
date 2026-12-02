@@ -1,0 +1,156 @@
+package com.sk.app.data.repo
+
+import androidx.room.withTransaction
+import com.sk.app.data.db.SkDatabase
+import com.sk.app.data.db.entity.ProductAliasEntity
+import com.sk.app.data.db.entity.ProductCategoryEntity
+import com.sk.app.data.db.entity.ProductEntity
+import com.sk.app.domain.MatchResult
+import com.sk.app.domain.ProductCandidate
+import com.sk.app.domain.ProductMatcher
+import kotlinx.coroutines.flow.Flow
+import java.math.BigDecimal
+
+data class ProductInput(
+    val id: Long? = null,
+    val name: String,
+    val categoryId: Long? = null,
+    val manufacturer: String? = null,
+    val store: String? = null,
+    val packQuantity: BigDecimal,
+    val packUnit: String,
+    val packPrice: BigDecimal? = null,
+    val currency: String = "RUB",
+    val notes: String = "",
+    val aliases: List<String> = emptyList()
+)
+
+class ProductRepository(private val db: SkDatabase) {
+
+    private val dao = db.productDao()
+
+    fun observeProducts() = dao.observeAll()
+
+    fun observeProduct(id: Long) = dao.observeById(id)
+
+    fun observeProductCategories(): Flow<List<ProductCategoryEntity>> = dao.observeProductCategories()
+
+    fun observeUsageCount(productId: Long) = dao.observeUsageCount(productId)
+
+    fun observeRecipesUsing(productId: Long) = dao.observeRecipesUsing(productId)
+
+    fun observeUnitFactors() = dao.observeUnitFactors()
+
+    suspend fun getProduct(id: Long) = dao.getById(id)
+
+    suspend fun count(): Int = dao.count()
+
+    suspend fun saveProduct(input: ProductInput): Long = db.withTransaction {
+        val id: Long
+        if (input.id == null) {
+            id = dao.insertProduct(
+                ProductEntity(
+                    name = input.name.trim(),
+                    categoryId = input.categoryId,
+                    manufacturer = input.manufacturer?.trim()?.takeIf { it.isNotEmpty() },
+                    store = input.store?.trim()?.takeIf { it.isNotEmpty() },
+                    packQuantity = input.packQuantity,
+                    packUnit = input.packUnit,
+                    packPrice = input.packPrice,
+                    currency = input.currency,
+                    priceUpdatedAt = input.packPrice?.let { System.currentTimeMillis() },
+                    notes = input.notes.trim()
+                )
+            )
+        } else {
+            id = input.id
+            dao.updateProduct(
+                ProductEntity(
+                    id = id,
+                    name = input.name.trim(),
+                    categoryId = input.categoryId,
+                    manufacturer = input.manufacturer?.trim()?.takeIf { it.isNotEmpty() },
+                    store = input.store?.trim()?.takeIf { it.isNotEmpty() },
+                    packQuantity = input.packQuantity,
+                    packUnit = input.packUnit,
+                    packPrice = input.packPrice,
+                    currency = input.currency,
+                    priceUpdatedAt = input.packPrice?.let { System.currentTimeMillis() },
+                    notes = input.notes.trim()
+                )
+            )
+        }
+
+        val existing = dao.getById(id)?.aliases.orEmpty()
+        dao.deleteAliases(id)
+        val aliasEntities = (input.aliases.map { it.trim() }.filter { it.isNotEmpty() } + existing.map { it.alias })
+            .distinctBy { ProductMatcher.normalize(it) }
+            .filter { ProductMatcher.normalize(it) != ProductMatcher.normalize(input.name) }
+            .map { ProductAliasEntity(productId = id, alias = it) }
+        if (aliasEntities.isNotEmpty()) dao.insertAliases(aliasEntities)
+        id
+    }
+
+    suspend fun deleteProduct(id: Long) = dao.deleteProductById(id)
+
+    /** Изменение фактической цены: связанные рецепты пересчитываются автоматически. */
+    suspend fun updatePrice(id: Long, price: BigDecimal?, currency: String) =
+        dao.updatePrice(id, price, currency, System.currentTimeMillis())
+
+    suspend fun updatePack(id: Long, quantity: BigDecimal, unit: String) =
+        dao.updatePack(id, quantity, unit)
+
+    suspend fun addAlias(productId: Long, alias: String) {
+        val trimmed = alias.trim()
+        if (trimmed.isEmpty()) return
+        dao.insertAlias(ProductAliasEntity(productId = productId, alias = trimmed))
+    }
+
+    suspend fun deleteAlias(id: Long) = dao.deleteAliasById(id)
+
+    // ------------------------------------------------------------ категории
+
+    suspend fun insertCategory(name: String, isCustom: Boolean = true): Long =
+        dao.insertProductCategory(ProductCategoryEntity(name = name.trim(), isCustom = isCustom))
+
+    suspend fun updateCategory(category: ProductCategoryEntity) = dao.updateProductCategory(category)
+
+    suspend fun deleteCategory(id: Long) = dao.deleteProductCategory(id)
+
+    suspend fun seedCategoriesIfEmpty() {
+        if (dao.productCategories().isNotEmpty()) return
+        DEFAULT_PRODUCT_CATEGORIES.forEach { dao.insertProductCategory(ProductCategoryEntity(name = it, isCustom = false)) }
+    }
+
+    // ------------------------------------------------------- подбор продукта
+
+    /** Кандидаты для привязки ингредиента к продукту. */
+    suspend fun loadCandidates(): List<ProductCandidate> =
+        dao.getAll().map {
+            ProductCandidate(
+                id = it.product.id,
+                name = it.product.name,
+                packUnit = it.product.packUnit,
+                aliases = it.aliases.map { a -> a.alias },
+                hasPrice = it.product.packPrice != null
+            )
+        }
+
+    suspend fun matchIngredient(name: String): MatchResult = ProductMatcher.match(name, loadCandidates())
+
+    // -------------------------------------------------- коэффициенты единиц
+
+    suspend fun setUnitFactor(code: String, factor: BigDecimal) {
+        dao.upsertUnitFactor(com.sk.app.data.db.entity.UnitFactorEntity(code, factor))
+    }
+
+    suspend fun removeUnitFactor(code: String) = dao.deleteUnitFactor(code)
+
+    companion object {
+        val DEFAULT_PRODUCT_CATEGORIES = listOf(
+            "Мясо и птица", "Рыба и морепродукты", "Овощи", "Фрукты", "Молочные продукты",
+            "Яйца", "Крупы", "Макаронные изделия", "Мука и выпечка", "Масла", "Специи",
+            "Соусы", "Напитки", "Другое"
+        )
+    }
+}

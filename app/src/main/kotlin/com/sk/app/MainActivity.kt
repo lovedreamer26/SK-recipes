@@ -1,0 +1,242 @@
+package com.sk.app
+
+import android.net.Uri
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.sk.app.domain.RecipeDraft
+import com.sk.app.ui.cooking.CookingScreen
+import com.sk.app.ui.create.ChatGptScreen
+import com.sk.app.ui.create.CreateScreen
+import com.sk.app.ui.create.encodeDraft
+import com.sk.app.ui.nav.Routes
+import com.sk.app.ui.nav.TopLevelDestination
+import com.sk.app.ui.products.ProductDetailScreen
+import com.sk.app.ui.products.ProductEditorScreen
+import com.sk.app.ui.products.ProductsScreen
+import com.sk.app.ui.recipes.RecipeDetailScreen
+import com.sk.app.ui.recipes.RecipeEditorScreen
+import com.sk.app.ui.recipes.RecipesScreen
+import com.sk.app.ui.settings.SettingsScreen
+import com.sk.app.ui.shopping.ShoppingListScreen
+import com.sk.app.ui.shopping.ShoppingListsScreen
+import com.sk.app.ui.theme.SkTheme
+import kotlinx.serialization.json.Json
+
+class MainActivity : ComponentActivity() {
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContent {
+            val container = (application as SkApplication).container
+            val settings by container.settings.settings.collectAsStateWithLifecycle(
+                initialValue = com.sk.app.data.settings.AppSettings()
+            )
+            SkTheme(themeMode = settings.themeMode) {
+                SkApp()
+            }
+        }
+    }
+
+    companion object {
+        const val EXTRA_TIMER_FINISHED = "timer_finished"
+        const val EXTRA_SESSION_ID = "session_id"
+    }
+}
+
+@Composable
+fun SkApp() {
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
+    val container = (androidx.compose.ui.platform.LocalContext.current.applicationContext as SkApplication).container
+    val settings by container.settings.settings.collectAsStateWithLifecycle(
+        initialValue = com.sk.app.data.settings.AppSettings()
+    )
+
+    val topLevel = TopLevelDestination.entries.any { it.route == currentRoute }
+
+    Scaffold(
+        bottomBar = {
+            if (topLevel) {
+                NavigationBar {
+                    TopLevelDestination.entries.forEach { destination ->
+                        NavigationBarItem(
+                            selected = currentRoute == destination.route,
+                            onClick = {
+                                navController.navigate(destination.route) {
+                                    popUpTo(navController.graph.findStartDestination().id) {
+                                        saveState = true
+                                    }
+                                    launchSingleTop = true
+                                    restoreState = true
+                                }
+                            },
+                            icon = { Icon(destination.icon, contentDescription = null) },
+                            label = { Text(destination.label) }
+                        )
+                    }
+                }
+            }
+        }
+    ) { padding ->
+        NavHost(
+            navController = navController,
+            startDestination = Routes.RECIPES,
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(padding)
+        ) {
+            composable(Routes.RECIPES) {
+                RecipesScreen(
+                    currency = settings.activeCurrency,
+                    onOpenRecipe = { navController.navigate(Routes.recipeDetail(it)) },
+                    onCreateRecipe = { navController.navigate(Routes.CREATE) },
+                    onOpenCooking = { navController.navigate(Routes.cooking(it)) }
+                )
+            }
+
+            composable(
+                route = Routes.RECIPE_DETAIL,
+                arguments = listOf(navArgument("recipeId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("recipeId") ?: 0L
+                RecipeDetailScreen(
+                    recipeId = id,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(Routes.recipeEditor(it)) },
+                    onCooking = { navController.navigate(Routes.cooking(it)) },
+                    onOpenShoppingList = { navController.navigate(Routes.shoppingDetail(it)) }
+                )
+            }
+
+            composable(Routes.PRODUCTS) {
+                ProductsScreen(
+                    onOpenProduct = { navController.navigate(Routes.productDetail(it)) },
+                    onCreateProduct = { navController.navigate(Routes.productEditor()) }
+                )
+            }
+
+            composable(
+                route = Routes.PRODUCT_DETAIL,
+                arguments = listOf(navArgument("productId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("productId") ?: 0L
+                ProductDetailScreen(
+                    productId = id,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(Routes.productEditor(id)) }
+                )
+            }
+
+            composable(Routes.PRODUCT_EDITOR) { entry ->
+                val id = entry.arguments?.getLong("productId") ?: -1L
+                ProductEditorScreen(
+                    productId = if (id > 0) id else null,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.CREATE) {
+                CreateScreen(
+                    onManualCreate = { navController.navigate(Routes.recipeEditor()) },
+                    onChatGpt = { navController.navigate(Routes.CHATGPT) }
+                )
+            }
+
+            composable(Routes.CHATGPT) {
+                ChatGptScreen(
+                    onBack = { navController.popBackStack() },
+                    onImported = { draft ->
+                        navController.navigate(Routes.recipeEditor(draft = Uri.encode(encodeDraft(draft))))
+                    }
+                )
+            }
+
+            composable(
+                route = Routes.RECIPE_EDITOR,
+                arguments = listOf(
+                    navArgument("recipeId") { type = NavType.LongType; defaultValue = -1L },
+                    navArgument("draft") { type = NavType.StringType; defaultValue = "" }
+                )
+            ) { entry ->
+                val id = entry.arguments?.getLong("recipeId") ?: -1L
+                val draftEncoded = entry.arguments?.getString("draft").orEmpty()
+                val draft = remember(draftEncoded) {
+                    if (draftEncoded.isBlank()) null
+                    else runCatching {
+                        Json { ignoreUnknownKeys = true }.decodeFromString<RecipeDraft>(Uri.decode(draftEncoded))
+                    }.getOrNull()
+                }
+                RecipeEditorScreen(
+                    recipeId = if (id > 0) id else null,
+                    draft = draft,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.SHOPPING) {
+                ShoppingListsScreen(
+                    onOpenList = { navController.navigate(Routes.shoppingDetail(it)) },
+                    onCreateList = { }
+                )
+            }
+
+            composable(
+                route = Routes.SHOPPING_DETAIL,
+                arguments = listOf(navArgument("listId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("listId") ?: 0L
+                if (id > 0) {
+                    ShoppingListScreen(
+                        listId = id,
+                        onBack = { navController.popBackStack() },
+                        onAddFromRecipe = { navController.navigate(Routes.RECIPES) }
+                    )
+                } else {
+                    ShoppingListsScreen(
+                        onOpenList = { navController.navigate(Routes.shoppingDetail(it)) },
+                        onCreateList = { navController.popBackStack() }
+                    )
+                }
+            }
+
+            composable(Routes.SETTINGS) {
+                SettingsScreen()
+            }
+
+            composable(
+                route = Routes.COOKING,
+                arguments = listOf(navArgument("recipeId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("recipeId") ?: 0L
+                CookingScreen(
+                    recipeId = id,
+                    currency = settings.activeCurrency,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+        }
+    }
+}

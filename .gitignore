@@ -1,0 +1,26 @@
+# Built artifacts
+build/
+*.apk
+*.aab
+*.ap_
+*.dex
+out/
+
+# Gradle
+.gradle/
+.kotlin/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Signing material must never enter the repository
+*.jks
+*.keystore
+keystore.properties
+signing/
+
+# Toolchains downloaded for the build
+.toolchains/

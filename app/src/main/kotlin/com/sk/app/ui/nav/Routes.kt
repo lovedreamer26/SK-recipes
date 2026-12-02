@@ -1,0 +1,45 @@
+package com.sk.app.ui.nav
+
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Kitchen
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ShoppingCart
+import androidx.compose.material.icons.filled.Storefront
+import androidx.compose.ui.graphics.vector.ImageVector
+
+object Routes {
+    const val RECIPES = "recipes"
+    const val RECIPE_DETAIL = "recipe/{recipeId}"
+    const val PRODUCTS = "products"
+    const val PRODUCT_DETAIL = "product/{productId}"
+    const val CREATE = "create"
+    const val CHATGPT = "chatgpt"
+    const val IMPORT = "import"
+    const val RECIPE_EDITOR = "recipe_editor?recipeId={recipeId}&draft={draft}"
+    const val PRODUCT_EDITOR = "product_editor?productId={productId}"
+    const val SHOPPING = "shopping"
+    const val SHOPPING_DETAIL = "shopping/{listId}"
+    const val SETTINGS = "settings"
+    const val COOKING = "cooking/{recipeId}"
+
+    fun recipeDetail(id: Long) = "recipe/$id"
+    fun productDetail(id: Long) = "product/$id"
+    fun recipeEditor(id: Long? = null, draft: String = "") =
+        "recipe_editor?recipeId=${id ?: -1L}&draft=$draft"
+    fun productEditor(id: Long? = null) = "product_editor?productId=${id ?: -1L}"
+    fun shoppingDetail(id: Long) = "shopping/$id"
+    fun cooking(id: Long) = "cooking/$id"
+}
+
+enum class TopLevelDestination(
+    val route: String,
+    val label: String,
+    val icon: ImageVector
+) {
+    RECIPES(Routes.RECIPES, "Рецепты", Icons.Filled.Kitchen),
+    PRODUCTS(Routes.PRODUCTS, "Продукты", Icons.Filled.Storefront),
+    CREATE(Routes.CREATE, "Создать", Icons.Filled.Add),
+    SHOPPING(Routes.SHOPPING, "Покупки", Icons.Filled.ShoppingCart),
+    SETTINGS(Routes.SETTINGS, "Настройки", Icons.Filled.Settings)
+}

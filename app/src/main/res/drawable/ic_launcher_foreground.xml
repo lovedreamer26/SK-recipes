@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Поварской колпак -->
+    <path
+        android:fillColor="#F4EDE0"
+        android:pathData="M33,42 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 Z" />
+    <path
+        android:fillColor="#F4EDE0"
+        android:pathData="M39,34 a15,15 0 1,0 30,0 a15,15 0 1,0 -30,0 Z" />
+    <path
+        android:fillColor="#F4EDE0"
+        android:pathData="M49,42 a13,13 0 1,0 26,0 a13,13 0 1,0 -26,0 Z" />
+    <path
+        android:fillColor="#F4EDE0"
+        android:pathData="M32,44 L76,44 L76,55 Q54,62 32,55 Z" />
+
+    <!-- Монограмма SK -->
+    <path
+        android:strokeColor="#BCA578"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M50,63 C48,59 39,60 38,65 C37,69 49,68 49,74 C49,79 39,79 37,75" />
+    <path
+        android:strokeColor="#BCA578"
+        android:strokeWidth="5.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M58,60 L58,79 M71,60 L59,70 M63,66 L72,79" />
+</vector>
