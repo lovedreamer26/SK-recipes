@@ -93,7 +93,11 @@
 
 ## Установка
 
-Готовый APK: `dist/SK-1.0.0-release.apk`
+Готовый APK лежит в репозитории: `dist/SK-1.0.0-release.apk`
+(1 796 597 Б, SHA-256 `8EB1B9A0117AD3C5E9A25A89E363C0C76404DE2F8D2D68FC61D8E4E4987CCB9B`).
+
+Также доступна страница релиза:
+https://github.com/lovedreamer26/SK-recipes/releases/latest
 
 ```bash
 adb install -r dist/SK-1.0.0-release.apk

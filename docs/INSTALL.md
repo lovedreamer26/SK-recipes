@@ -15,6 +15,18 @@
 
 ## 2. Установка APK
 
+### Вариант 0 — скачать с GitHub
+
+Релиз v1.0.0 опубликован в репозитории
+[lovedreamer26/SK-recipes](https://github.com/lovedreamer26/SK-recipes):
+
+- https://github.com/lovedreamer26/SK-recipes/releases/latest — страница релиза;
+- `SK-1.0.0-release.apk` — готовый подписанный APK (1 796 597 Б,
+  SHA-256 `8EB1B9A0117AD3C5E9A25A89E363C0C76404DE2F8D2D68FC61D8E4E4987CCB9B`);
+- `SK-v1.0.0-source-and-release.zip` — исходный код и APK одним архивом.
+
+Готовый APK лежит и в самом репозитории: `dist/SK-1.0.0-release.apk`.
+
 ### Вариант А — через adb (компьютер)
 
 ```bash
