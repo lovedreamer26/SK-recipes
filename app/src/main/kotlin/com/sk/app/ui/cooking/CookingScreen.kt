@@ -320,7 +320,7 @@ private fun TimerPanel(
         }
         timers.forEach { timer ->
             val remaining = if (timer.state == "running") {
-                ((timer.endsAt ?: now) - now).coerceAtLeast(0L) / 1000L
+                (((timer.endsAt ?: now) - now).coerceAtLeast(0L) + 999) / 1000L
             } else {
                 timer.remainingSeconds.toLong()
             }

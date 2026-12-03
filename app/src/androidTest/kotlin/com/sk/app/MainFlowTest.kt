@@ -1,20 +1,26 @@
 package com.sk.app
 
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onFirst
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.room.testing.MigrationTestHelper
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.sk.app.data.db.SkDatabase
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertTrue
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.io.File
 
 /** Проверка основных пользовательских сценариев на реальном устройстве. */
 @RunWith(AndroidJUnit4::class)
@@ -23,34 +29,63 @@ class MainFlowTest {
     @get:Rule
     val composeRule = createAndroidComposeRule<MainActivity>()
 
+    /**
+     * Пункт нижней панели навигации.
+     * У заголовка экрана (TopAppBar) текст такой же, но кликабельности у него нет,
+     * поэтому для пунктов меню используем связку «текст + кликабельность».
+     */
+    private fun navItem(label: String): SemanticsMatcher = hasText(label) and hasClickAction()
+
+    private fun openSection(label: String) {
+        composeRule.onNode(navItem(label)).performClick()
+        composeRule.waitForIdle()
+    }
+
+    /** Прокручивает список, пока текст не появится на экране. */
+    private fun scrollUntilVisible(text: String, maxSwipes: Int = 10) {
+        repeat(maxSwipes) {
+            if (composeRule.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()) return
+            composeRule.onAllNodes(hasScrollAction()).onFirst().performTouchInput { swipeUp() }
+            composeRule.waitForIdle()
+        }
+    }
+
     @Test
     fun нижняяПанельСодержитПятьРазделов() {
-        composeRule.onNodeWithText("Рецепты").assertExists()
-        composeRule.onNodeWithText("Продукты").assertExists()
-        composeRule.onNodeWithText("Создать").assertExists()
-        composeRule.onNodeWithText("Покупки").assertExists()
-        composeRule.onNodeWithText("Настройки").assertExists()
+        listOf("Рецепты", "Продукты", "Создать", "Покупки", "Настройки").forEach { label ->
+            composeRule.onNode(navItem(label)).assertExists()
+        }
+    }
+
+    @Test
+    fun открываетсяБиблиотекаРецептов() {
+        composeRule.onNodeWithContentDescription("Сортировка").assertExists()
+        composeRule.onNodeWithContentDescription("Фильтры").assertExists()
+        composeRule.onAllNodesWithText("Название, ингредиент, тег…").onFirst().assertExists()
     }
 
     @Test
     fun открываетсяРазделСоздания() {
-        composeRule.onNodeWithText("Создать").performClick()
-        composeRule.onNodeWithText("Получить рецепт из ChatGPT").assertExists()
-        composeRule.onNodeWithText("Создать вручную").assertExists()
+        openSection("Создать")
+        composeRule.onAllNodesWithText("Получить рецепт из ChatGPT").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Создать вручную").onFirst().assertExists()
     }
 
     @Test
     fun открываетсяРазделНастроек() {
-        composeRule.onNodeWithText("Настройки").performClick()
-        composeRule.onNodeWithText("Оформление").assertExists()
-        composeRule.onNodeWithText("Валюта").assertExists()
-        composeRule.onNodeWithText("Данные").assertExists()
+        openSection("Настройки")
+        composeRule.onAllNodesWithText("Оформление").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Валюта").onFirst().assertExists()
+        // Раздел «Данные» находится внизу списка и появляется только после прокрутки.
+        scrollUntilVisible("Данные")
+        composeRule.onAllNodesWithText("Данные").onFirst().assertExists()
     }
 
     @Test
     fun открываетсяРазделПродуктов() {
-        composeRule.onNodeWithText("Продукты").performClick()
-        composeRule.onNodeWithText("Поиск продукта").assertExists()
+        openSection("Продукты")
+        composeRule.onAllNodesWithText("Поиск продукта").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Все").onFirst().assertExists()
     }
 }
 

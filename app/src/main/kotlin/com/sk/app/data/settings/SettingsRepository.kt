@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 
 enum class ThemeMode { LIGHT, DARK, SYSTEM }
@@ -100,11 +101,7 @@ class SettingsRepository(context: Context) {
     }
 
     /** Снимок текущих настроек — используется при экспорте резервной копии. */
-    suspend fun snapshot(): AppSettings = settings.let { flow ->
-        var value = AppSettings()
-        flow.collect { value = it }
-        value
-    }
+    suspend fun snapshot(): AppSettings = settings.first()
 
     /** Восстановление настроек из резервной копии. */
     suspend fun restore(settings: AppSettings) {

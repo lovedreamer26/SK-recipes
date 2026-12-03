@@ -23,11 +23,16 @@ data class TimerSnapshot(
 
 object TimerMath {
 
-    /** Остаток времени в секундах на момент now. */
+    /**
+     * Остаток времени в секундах на момент now.
+     * Округление вверх: только что запущенный таймер показывает полную длительность,
+     * а не на секунду меньше.
+     */
     fun remainingSeconds(timer: TimerSnapshot, now: Long): Int {
         if (timer.state != TimerSnapshot.RUNNING) return timer.remainingSeconds.coerceAtLeast(0)
         val endsAt = timer.endsAt ?: return timer.remainingSeconds.coerceAtLeast(0)
-        return ((endsAt - now) / 1000.0).toInt().coerceAtLeast(0)
+        val millis = (endsAt - now).coerceAtLeast(0L)
+        return ((millis + 999) / 1000L).toInt()
     }
 
     /** Остаток времени в миллисекундах — для плавного отсчёта в интерфейсе. */

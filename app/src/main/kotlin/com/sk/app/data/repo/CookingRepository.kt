@@ -202,12 +202,16 @@ class CookingRepository(private val db: SkDatabase) {
     suspend fun clearFinishedTimers() = dao.clearFinishedTimers()
 
     /** Фактически оставшееся время с учётом системного времени. */
-    fun remainingSeconds(timer: ActiveTimerEntity, now: Long = System.currentTimeMillis()): Int {
-        if (timer.state != "running") return timer.remainingSeconds
-        val endsAt = timer.endsAt ?: return timer.remainingSeconds
-        val diff = (endsAt - now) / 1000.0
-        return diff.toInt().coerceAtLeast(0)
-    }
+    fun remainingSeconds(timer: ActiveTimerEntity, now: Long = System.currentTimeMillis()): Int =
+        com.sk.app.domain.TimerMath.remainingSeconds(timer.toSnapshot(), now)
+
+    private fun ActiveTimerEntity.toSnapshot() = com.sk.app.domain.TimerSnapshot(
+        totalSeconds = totalSeconds,
+        remainingSeconds = remainingSeconds,
+        endsAt = endsAt,
+        state = state,
+        createdAt = createdAt
+    )
 
     /** Оставшееся время в миллисекундах — для точного отображения обратного отсчёта. */
     fun remainingMillis(timer: ActiveTimerEntity, now: Long = System.currentTimeMillis()): Long {

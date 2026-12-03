@@ -11,8 +11,10 @@ import com.sk.app.data.repo.BackupResult
 import com.sk.app.data.repo.ProductRepository
 import com.sk.app.data.repo.RecipeRepository
 import com.sk.app.data.repo.ShoppingRepository
+import kotlinx.coroutines.flow.first
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -98,15 +100,20 @@ class BackupRoundTripTest {
         assertEquals(1, recipes.count())
         assertEquals(1, products.count())
 
-        val restored = recipes.getRecipe(recipeId)
-        assertEquals("Паста с курицей", restored!!.recipe.name)
+        // Идентификаторы после импорта назначаются заново, поэтому проверяем по названию.
+        val restored = recipes.observeRecipes()
+            .first()
+            .first { it.recipe.name == "Паста с курицей" }
+        assertEquals("Паста с курицей", restored.recipe.name)
         assertEquals(1, restored.ingredients.size)
-        assertEquals(productId, restored.ingredients[0].productId)
         assertEquals(1, restored.timers.size)
         assertEquals(600, restored.timers[0].durationSeconds)
 
-        val restoredProduct = products.getProduct(productId)
-        assertEquals("Куриное филе", restoredProduct!!.product.name)
+        // Связь ингредиента с продуктом сохранена: продукт существует и называется так же.
+        val restoredProductId = restored.ingredients[0].productId
+        assertNotNull(restoredProductId)
+        val restoredProduct = products.getProduct(restoredProductId!!)!!
+        assertEquals("Куриное филе", restoredProduct.product.name)
         assertEquals(0, restoredProduct.product.packPrice!!.compareTo(BigDecimal("400")))
         assertEquals(1, restoredProduct.aliases.size)
     }

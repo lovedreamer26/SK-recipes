@@ -198,21 +198,24 @@ class SkDatabaseTest {
 
     @Test
     fun таймерыСохраняютсяИВосстанавливаются() = kotlinx.coroutines.runBlocking {
-        val timer = cooking.createTimer(null, "Духовка", 1500)
+        // Фиксированное время старта: результат не зависит от скорости устройства.
+        val start = 1_700_000_000_000L
+        val timer = cooking.createTimer(null, "Духовка", 1500, now = start)
         assertEquals(1500, timer.remainingSeconds)
         assertEquals("running", timer.state)
-        assertNotNull(timer.endsAt)
+        assertEquals(start + 1500_000L, timer.endsAt)
 
-        cooking.pauseTimer(timer.id)
+        cooking.pauseTimer(timer.id, now = start)
         val paused = cooking.timerById(timer.id)
         assertEquals("paused", paused!!.state)
         assertNull(paused.endsAt)
         assertEquals(1500, paused.remainingSeconds)
 
-        cooking.resumeTimer(timer.id)
+        cooking.resumeTimer(timer.id, now = start)
         val resumed = cooking.timerById(timer.id)
         assertEquals("running", resumed!!.state)
-        assertNotNull(resumed.endsAt)
+        assertEquals(start + 1500_000L, resumed.endsAt)
+        assertEquals(1500, resumed.remainingSeconds)
     }
 
     @Test

@@ -170,7 +170,10 @@ class RecipeEditorViewModel(
                 isToTaste = ing.toTaste
             )
         }
-        val ingredientIds = ingredients.associate { it.name to it.id }
+        // Сопоставление идентификаторов импорта с локальными: шаги сохраняют состав.
+        val ingredientIds = draft.ingredients.mapIndexed { index, ing ->
+            ing.id to ingredients[index].id
+        }.toMap()
         val steps = draft.steps.map { step ->
             StepDraft(
                 id = nextStepId--,

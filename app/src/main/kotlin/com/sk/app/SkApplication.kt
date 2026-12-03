@@ -9,6 +9,10 @@ import com.sk.app.data.repo.RecipeRepository
 import com.sk.app.data.repo.ShoppingRepository
 import com.sk.app.data.settings.SettingsRepository
 import com.sk.app.cooking.Notifications
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 
 /** Контейнер зависимостей — приложение однопроцессное, внедрение через него. */
 class AppContainer(context: Context) {
@@ -36,5 +40,10 @@ class SkApplication : Application() {
         super.onCreate()
         container = AppContainer(this)
         Notifications.createChannel(this)
+        // Предустановленные категории появляются при первом запуске.
+        CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
+            container.recipes.seedCategoriesIfEmpty()
+            container.products.seedCategoriesIfEmpty()
+        }
     }
 }

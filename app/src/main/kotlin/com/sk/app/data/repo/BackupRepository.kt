@@ -100,7 +100,6 @@ class BackupRepository(
         }
 
         val recipes = mutableListOf<BackupRecipe>()
-        recipeDao.observeAll().let { _ -> Unit }
         val allRecipes = recipeDao.getAllRecipes()
         allRecipes.forEach { with ->
             val links = recipeDao.stepLinks(with.recipe.id)
@@ -156,7 +155,6 @@ class BackupRepository(
         }
 
         val shoppingLists = mutableListOf<BackupShoppingList>()
-        shoppingDao.observeLists().let { _ -> Unit }
         shoppingDao.getAllLists().forEach { list ->
             val items = shoppingDao.itemsOf(list.id)
             shoppingLists += BackupShoppingList(
@@ -572,3 +570,4 @@ class BackupRepository(
 
 private fun String.toBigDecimalOrNull(): BigDecimal? = runCatching { BigDecimal(this) }.getOrNull()
 private fun String.toBigDecimalOrZero(): BigDecimal = runCatching { BigDecimal(this) }.getOrDefault(BigDecimal.ZERO)
+
