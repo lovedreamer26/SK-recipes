@@ -163,6 +163,7 @@ fun RecipeEditorScreen(
                         onValueChange = viewModel::setDescription,
                         label = { Text("Описание") },
                         minLines = 2,
+                        maxLines = 6,
                         modifier = Modifier.fillMaxWidth()
                     )
                     OutlinedTextField(
@@ -326,6 +327,7 @@ fun RecipeEditorScreen(
                         onValueChange = viewModel::setNotes,
                         label = { Text("Заметки") },
                         minLines = 2,
+                        maxLines = 6,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }
@@ -498,6 +500,7 @@ private fun StepEditor(
                 onValueChange = onDescription,
                 label = { Text("Описание действия") },
                 minLines = 2,
+                maxLines = 6,
                 modifier = Modifier.fillMaxWidth()
             )
             if (ingredients.isNotEmpty()) {

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -95,6 +96,7 @@ fun ChatGptScreen(
                     },
                     label = { Text("Желаемое блюдо или имеющиеся продукты") },
                     minLines = 2,
+                    maxLines = 6,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
@@ -137,6 +139,7 @@ fun ChatGptScreen(
                     },
                     label = { Text("Имеющиеся продукты") },
                     minLines = 2,
+                    maxLines = 6,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
@@ -147,6 +150,7 @@ fun ChatGptScreen(
                     },
                     label = { Text("Исключаемые продукты") },
                     minLines = 2,
+                    maxLines = 6,
                     modifier = Modifier.fillMaxWidth()
                 )
                 OutlinedTextField(
@@ -177,6 +181,7 @@ fun ChatGptScreen(
                     },
                     label = { Text("Дополнительные пожелания") },
                     minLines = 2,
+                    maxLines = 6,
                     modifier = Modifier.fillMaxWidth()
                 )
             }
@@ -186,6 +191,9 @@ fun ChatGptScreen(
                     value = state.prompt,
                     onValueChange = viewModel::setPrompt,
                     minLines = 6,
+                    // Без ограничения поле растёт на всю длину промта и выдавливает
+                    // кнопки «Скопировать» и «Открыть ChatGPT» за пределы экрана.
+                    maxLines = 12,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -194,19 +202,33 @@ fun ChatGptScreen(
                             clipboard.setText(AnnotatedString(state.prompt))
                             scope.launch { snackbar.showSnackbar("Промт скопирован") }
                         },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(0.9f),
+                        contentPadding = PaddingValues(horizontal = 12.dp)
                     ) {
                         Icon(Icons.Filled.ContentCopy, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Скопировать")
+                        // Подпись в одну строку: в узкой кнопке она переносилась.
+                        Text(
+                            text = "Скопировать",
+                            maxLines = 1,
+                            softWrap = false,
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
                     FilledTonalButton(
                         onClick = { openChatGpt(context) },
-                        modifier = Modifier.weight(1f)
+                        // Шире второй кнопки: подпись «Открыть ChatGPT» длиннее и не помещалась.
+                        modifier = Modifier.weight(1.1f),
+                        contentPadding = PaddingValues(horizontal = 12.dp)
                     ) {
                         Icon(Icons.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Открыть ChatGPT")
+                        Text(
+                            text = "Открыть ChatGPT",
+                            maxLines = 1,
+                            softWrap = false,
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
                 }
                 TextButton(onClick = { viewModel.regeneratePrompt() }) { Text("Пересобрать промт") }
@@ -218,6 +240,8 @@ fun ChatGptScreen(
                     onValueChange = viewModel::setResponse,
                     label = { Text("Вставьте полученный JSON") },
                     minLines = 6,
+                    // Тот же случай: длинный JSON растягивал поле и уводил кнопки.
+                    maxLines = 12,
                     modifier = Modifier.fillMaxWidth()
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -230,18 +254,30 @@ fun ChatGptScreen(
                                 viewModel.setResponse(text)
                             }
                         },
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 12.dp)
                     ) {
                         Icon(Icons.Filled.ContentPaste, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text("Из буфера")
+                        Text(
+                            text = "Из буфера",
+                            maxLines = 1,
+                            softWrap = false,
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
                     Button(
                         onClick = { viewModel.parseResponse(onImported) },
                         modifier = Modifier.weight(1f),
-                        enabled = state.response.isNotBlank() && !state.isParsing
+                        enabled = state.response.isNotBlank() && !state.isParsing,
+                        contentPadding = PaddingValues(horizontal = 12.dp)
                     ) {
-                        Text(if (state.isParsing) "Разбор…" else "Импортировать")
+                        Text(
+                            text = if (state.isParsing) "Разбор…" else "Импортировать",
+                            maxLines = 1,
+                            softWrap = false,
+                            style = MaterialTheme.typography.labelLarge
+                        )
                     }
                 }
                 Text(

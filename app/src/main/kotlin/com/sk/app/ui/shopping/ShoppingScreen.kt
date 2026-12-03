@@ -784,6 +784,7 @@ private fun NoteDialog(
                 value = text,
                 onValueChange = { text = it },
                 minLines = 2,
+                maxLines = 6,
                 modifier = Modifier.fillMaxWidth()
             )
         },

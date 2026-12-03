@@ -397,6 +397,7 @@ fun ProductEditorScreen(
                         value = state.notes,
                         onValueChange = viewModel::setNotes,
                         minLines = 2,
+                        maxLines = 6,
                         modifier = Modifier.fillMaxWidth()
                     )
                 }

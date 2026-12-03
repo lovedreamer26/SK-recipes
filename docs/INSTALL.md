@@ -109,7 +109,7 @@ apksigner verify --print-certs dist/SK-1.0.0-release.apk
 
 | Параметр | Значение |
 |---|---|
-| SHA-256 файла APK | `AA14964241E84C2F02DF3FA406C6A5489606A84736E7B4EDA97DBDC91D6DF3AF` |
+| SHA-256 файла APK | `D2289445F7809BA95C87C3BCCBB946F44E176ED63EB02BB74702CB6169FFEC92` |
 | Размер файла | 1 780 213 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
