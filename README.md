@@ -1,3 +1,5 @@
+<a href="https://github.com/lovedreamer26/SK-recipes/releases/download/v1.0.0/SK-1.0.0-release.apk" download><img src="docs/images/download-android.svg" alt="Скачать SK v1.0.0 для Android — готовый APK" width="330" height="78"></a>
+
 # SK — семейная кулинарная библиотека
 
 **SK v1.0.0** — офлайн-приложение для Android: рецепты, база продуктов с фактическими ценами,

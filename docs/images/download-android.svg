@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="78" viewBox="0 0 330 78" role="img" aria-label="Скачать APK на Android">
+  <defs>
+    <linearGradient id="skGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#63E3A2"/>
+      <stop offset="1" stop-color="#1E9E54"/>
+    </linearGradient>
+    <filter id="skShadow" x="-20%" y="-30%" width="140%" height="170%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0B3D22" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <rect x="1.5" y="1.5" width="327" height="75" rx="15" fill="url(#skGreen)" filter="url(#skShadow)"/>
+  <circle cx="38" cy="39" r="20" fill="#ffffff" fill-opacity="0.18"/>
+  <g stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M38 27 v14"/>
+    <path d="M32 36 l6 6 l6 -6"/>
+    <path d="M30 47 h16"/>
+  </g>
+  <text x="70" y="37" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-size="20" font-weight="700" fill="#ffffff">Скачать на Android</text>
+  <text x="70" y="56" font-family="Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif" font-size="12" fill="#ffffff" fill-opacity="0.88">SK v1.0.0 · APK · 1,8 МБ · Android 8.0+</text>
+</svg>
