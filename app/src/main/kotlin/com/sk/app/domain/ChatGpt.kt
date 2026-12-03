@@ -18,6 +18,27 @@ data class PromptRequest(
     val wishes: String = ""
 )
 
+/**
+ * Служебный заголовок нашего промта. В ответе ChatGPT его не бывает.
+ */
+private const val PROMPT_MARKER = "ПАРАМЕТРЫ ЗАПРОСА"
+
+/**
+ * Является ли текст тем самым промтом, который приложение скопировало.
+ *
+ * Ответом ChatGPT промт быть не может. Такая проверка нужна, потому что после
+ * копирования промта в буфер обмена системная клавиатура (или сама система)
+ * может вставить содержимое буфера в пустое поле ответа — а ответом это
+ * не является, и импорт такого текста бессмыслен.
+ */
+fun isOwnPrompt(text: String, prompt: String?): Boolean {
+    val copied = prompt?.trim().orEmpty()
+    if (copied.isNotEmpty() && text.trim() == copied) return true
+    // Служебный заголовок есть только у нашего промта — так распознаётся
+    // и промт, скопированный в предыдущей версии приложения.
+    return text.contains(PROMPT_MARKER)
+}
+
 @Serializable
 data class DraftIngredient(
     val id: String = "",

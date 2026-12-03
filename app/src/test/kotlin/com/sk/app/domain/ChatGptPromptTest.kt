@@ -218,4 +218,33 @@ class ChatGptPromptTest {
         assertEquals(1, ChatGpt.SUPPORTED_SCHEMA_VERSION)
         assertTrue(ChatGpt.schemaJson().contains("\"schema_version\": 1"))
     }
+
+    // ------------------------------- промт не принимается за ответ
+
+    @Test
+    fun `скопированный промт распознаётся как промт а не как ответ`() {
+        val prompt = ChatGpt.buildPrompt(PromptRequest(dish = "Борщ"))
+        assertTrue(isOwnPrompt(prompt, prompt))
+        assertTrue(isOwnPrompt("  $prompt\n", prompt))
+    }
+
+    @Test
+    fun `ответ chatgpt не путается с промтом`() {
+        val prompt = ChatGpt.buildPrompt(PromptRequest(dish = "Борщ"))
+        val answer = """{"schema_version": 1, "name": "Борщ"}"""
+        assertFalse(isOwnPrompt(answer, prompt))
+        assertFalse(isOwnPrompt("", prompt))
+    }
+
+    @Test
+    fun `без скопированного промта проверка не срабатывает`() {
+        assertFalse(isOwnPrompt("Любой текст", null))
+        assertFalse(isOwnPrompt("Любой текст", ""))
+    }
+
+    @Test
+    fun `промт предыдущей версии распознаётся по служебному заголовку`() {
+        val oldPrompt = "СХЕМА JSON\n{}\nПАРАМЕТРЫ ЗАПРОСА\n- Что приготовить: Борщ"
+        assertTrue(isOwnPrompt(oldPrompt, null))
+    }
 }

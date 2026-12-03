@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -46,12 +47,14 @@ import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.ChatGpt
 import com.sk.app.domain.ImportResult
 import com.sk.app.domain.RecipeDraft
+import com.sk.app.domain.isOwnPrompt
 import com.sk.app.ui.common.appContainer
 import kotlinx.coroutines.launch
 
@@ -75,6 +78,16 @@ fun PasteResponseScreen(
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     var detailsExpanded by rememberSaveable { mutableStateOf(false) }
+    // Значение поля живёт здесь, а состояние сеанса — источник правды:
+    // ответ переживает навигацию, а поле синхронизируется с ним.
+    // rememberSaveable здесь неприменим: TextFieldValue не умеет сохраняться
+    // в Bundle, а ответ и так сохраняется в DataStore сеанса.
+    var fieldValue by remember { mutableStateOf(TextFieldValue(state.response)) }
+    LaunchedEffect(state.response) {
+        if (fieldValue.text != state.response) {
+            fieldValue = TextFieldValue(state.response)
+        }
+    }
 
     Scaffold(
         topBar = {
@@ -129,8 +142,17 @@ fun PasteResponseScreen(
             }
 
             OutlinedTextField(
-                value = state.response,
-                onValueChange = session::setResponse,
+                value = fieldValue,
+                onValueChange = { newValue ->
+                    // Промт, который приложение скопировало, ответом не является:
+                    // система могла вставить буфер в пустое поле — не даём этому
+                    // произойти и не путаем пользователя.
+                    if (isOwnPrompt(newValue.text, state.copiedPrompt)) {
+                        return@OutlinedTextField
+                    }
+                    fieldValue = newValue
+                    session.setResponse(newValue.text)
+                },
                 label = { Text("Ответ ChatGPT") },
                 minLines = 6,
                 // Без ограничения поле растёт на всю длину ответа и выдавливает
@@ -144,6 +166,14 @@ fun PasteResponseScreen(
                     val text = readClipboard(context)
                     if (text.isNullOrBlank()) {
                         scope.launch { snackbar.showSnackbar("В буфере обмена нет текста") }
+                    } else if (isOwnPrompt(text, state.copiedPrompt)) {
+                        // В буфере лежит наш же промт, а не ответ ChatGPT.
+                        scope.launch {
+                            snackbar.showSnackbar(
+                                "В буфере обмена находится промт, а не ответ. " +
+                                    "Скопируйте ответ ChatGPT и вставьте его ещё раз"
+                            )
+                        }
                     } else {
                         session.setResponse(text)
                         scope.launch { snackbar.showSnackbar("Ответ вставлен из буфера") }

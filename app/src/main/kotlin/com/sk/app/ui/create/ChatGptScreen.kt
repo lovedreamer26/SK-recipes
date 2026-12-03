@@ -148,7 +148,10 @@ fun ChatGptScreen(
                         return@Button
                     }
                     // Технический промт пользователю не показываем — сразу в буфер.
-                    clipboard.setText(AnnotatedString(ChatGpt.buildPrompt(request)))
+                    val prompt = ChatGpt.buildPrompt(request)
+                    // Запоминаем промт: система может вставить буфер в пустое поле ответа.
+                    session.markPromptCopied(prompt)
+                    clipboard.setText(AnnotatedString(prompt))
                     scope.launch {
                         launch {
                             snackbar.showSnackbar("Промт скопирован", duration = SnackbarDuration.Short)

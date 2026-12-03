@@ -6,8 +6,10 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.sk.app.domain.ChatGpt
 import com.sk.app.domain.ImportError
 import com.sk.app.domain.RecipeDraft
+import com.sk.app.domain.isOwnPrompt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -33,7 +35,15 @@ data class ChatGptSessionState(
     val response: String = "",
     val error: ImportError? = null,
     /** Временное уведомление для экрана предпросмотра. */
-    val previewNotice: String? = null
+    val previewNotice: String? = null,
+    /**
+     * Промт, который приложение скопировало в буфер обмена.
+     *
+     * Ответом ChatGPT он быть не может: системная клавиатура умеет вставлять
+     * содержимое буфера в пустое поле, и без этой проверки промт попал бы
+     * в поле ответа и сохранился бы как «ответ».
+     */
+    val copiedPrompt: String? = null
 ) {
     /** Минимально необходимое условие: блюдо или имеющиеся продукты. */
     val hasMinimalData: Boolean
@@ -61,15 +71,23 @@ class ChatGptSession(context: Context) {
         scope.launch {
             val prefs = runCatching { store.data.first() }.getOrNull() ?: return@launch
             val current = _state.value
+            val copiedPrompt = prefs[KEY_PROMPT]
             // Восстанавливаем только незаполненные поля: пользователь мог
             // уже начать вводить данные, пока шла загрузка.
+            val restoredResponse = current.response.ifBlank { prefs[KEY_RESPONSE].orEmpty() }
             _state.value = current.copy(
                 dish = current.dish.ifBlank { prefs[KEY_DISH].orEmpty() },
                 availableProducts = current.availableProducts.ifBlank { prefs[KEY_AVAILABLE].orEmpty() },
                 excludedProducts = current.excludedProducts.ifBlank { prefs[KEY_EXCLUDED].orEmpty() },
                 budget = current.budget.ifBlank { prefs[KEY_BUDGET].orEmpty() },
                 wishes = current.wishes.ifBlank { prefs[KEY_WISHES].orEmpty() },
-                response = current.response.ifBlank { prefs[KEY_RESPONSE].orEmpty() }
+                copiedPrompt = copiedPrompt ?: current.copiedPrompt,
+                // Промт не является ответом: ранее сохранённый промт в поле ответа не восстанавливаем.
+                response = if (isOwnPrompt(restoredResponse, copiedPrompt)) {
+                    ""
+                } else {
+                    restoredResponse
+                }
             )
         }
     }
@@ -84,8 +102,20 @@ class ChatGptSession(context: Context) {
 
     fun setWishes(value: String) = update(persist = true) { copy(wishes = value) }
 
-    /** Ответ пользователя не очищается при ошибке разбора — ошибка сбрасывается. */
-    fun setResponse(value: String) = update(persist = true) { copy(response = value, error = null) }
+    /**
+     * Ответ пользователя не очищается при ошибке разбора — ошибка сбрасывается.
+     *
+     * Текст, совпадающий со скопированным промтом, ответом не считается:
+     * системная клавиатура может вставить буфер в пустое поле, и такой текст
+     * не должен ни показываться, ни сохраняться.
+     */
+    fun setResponse(value: String) {
+        if (isOwnPrompt(value, _state.value.copiedPrompt)) return
+        update(persist = true) { copy(response = value, error = null) }
+    }
+
+    /** Приложение скопировало промт в буфер: запоминаем его, чтобы отличить от ответа. */
+    fun markPromptCopied(prompt: String) = update(persist = true) { copy(copiedPrompt = prompt) }
 
     fun setError(error: ImportError?) = update(persist = false) { copy(error = error) }
 
@@ -136,6 +166,7 @@ class ChatGptSession(context: Context) {
                     prefs[KEY_BUDGET] = current.budget
                     prefs[KEY_WISHES] = current.wishes
                     prefs[KEY_RESPONSE] = current.response
+                    current.copiedPrompt?.let { prefs[KEY_PROMPT] = it }
                 }
             }
         }
@@ -148,5 +179,6 @@ class ChatGptSession(context: Context) {
         val KEY_BUDGET = stringPreferencesKey("budget")
         val KEY_WISHES = stringPreferencesKey("wishes")
         val KEY_RESPONSE = stringPreferencesKey("response")
+        val KEY_PROMPT = stringPreferencesKey("copied_prompt")
     }
 }
