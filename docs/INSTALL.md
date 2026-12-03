@@ -97,3 +97,24 @@ adb shell dumpsys package com.sk.app | head -20
 ```
 
 Идентификатор пакета: `com.sk.app` (debug-сборка — `com.sk.app.debug`).
+
+---
+
+## 9. Проверка подлинности сборки
+
+```bash
+sha256sum dist/SK-1.0.0-release.apk
+apksigner verify --print-certs dist/SK-1.0.0-release.apk
+```
+
+| Параметр | Значение |
+|---|---|
+| SHA-256 файла APK | `AA14964241E84C2F02DF3FA406C6A5489606A84736E7B4EDA97DBDC91D6DF3AF` |
+| Размер файла | 1 780 213 байт |
+| Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
+| SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
+| Идентификатор пакета | `com.sk.app`, versionName 1.0.0, versionCode 1 |
+| minSdk / targetSdk | 26 / 35 |
+
+Сертификат подписи единый для всех сборок v1.0.0: обновление приложения поверх
+установленного не потребует удаления данных.

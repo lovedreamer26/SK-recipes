@@ -137,6 +137,8 @@
 | отсутствие падений | `adb logcat` — нет `FATAL EXCEPTION` и записей об ошибках приложения | ✅ чисто |
 | подпись APK | `apksigner verify --print-certs` | ✅ подпись действительна, сертификат CN=SK |
 | целостность APK | `aapt2 dump badging` | ✅ package `com.sk.app`, versionName 1.0.0, minSdk 26, targetSdk 35 |
+| хэш сборки | `sha256sum` | ✅ `AA14964241E84C2F02DF3FA406C6A5489606A84736E7B4EDA97DBDC91D6DF3AF`, 1 780 213 байт |
+| внешний вид | снимки экрана установленного релиза (docs/screenshots) | ✅ светлая и тёмная темы, все пять разделов |
 
 ---
 
