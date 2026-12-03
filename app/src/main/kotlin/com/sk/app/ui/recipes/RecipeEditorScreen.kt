@@ -44,6 +44,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -57,6 +58,7 @@ import com.sk.app.domain.MatchResult
 import com.sk.app.domain.ProductCandidate
 import com.sk.app.domain.Units
 import com.sk.app.ui.common.RecipePhoto
+import com.sk.app.ui.common.appContainer
 import com.sk.app.ui.common.SectionCard
 import com.sk.app.ui.common.skViewModel
 import kotlinx.coroutines.launch
@@ -77,6 +79,17 @@ fun RecipeEditorScreen(
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
     val photoStorage = remember { com.sk.app.data.PhotoStorage(context) }
+
+    // Импорт из ChatGPT: если формат ответа пришлось восстанавливать,
+    // сообщаем об этом на экране предпросмотра.
+    val chatGptSession = appContainer().chatGptSession
+    LaunchedEffect(Unit) {
+        val notice = chatGptSession.state.value.previewNotice
+        if (!notice.isNullOrBlank()) {
+            chatGptSession.setPreviewNotice(null)
+            snackbar.showSnackbar(notice)
+        }
+    }
 
     var productTarget by remember { mutableStateOf<IngredientDraft?>(null) }
     var newTip by remember { mutableStateOf("") }

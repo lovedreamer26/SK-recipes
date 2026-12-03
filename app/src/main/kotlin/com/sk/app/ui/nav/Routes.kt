@@ -15,6 +15,7 @@ object Routes {
     const val PRODUCT_DETAIL = "product/{productId}"
     const val CREATE = "create"
     const val CHATGPT = "chatgpt"
+    const val CHATGPT_RESPONSE = "chatgpt_response"
     const val IMPORT = "import"
     const val RECIPE_EDITOR = "recipe_editor?recipeId={recipeId}&draft={draft}"
     const val PRODUCT_EDITOR = "product_editor?productId={productId}"

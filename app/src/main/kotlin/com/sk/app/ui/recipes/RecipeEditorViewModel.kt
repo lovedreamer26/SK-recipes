@@ -158,7 +158,7 @@ class RecipeEditorViewModel(
         }
     }
 
-    private fun applyDraft(draft: com.sk.app.domain.RecipeDraft) {
+    private suspend fun applyDraft(draft: com.sk.app.domain.RecipeDraft) {
         val ingredients = draft.ingredients.map { ing ->
             IngredientDraft(
                 id = nextIngredientId--,
@@ -192,7 +192,7 @@ class RecipeEditorViewModel(
         state.value = state.value.copy(
             name = draft.name,
             description = draft.description,
-            categoryId = null,
+            categoryId = resolveCategoryId(draft.category),
             tagsText = draft.tags.joinToString(", "),
             difficulty = draft.difficulty,
             prepTime = draft.prep_time_minutes.toString(),
@@ -203,6 +203,22 @@ class RecipeEditorViewModel(
             steps = steps,
             isLoaded = true
         )
+    }
+
+    /**
+     * Категория из ответа ChatGPT сопоставляется с локальным списком категорий.
+     * Совпадение ищется без учёта регистра, при близком названии берётся
+     * подходящая категория, незнакомая — создаётся как пользовательская.
+     */
+    private suspend fun resolveCategoryId(name: String): Long? {
+        val title = name.trim()
+        if (title.isEmpty()) return null
+        val categories = container.recipes.categories()
+        categories.firstOrNull { it.name.equals(title, ignoreCase = true) }?.let { return it.id }
+        categories.firstOrNull {
+            title.contains(it.name, ignoreCase = true) || it.name.contains(title, ignoreCase = true)
+        }?.let { return it.id }
+        return runCatching { container.recipes.insertCategory(title, isCustom = true) }.getOrNull()
     }
 
     // ------------------------------------------------------------- поля формы

@@ -29,6 +29,9 @@ class AppContainer(context: Context) {
     val shopping = ShoppingRepository(database)
     val cooking = CookingRepository(database)
     val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage)
+
+    /** Общее состояние сеанса импорта из ChatGPT. */
+    val chatGptSession = com.sk.app.ui.create.ChatGptSession(context)
 }
 
 class SkApplication : Application() {

@@ -13,6 +13,7 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -25,11 +26,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.sk.app.domain.RecipeDraft
 import com.sk.app.ui.cooking.CookingScreen
 import com.sk.app.ui.create.ChatGptScreen
 import com.sk.app.ui.create.CreateScreen
-import com.sk.app.ui.create.encodeDraft
+import com.sk.app.ui.create.PasteResponseScreen
+import com.sk.app.ui.create.decodeDraft
 import com.sk.app.ui.nav.Routes
 import com.sk.app.ui.nav.TopLevelDestination
 import com.sk.app.ui.products.ProductDetailScreen
@@ -42,7 +43,6 @@ import com.sk.app.ui.settings.SettingsScreen
 import com.sk.app.ui.shopping.ShoppingListScreen
 import com.sk.app.ui.shopping.ShoppingListsScreen
 import com.sk.app.ui.theme.SkTheme
-import kotlinx.serialization.json.Json
 
 class MainActivity : ComponentActivity() {
 
@@ -178,8 +178,28 @@ fun SkApp() {
             composable(Routes.CHATGPT) {
                 ChatGptScreen(
                     onBack = { navController.popBackStack() },
-                    onImported = { draft ->
-                        navController.navigate(Routes.recipeEditor(draft = Uri.encode(encodeDraft(draft))))
+                    onOpenResponse = { navController.navigate(Routes.CHATGPT_RESPONSE) }
+                )
+            }
+
+            composable(Routes.CHATGPT_RESPONSE) {
+                PasteResponseScreen(
+                    onBack = { navController.popBackStack() },
+                    onImported = { draft, repaired, repairs ->
+                        // Формат ответа мог быть восстановлен автоматически —
+                        // сообщаем об этом на экране предпросмотра.
+                        container.chatGptSession.setPreviewNotice(
+                            if (repaired) {
+                                "Формат ответа автоматически исправлен. " +
+                                    "Проверьте рецепт перед сохранением"
+                            } else {
+                                null
+                            }
+                        )
+                        // Черновик передаётся через сессию: большой JSON
+                        // не помещается в аргументы маршрута навигации.
+                        container.chatGptSession.setPendingDraft(draft)
+                        navController.navigate(Routes.recipeEditor())
                     }
                 )
             }
@@ -193,11 +213,13 @@ fun SkApp() {
             ) { entry ->
                 val id = entry.arguments?.getLong("recipeId") ?: -1L
                 val draftEncoded = entry.arguments?.getString("draft").orEmpty()
-                val draft = remember(draftEncoded) {
-                    if (draftEncoded.isBlank()) null
-                    else runCatching {
-                        Json { ignoreUnknownKeys = true }.decodeFromString<RecipeDraft>(Uri.decode(draftEncoded))
-                    }.getOrNull()
+                val session = container.chatGptSession
+                // Черновик приходит либо из маршрута (короткие рецепты),
+                // либо из сеанса импорта — большой JSON не помещается в маршрут.
+                val routeDraft = remember(draftEncoded) { decodeDraft(Uri.decode(draftEncoded)) }
+                val draft = routeDraft ?: session.pendingDraft
+                DisposableEffect(Unit) {
+                    onDispose { session.setPendingDraft(null) }
                 }
                 RecipeEditorScreen(
                     recipeId = if (id > 0) id else null,

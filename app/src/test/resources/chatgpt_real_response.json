@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "name": "Классический домашний борщ с говядиной",
+  "description": "Наваристый домашний борщ с нежной говядиной, свёклой, капустой и ароматной томатной зажаркой. Подаётся со сметаной и свежей зеленью.",
+  "category": "Супы",
+  "tags": ["борщ", "домашняя кухня", "говядина", "свёкла", "первое блюдо"],
+  "difficulty": "medium",
+  "servings": 4,
+  "prep_time_minutes": 20,
+  "cook_time_minutes": 120,
+  "ingredients": [
+    {
+      "id": "ingredient_1",
+      "name": "Говядина на кости",
+      "quantity": 500,
+      "unit": "g",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_2",
+      "name": "Свёкла",
+      "quantity": 2,
+      "unit": "pcs",
+      "note": "Среднего размера",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_3",
+      "name": "Картофель",
+      "quantity": 3,
+      "unit": "pcs",
+      "note": "Среднего размера",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_4",
+      "name": "Белокочанная капуста",
+      "quantity": 250,
+      "unit": "g",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_5",
+      "name": "Морковь",
+      "quantity": 1,
+      "unit": "pcs",
+      "note": "Средняя",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_6",
+      "name": "Репчатый лук",
+      "quantity": 1,
+      "unit": "pcs",
+      "note": "Средний",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_7",
+      "name": "Томатная паста",
+      "quantity": 2,
+      "unit": "tbsp",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_8",
+      "name": "Чеснок",
+      "quantity": 3,
+      "unit": "cloves",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_9",
+      "name": "Растительное масло",
+      "quantity": 2,
+      "unit": "tbsp",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_10",
+      "name": "Уксус 9%",
+      "quantity": 1,
+      "unit": "tbsp",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_11",
+      "name": "Сахар",
+      "quantity": 1,
+      "unit": "tsp",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_12",
+      "name": "Лавровый лист",
+      "quantity": 2,
+      "unit": "pcs",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_13",
+      "name": "Соль",
+      "quantity": 0,
+      "unit": "to_taste",
+      "note": "",
+      "optional": false,
+      "to_taste": true
+    },
+    {
+      "id": "ingredient_14",
+      "name": "Чёрный перец",
+      "quantity": 0,
+      "unit": "to_taste",
+      "note": "",
+      "optional": false,
+      "to_taste": true
+    },
+    {
+      "id": "ingredient_15",
+      "name": "Вода",
+      "quantity": 2.5,
+      "unit": "l",
+      "note": "",
+      "optional": false,
+      "to_taste": false
+    },
+    {
+      "id": "ingredient_16",
+      "name": "Свежая зелень",
+      "quantity": 0,
+      "unit": "to_taste",
+      "note": "Укроп или петрушка",
+      "optional": true,
+      "to_taste": true
+    },
+    {
+      "id": "ingredient_17",
+      "name": "Сметана",
+      "quantity": 0,
+      "unit": "to_taste",
+      "note": "Для подачи",
+      "optional": true,
+      "to_taste": true
+    }
+  ],
+  "steps": [
+    {
+      "order": 1,
+      "title": "Подготовить и сварить бульон",
+      "description": "Говядину промыть, положить в кастрюлю и залить холодной водой. Довести до кипения, снять пену, уменьшить огонь и варить при слабом кипении до мягкости мяса. При необходимости подливать горячую воду.",
+      "ingredient_ids": ["ingredient_1", "ingredient_15"],
+      "timers": [
+        {
+          "name": "Варка говядины",
+          "duration_seconds": 5400
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Подготовить овощи",
+      "description": "Свёклу и морковь очистить и натереть на крупной тёрке. Лук мелко нарезать. Картофель нарезать кубиками, капусту тонко нашинковать. Чеснок измельчить.",
+      "ingredient_ids": ["ingredient_2", "ingredient_3", "ingredient_4", "ingredient_5", "ingredient_6", "ingredient_8"],
+      "timers": []
+    },
+    {
+      "order": 3,
+      "title": "Приготовить свекольную зажарку",
+      "description": "Разогреть растительное масло на сковороде. Обжарить лук до прозрачности, добавить морковь и готовить несколько минут. Добавить свёклу, томатную пасту, уксус и сахар. Перемешать, добавить немного бульона и тушить до мягкости свёклы.",
+      "ingredient_ids": ["ingredient_2", "ingredient_5", "ingredient_6", "ingredient_7", "ingredient_9", "ingredient_10", "ingredient_11"],
+      "timers": [
+        {
+          "name": "Тушение свёклы",
+          "duration_seconds": 900
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "title": "Добавить картофель и капусту",
+      "description": "Готовую говядину вынуть из бульона, отделить от кости и нарезать кусочками. В кипящий бульон добавить картофель и варить около 10 минут. Затем добавить капусту и готовить до её размягчения.",
+      "ingredient_ids": ["ingredient_1", "ingredient_3", "ingredient_4"],
+      "timers": [
+        {
+          "name": "Варка картофеля",
+          "duration_seconds": 600
+        },
+        {
+          "name": "Варка капусты",
+          "duration_seconds": 600
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "title": "Соединить ингредиенты",
+      "description": "Добавить в кастрюлю свекольную зажарку и кусочки говядины. Положить лавровый лист, посолить и поперчить. Варить на слабом огне до полной готовности овощей.",
+      "ingredient_ids": ["ingredient_1", "ingredient_2", "ingredient_7", "ingredient_12", "ingredient_13", "ingredient_14"],
+      "timers": [
+        {
+          "name": "Доведение борща до готовности",
+          "duration_seconds": 600
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "title": "Добавить чеснок и зелень",
+      "description": "Выключить огонь. Добавить измельчённый чеснок и свежую зелень. Перемешать, накрыть крышкой и дать борщу настояться.",
+      "ingredient_ids": ["ingredient_8", "ingredient_16"],
+      "timers": [
+        {
+          "name": "Настаивание борща",
+          "duration_seconds": 1200
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Подать к столу",
+      "description": "Разлить горячий борщ по тарелкам. Добавить сметану и при желании немного свежей зелени.",
+      "ingredient_ids": ["ingredient_17", "ingredient_16"],
+      "timers": []
+    }
+  ],
+  "tips": [
+    "Для насыщенного бульона используйте говядину на кости.",
+    "Не пережаривайте свёклу: тушите её до мягкости, чтобы сохранить насыщенный цвет.",
+    "Уксус помогает сохранить красивый рубиновый оттенок свёклы.",
+    "Не кипятите борщ слишком интенсивно после добавления зажарки.",
+    "На следующий день борщ становится ещё вкуснее благодаря настаиванию."
+  ]
+}
