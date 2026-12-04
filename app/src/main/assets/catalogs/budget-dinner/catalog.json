@@ -1,0 +1,3474 @@
+{
+  "catalog": {
+    "id": "budget-dinner",
+    "name": "Бюджетный ужин",
+    "description": "Сорок сытных ужинов из недорогих продуктов: гречка с мясом, картофель с гарнирами, макароны и запеканки. Понятные шаги и честные пропорции на указанное число порций.",
+    "cover": "photos/cover_budget-dinner.webp",
+    "type": "imported",
+    "sourceCatalogId": "budget-dinner",
+    "sourceVersion": 1,
+    "createdAt": 0
+  },
+  "recipes": [
+    {
+      "id": "bd-01",
+      "name": "Гречка с курицей",
+      "description": "Гречка, куриное филе, масло растительное. 3 порции, ~43 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 28,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "куриное"
+      ],
+      "tips": [
+        "Гречку промойте до прозрачной воды — каша будет рассыпчатой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Куриное филе",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте кубики курицы 8 минут",
+          "description": "Обжарьте кубики курицы 8 минут, добавьте гречку и 400 мл воды, тушите 20 минут.",
+          "seconds": 1680,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "8 минут",
+              "seconds": 480
+            },
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-02",
+      "name": "Макароны по-флотски",
+      "description": "Макароны, фарш, масло растительное. 3 порции, ~27 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "фарш"
+      ],
+      "tips": [
+        "Не перегружайте сковороду: мясо лучше жарить порциями, чем в один слой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фарш",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны",
+          "description": "Отварите макароны.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте фарш 12 минут и смешайте",
+          "description": "Обжарьте фарш 12 минут и смешайте.",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-03",
+      "name": "Жареная картошка",
+      "description": "Картофель, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель"
+      ],
+      "tips": [
+        "Картофель жарьте на сильном огне — он лучше подрумянится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "700",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте брусочками, жарьте 20 минут",
+          "description": "Нарежьте брусочками, жарьте 20 минут, переворачивая.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-04",
+      "name": "Тушёная капуста",
+      "description": "Капуста, томатная паста, масло растительное. 3 порции, ~45 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "капуста",
+        "томатная"
+      ],
+      "tips": [
+        "Соус из томатов не кипятите на сильном огне, иначе он станет кислым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Капуста",
+          "quantity": "700",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нашинкуйте, добавьте пасту и 100 мл воды",
+          "description": "Нашинкуйте, добавьте пасту и 100 мл воды, тушите 30 минут.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "30 минут",
+              "seconds": 1800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-05",
+      "name": "Рис с яйцом",
+      "description": "Рис, яйца, масло растительное. 3 порции, ~20 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 5,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "яйца",
+        "быстро"
+      ],
+      "tips": [
+        "Тушёные овощи держите на слабом огне: они тушатся равномерно и не развариваются."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис, обжарьте с яйцами 5 минут",
+          "description": "Отварите рис, обжарьте с яйцами 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-06",
+      "name": "Картофель с грибами",
+      "description": "Картофель, шампиньоны, масло растительное. 3 порции, ~40 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Макароны солите только после закипания — вкус будет ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "500",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Жарьте картофель 15 минут",
+          "description": "Жарьте картофель 15 минут, добавьте грибы и жарьте ещё 10 минут.",
+          "seconds": 1500,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "15 минут",
+              "seconds": 900
+            },
+            {
+              "name": "10 минут",
+              "seconds": 600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-07",
+      "name": "Куриная печень",
+      "description": "Печень куриная, сметана, масло растительное. 3 порции, ~32 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 17,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "в духовке",
+        "печень",
+        "сметана"
+      ],
+      "tips": [
+        "Перед подачей дайте блюду постоять 5 минут — вкус раскроется лучше."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Печень куриная",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте печень 7 минут",
+          "description": "Обжарьте печень 7 минут, добавьте сметану и тушите 10 минут до полной готовности.",
+          "seconds": 1020,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "7 минут",
+              "seconds": 420
+            },
+            {
+              "name": "10 минут",
+              "seconds": 600
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-08",
+      "name": "Овощное рагу",
+      "description": "Кабачок, картофель, томаты, масло растительное. 3 порции, ~45 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "кабачок",
+        "картофель",
+        "томаты"
+      ],
+      "tips": [
+        "Мясо нарезайте поперёк волокон — оно будет мягче и быстрее приготовится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Кабачок",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Тушите нарезанные овощи с 100 мл воды 30 минут",
+          "description": "Тушите нарезанные овощи с 100 мл воды 30 минут.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "30 минут",
+              "seconds": 1800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-09",
+      "name": "Пшено с тыквой",
+      "description": "Пшено, тыква, масло растительное. 3 порции, ~40 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "пшено",
+        "тыква"
+      ],
+      "tips": [
+        "Гречку промойте до прозрачной воды — каша будет рассыпчатой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Промойте пшено, варите с тыквой и 450 мл воды 25",
+          "description": "Промойте пшено, варите с тыквой и 450 мл воды 25 минут.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-10",
+      "name": "Булгур с овощами",
+      "description": "Булгур, овощная смесь, масло растительное. 3 порции, ~35 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "овощная"
+      ],
+      "tips": [
+        "Не перегружайте сковороду: мясо лучше жарить порциями, чем в один слой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Овощная смесь",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте овощи, добавьте булгур и 400 мл воды",
+          "description": "Обжарьте овощи, добавьте булгур и 400 мл воды, тушите 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-11",
+      "name": "Рис с добавкой «шампиньоны»",
+      "description": "Рис, шампиньоны, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Картофель жарьте на сильном огне — он лучше подрумянится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис до мягкости согласно упаковке",
+          "description": "Отварите рис до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-12",
+      "name": "Рис с добавкой «морковь и горошек»",
+      "description": "Рис, морковь и горошек, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "морковь"
+      ],
+      "tips": [
+        "Соус из томатов не кипятите на сильном огне, иначе он станет кислым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь и горошек",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис до мягкости согласно упаковке",
+          "description": "Отварите рис до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-13",
+      "name": "Рис с добавкой «капуста»",
+      "description": "Рис, капуста, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "капуста"
+      ],
+      "tips": [
+        "Тушёные овощи держите на слабом огне: они тушатся равномерно и не развариваются."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис до мягкости согласно упаковке",
+          "description": "Отварите рис до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-14",
+      "name": "Рис с добавкой «кабачок»",
+      "description": "Рис, кабачок, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "кабачок"
+      ],
+      "tips": [
+        "Макароны солите только после закипания — вкус будет ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис до мягкости согласно упаковке",
+          "description": "Отварите рис до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-15",
+      "name": "Рис с добавкой «фасоль консервированная»",
+      "description": "Рис, фасоль консервированная, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "фасоль"
+      ],
+      "tips": [
+        "Перед подачей дайте блюду постоять 5 минут — вкус раскроется лучше."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис до мягкости согласно упаковке",
+          "description": "Отварите рис до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-16",
+      "name": "Гречка с добавкой «шампиньоны»",
+      "description": "Гречка, шампиньоны, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Мясо нарезайте поперёк волокон — оно будет мягче и быстрее приготовится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите гречка до мягкости согласно упаковке",
+          "description": "Отварите гречка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-17",
+      "name": "Гречка с добавкой «морковь и горошек»",
+      "description": "Гречка, морковь и горошек, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "морковь"
+      ],
+      "tips": [
+        "Гречку промойте до прозрачной воды — каша будет рассыпчатой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь и горошек",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите гречка до мягкости согласно упаковке",
+          "description": "Отварите гречка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-18",
+      "name": "Гречка с добавкой «капуста»",
+      "description": "Гречка, капуста, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "капуста"
+      ],
+      "tips": [
+        "Не перегружайте сковороду: мясо лучше жарить порциями, чем в один слой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите гречка до мягкости согласно упаковке",
+          "description": "Отварите гречка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-19",
+      "name": "Гречка с добавкой «кабачок»",
+      "description": "Гречка, кабачок, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "кабачок"
+      ],
+      "tips": [
+        "Картофель жарьте на сильном огне — он лучше подрумянится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите гречка до мягкости согласно упаковке",
+          "description": "Отварите гречка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-20",
+      "name": "Гречка с добавкой «фасоль консервированная»",
+      "description": "Гречка, фасоль консервированная, масло растительное. 3 порции, ~30 минут.",
+      "category": "Гарниры",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "фасоль"
+      ],
+      "tips": [
+        "Соус из томатов не кипятите на сильном огне, иначе он станет кислым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите гречка до мягкости согласно упаковке",
+          "description": "Отварите гречка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-21",
+      "name": "Булгур с добавкой «шампиньоны»",
+      "description": "Булгур, шампиньоны, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Тушёные овощи держите на слабом огне: они тушатся равномерно и не развариваются."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите булгур до мягкости согласно упаковке",
+          "description": "Отварите булгур до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-22",
+      "name": "Булгур с добавкой «морковь и горошек»",
+      "description": "Булгур, морковь и горошек, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "морковь"
+      ],
+      "tips": [
+        "Макароны солите только после закипания — вкус будет ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь и горошек",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите булгур до мягкости согласно упаковке",
+          "description": "Отварите булгур до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-23",
+      "name": "Булгур с добавкой «капуста»",
+      "description": "Булгур, капуста, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "капуста"
+      ],
+      "tips": [
+        "Перед подачей дайте блюду постоять 5 минут — вкус раскроется лучше."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите булгур до мягкости согласно упаковке",
+          "description": "Отварите булгур до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-24",
+      "name": "Булгур с добавкой «кабачок»",
+      "description": "Булгур, кабачок, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "кабачок"
+      ],
+      "tips": [
+        "Мясо нарезайте поперёк волокон — оно будет мягче и быстрее приготовится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите булгур до мягкости согласно упаковке",
+          "description": "Отварите булгур до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-25",
+      "name": "Булгур с добавкой «фасоль консервированная»",
+      "description": "Булгур, фасоль консервированная, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "фасоль"
+      ],
+      "tips": [
+        "Гречку промойте до прозрачной воды — каша будет рассыпчатой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите булгур до мягкости согласно упаковке",
+          "description": "Отварите булгур до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-26",
+      "name": "Перловка с добавкой «шампиньоны»",
+      "description": "Перловка, шампиньоны, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "перловка",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Не перегружайте сковороду: мясо лучше жарить порциями, чем в один слой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Перловка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите перловка до мягкости согласно упаковке",
+          "description": "Отварите перловка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-27",
+      "name": "Перловка с добавкой «морковь и горошек»",
+      "description": "Перловка, морковь и горошек, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "перловка",
+        "морковь"
+      ],
+      "tips": [
+        "Картофель жарьте на сильном огне — он лучше подрумянится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Перловка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь и горошек",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите перловка до мягкости согласно упаковке",
+          "description": "Отварите перловка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-28",
+      "name": "Перловка с добавкой «капуста»",
+      "description": "Перловка, капуста, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "перловка",
+        "капуста"
+      ],
+      "tips": [
+        "Соус из томатов не кипятите на сильном огне, иначе он станет кислым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Перловка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите перловка до мягкости согласно упаковке",
+          "description": "Отварите перловка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-29",
+      "name": "Перловка с добавкой «кабачок»",
+      "description": "Перловка, кабачок, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "перловка",
+        "кабачок"
+      ],
+      "tips": [
+        "Тушёные овощи держите на слабом огне: они тушатся равномерно и не развариваются."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Перловка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите перловка до мягкости согласно упаковке",
+          "description": "Отварите перловка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-30",
+      "name": "Перловка с добавкой «фасоль консервированная»",
+      "description": "Перловка, фасоль консервированная, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "перловка",
+        "фасоль"
+      ],
+      "tips": [
+        "Макароны солите только после закипания — вкус будет ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Перловка",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите перловка до мягкости согласно упаковке",
+          "description": "Отварите перловка до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-31",
+      "name": "Макароны с добавкой «шампиньоны»",
+      "description": "Макароны, шампиньоны, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Перед подачей дайте блюду постоять 5 минут — вкус раскроется лучше."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны до мягкости согласно упаковке",
+          "description": "Отварите макароны до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-32",
+      "name": "Макароны с добавкой «морковь и горошек»",
+      "description": "Макароны, морковь и горошек, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "морковь"
+      ],
+      "tips": [
+        "Мясо нарезайте поперёк волокон — оно будет мягче и быстрее приготовится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь и горошек",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны до мягкости согласно упаковке",
+          "description": "Отварите макароны до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-33",
+      "name": "Макароны с добавкой «капуста»",
+      "description": "Макароны, капуста, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "капуста"
+      ],
+      "tips": [
+        "Гречку промойте до прозрачной воды — каша будет рассыпчатой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны до мягкости согласно упаковке",
+          "description": "Отварите макароны до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-34",
+      "name": "Макароны с добавкой «кабачок»",
+      "description": "Макароны, кабачок, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "кабачок"
+      ],
+      "tips": [
+        "Не перегружайте сковороду: мясо лучше жарить порциями, чем в один слой."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны до мягкости согласно упаковке",
+          "description": "Отварите макароны до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-35",
+      "name": "Макароны с добавкой «фасоль консервированная»",
+      "description": "Макароны, фасоль консервированная, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "фасоль"
+      ],
+      "tips": [
+        "Картофель жарьте на сильном огне — он лучше подрумянится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны до мягкости согласно упаковке",
+          "description": "Отварите макароны до мягкости согласно упаковке, слейте лишнюю воду.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-36",
+      "name": "Картофель с добавкой «шампиньоны»",
+      "description": "Картофель, шампиньоны, масло растительное. 3 порции, ~50 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Соус из томатов не кипятите на сильном огне, иначе он станет кислым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель кусочками 20 минут",
+          "description": "Отварите картофель кусочками 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-37",
+      "name": "Картофель с добавкой «морковь и горошек»",
+      "description": "Картофель, морковь и горошек, масло растительное. 3 порции, ~50 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "морковь"
+      ],
+      "tips": [
+        "Тушёные овощи держите на слабом огне: они тушатся равномерно и не развариваются."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь и горошек",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель кусочками 20 минут",
+          "description": "Отварите картофель кусочками 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-38",
+      "name": "Картофель с добавкой «капуста»",
+      "description": "Картофель, капуста, масло растительное. 3 порции, ~50 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "капуста"
+      ],
+      "tips": [
+        "Макароны солите только после закипания — вкус будет ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель кусочками 20 минут",
+          "description": "Отварите картофель кусочками 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-39",
+      "name": "Картофель с добавкой «кабачок»",
+      "description": "Картофель, кабачок, масло растительное. 3 порции, ~50 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "кабачок"
+      ],
+      "tips": [
+        "Перед подачей дайте блюду постоять 5 минут — вкус раскроется лучше."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель кусочками 20 минут",
+          "description": "Отварите картофель кусочками 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bd-40",
+      "name": "Картофель с добавкой «фасоль консервированная»",
+      "description": "Картофель, фасоль консервированная, масло растительное. 3 порции, ~50 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "фасоль"
+      ],
+      "tips": [
+        "Мясо нарезайте поперёк волокон — оно будет мягче и быстрее приготовится."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель кусочками 20 минут",
+          "description": "Отварите картофель кусочками 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте добавку, если необходимо",
+          "description": "Нарежьте добавку, если необходимо, обжарьте 8–12 минут до мягкости (консервированную фасоль достаточно прогреть).",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Соедините и прогрейте 3 минуты",
+          "description": "Соедините и прогрейте 3 минуты.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

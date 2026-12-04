@@ -1,0 +1,3588 @@
+{
+  "catalog": {
+    "id": "budget-breakfast",
+    "name": "Бюджетный завтрак",
+    "description": "Сорок быстрых завтраков: сырники, омлеты, каши, тосты и блинчики. Всё из продуктов, которые есть в обычном магазине у дома.",
+    "cover": "photos/cover_budget-breakfast.webp",
+    "type": "imported",
+    "sourceCatalogId": "budget-breakfast",
+    "sourceVersion": 1,
+    "createdAt": 0
+  },
+  "recipes": [
+    {
+      "id": "bf-01",
+      "name": "Сырники",
+      "description": "Творог, яйцо, мука, сахар. 2 порции, ~19 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 4,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "творог",
+        "яйцо",
+        "быстро"
+      ],
+      "tips": [
+        "Муку в тесто для сырников добавляйте постепенно — тесто останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Творог",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте, сформируйте лепёшки",
+          "description": "Смешайте, сформируйте лепёшки, жарьте по 4 минуты с каждой стороны.",
+          "seconds": 240,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "4 минуты",
+              "seconds": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-02",
+      "name": "Омлет",
+      "description": "Яйца, молоко. 2 порции, ~17 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 7,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "яйца",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Омлет взбивайте венчиком 40–60 секунд до однородной пены."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Яйца",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "80",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Взбейте и готовьте под крышкой 7 минут",
+          "description": "Взбейте и готовьте под крышкой 7 минут.",
+          "seconds": 420,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "7 минут",
+              "seconds": 420
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-03",
+      "name": "Оладьи",
+      "description": "Кефир, мука, яйцо, сода, сахар. 2 порции, ~17 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 2,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "кефир",
+        "мука",
+        "быстро"
+      ],
+      "tips": [
+        "Кашу на молоке снимите с огня и дайте постоять 5 минут — она станет гуще."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кефир",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука",
+          "quantity": "160",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сода",
+          "quantity": "2",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте, жарьте небольшими порциями по 2 минуты с",
+          "description": "Смешайте, жарьте небольшими порциями по 2 минуты с каждой стороны.",
+          "seconds": 120,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "2 минуты",
+              "seconds": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-04",
+      "name": "Гренки",
+      "description": "Хлеб, яйца, молоко. 2 порции, ~17 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 2,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "хлеб",
+        "яйца",
+        "быстро"
+      ],
+      "tips": [
+        "Блины пеките на хорошо прогретой сковороде: первый всегда «съест» масло."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Хлеб",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "50",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обмакните хлеб в смесь яиц и молока",
+          "description": "Обмакните хлеб в смесь яиц и молока, жарьте по 2 минуты.",
+          "seconds": 120,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": [
+            {
+              "name": "2 минуты",
+              "seconds": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-05",
+      "name": "Яичница с томатами",
+      "description": "Яйца, томаты. 2 порции, ~14 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 4,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "яйца",
+        "томаты",
+        "быстро"
+      ],
+      "tips": [
+        "Чтобы тосты были хрустящи, нарежьте хлеб заранее и слегка подсушите."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Яйца",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте томаты 4 минуты",
+          "description": "Обжарьте томаты 4 минуты, добавьте яйца и готовьте до схватывания белка.",
+          "seconds": 240,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "4 минуты",
+              "seconds": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-06",
+      "name": "Творожная запеканка",
+      "description": "Творог, яйца, манка, сахар. 2 порции, ~60 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 25,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "творог",
+        "яйца",
+        "манка"
+      ],
+      "tips": [
+        "Яйца варите 8–10 минут после закипания — желток останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Творог",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Манка",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте, оставьте на 10 минут",
+          "description": "Смешайте, оставьте на 10 минут, выпекайте 35 минут при 180 °C.",
+          "seconds": 2700,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "10 минут",
+              "seconds": 600
+            },
+            {
+              "name": "35 минут",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-07",
+      "name": "Горячие бутерброды",
+      "description": "Хлеб, сыр, томаты. 2 порции, ~23 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 8,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "хлеб",
+        "томаты",
+        "быстро"
+      ],
+      "tips": [
+        "Творог для сырников протирайте через сито: сырники будут нежнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Хлеб",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Выложите начинку на хлеб",
+          "description": "Выложите начинку на хлеб, запекайте 8 минут при 200 °C.",
+          "seconds": 480,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "8 минут",
+              "seconds": 480
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-08",
+      "name": "Лаваш с яйцом",
+      "description": "Лаваш, яйца, сыр. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "лаваш",
+        "яйца",
+        "быстро"
+      ],
+      "tips": [
+        "Сырники лучше жарить на среднем огне: так они пропекутся, но не подгорят."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Лаваш",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Заверните варёные яйца и сыр в лаваш",
+          "description": "Заверните варёные яйца и сыр в лаваш, обжарьте по 3 минуты.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            1,
+            2
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-09",
+      "name": "Банановые панкейки",
+      "description": "Банан, яйцо, мука, молоко. 2 порции, ~17 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 2,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "банан",
+        "яйцо",
+        "быстро"
+      ],
+      "tips": [
+        "Муку в тесто для сырников добавляйте постепенно — тесто останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Банан",
+          "quantity": "120",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука",
+          "quantity": "70",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "60",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Разомните банан, смешайте всё",
+          "description": "Разомните банан, смешайте всё, жарьте по 2 минуты.",
+          "seconds": 120,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "2 минуты",
+              "seconds": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-10",
+      "name": "Яичный салат на тосте",
+      "description": "Яйца, хлеб, йогурт. 2 порции, ~35 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "яйца",
+        "хлеб"
+      ],
+      "tips": [
+        "Омлет взбивайте венчиком 40–60 секунд до однородной пены."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Яйца",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Хлеб",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Йогурт",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Сварите яйца вкрутую",
+          "description": "Сварите яйца вкрутую, измельчите, смешайте с йогуртом и выложите на тост.",
+          "seconds": null,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "bf-11",
+      "name": "Каша: овсяные хлопья и яблоко",
+      "description": "Овсяные хлопья, молоко, вода, яблоко. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "овсяные",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Кашу на молоке снимите с огня и дайте постоять 5 минут — она станет гуще."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-12",
+      "name": "Каша: овсяные хлопья и банан",
+      "description": "Овсяные хлопья, молоко, вода, банан. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "овсяные",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Блины пеките на хорошо прогретой сковороде: первый всегда «съест» масло."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Банан",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-13",
+      "name": "Каша: овсяные хлопья и груша",
+      "description": "Овсяные хлопья, молоко, вода, груша. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "овсяные",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Чтобы тосты были хрустящи, нарежьте хлеб заранее и слегка подсушите."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Груша",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-14",
+      "name": "Каша: овсяные хлопья и изюм",
+      "description": "Овсяные хлопья, молоко, вода, изюм. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "овсяные",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Яйца варите 8–10 минут после закипания — желток останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [
+            3
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-15",
+      "name": "Каша: овсяные хлопья и тыква",
+      "description": "Овсяные хлопья, молоко, вода, тыква. 2 порции, ~50 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "овсяные",
+        "молоко"
+      ],
+      "tips": [
+        "Творог для сырников протирайте через сито: сырники будут нежнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тыкву нарежьте мелко и варите вместе с крупой до",
+          "description": "Тыкву нарежьте мелко и варите вместе с крупой до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "bf-16",
+      "name": "Каша: рис и яблоко",
+      "description": "Рис, молоко, вода, яблоко. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "молоко",
+        "яблоко",
+        "быстро"
+      ],
+      "tips": [
+        "Сырники лучше жарить на среднем огне: так они пропекутся, но не подгорят."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-17",
+      "name": "Каша: рис и банан",
+      "description": "Рис, молоко, вода, банан. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "молоко",
+        "банан",
+        "быстро"
+      ],
+      "tips": [
+        "Муку в тесто для сырников добавляйте постепенно — тесто останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Банан",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-18",
+      "name": "Каша: рис и груша",
+      "description": "Рис, молоко, вода, груша. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "молоко",
+        "груша",
+        "быстро"
+      ],
+      "tips": [
+        "Омлет взбивайте венчиком 40–60 секунд до однородной пены."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Груша",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-19",
+      "name": "Каша: рис и изюм",
+      "description": "Рис, молоко, вода, изюм. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "молоко",
+        "изюм",
+        "быстро"
+      ],
+      "tips": [
+        "Кашу на молоке снимите с огня и дайте постоять 5 минут — она станет гуще."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [
+            3
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-20",
+      "name": "Каша: рис и тыква",
+      "description": "Рис, молоко, вода, тыква. 2 порции, ~50 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "молоко",
+        "тыква"
+      ],
+      "tips": [
+        "Блины пеките на хорошо прогретой сковороде: первый всегда «съест» масло."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тыкву нарежьте мелко и варите вместе с крупой до",
+          "description": "Тыкву нарежьте мелко и варите вместе с крупой до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "bf-21",
+      "name": "Каша: пшено и яблоко",
+      "description": "Пшено, молоко, вода, яблоко. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "пшено",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Чтобы тосты были хрустящи, нарежьте хлеб заранее и слегка подсушите."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-22",
+      "name": "Каша: пшено и банан",
+      "description": "Пшено, молоко, вода, банан. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "пшено",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Яйца варите 8–10 минут после закипания — желток останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Банан",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-23",
+      "name": "Каша: пшено и груша",
+      "description": "Пшено, молоко, вода, груша. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "пшено",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Творог для сырников протирайте через сито: сырники будут нежнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Груша",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-24",
+      "name": "Каша: пшено и изюм",
+      "description": "Пшено, молоко, вода, изюм. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "пшено",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Сырники лучше жарить на среднем огне: так они пропекутся, но не подгорят."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [
+            3
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-25",
+      "name": "Каша: пшено и тыква",
+      "description": "Пшено, молоко, вода, тыква. 2 порции, ~50 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "пшено",
+        "молоко"
+      ],
+      "tips": [
+        "Муку в тесто для сырников добавляйте постепенно — тесто останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тыкву нарежьте мелко и варите вместе с крупой до",
+          "description": "Тыкву нарежьте мелко и варите вместе с крупой до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "bf-26",
+      "name": "Каша: манка и яблоко",
+      "description": "Манка, молоко, вода, яблоко. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "манка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Омлет взбивайте венчиком 40–60 секунд до однородной пены."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Манка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-27",
+      "name": "Каша: манка и банан",
+      "description": "Манка, молоко, вода, банан. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "манка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Кашу на молоке снимите с огня и дайте постоять 5 минут — она станет гуще."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Манка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Банан",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-28",
+      "name": "Каша: манка и груша",
+      "description": "Манка, молоко, вода, груша. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "манка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Блины пеките на хорошо прогретой сковороде: первый всегда «съест» масло."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Манка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Груша",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-29",
+      "name": "Каша: манка и изюм",
+      "description": "Манка, молоко, вода, изюм. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "манка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Чтобы тосты были хрустящи, нарежьте хлеб заранее и слегка подсушите."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Манка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [
+            3
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-30",
+      "name": "Каша: манка и тыква",
+      "description": "Манка, молоко, вода, тыква. 2 порции, ~50 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "манка",
+        "молоко"
+      ],
+      "tips": [
+        "Яйца варите 8–10 минут после закипания — желток останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Манка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тыкву нарежьте мелко и варите вместе с крупой до",
+          "description": "Тыкву нарежьте мелко и варите вместе с крупой до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "bf-31",
+      "name": "Каша: гречка и яблоко",
+      "description": "Гречка, молоко, вода, яблоко. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "гречка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Творог для сырников протирайте через сито: сырники будут нежнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-32",
+      "name": "Каша: гречка и банан",
+      "description": "Гречка, молоко, вода, банан. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "гречка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Сырники лучше жарить на среднем огне: так они пропекутся, но не подгорят."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Банан",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-33",
+      "name": "Каша: гречка и груша",
+      "description": "Гречка, молоко, вода, груша. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "гречка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Муку в тесто для сырников добавляйте постепенно — тесто останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Груша",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-34",
+      "name": "Каша: гречка и изюм",
+      "description": "Гречка, молоко, вода, изюм. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "гречка",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Омлет взбивайте венчиком 40–60 секунд до однородной пены."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [
+            3
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-35",
+      "name": "Каша: гречка и тыква",
+      "description": "Гречка, молоко, вода, тыква. 2 порции, ~50 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "гречка",
+        "молоко"
+      ],
+      "tips": [
+        "Кашу на молоке снимите с огня и дайте постоять 5 минут — она станет гуще."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тыкву нарежьте мелко и варите вместе с крупой до",
+          "description": "Тыкву нарежьте мелко и варите вместе с крупой до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "bf-36",
+      "name": "Каша: кукурузная крупа и яблоко",
+      "description": "Кукурузная крупа, молоко, вода, яблоко. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "кукурузная",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Блины пеките на хорошо прогретой сковороде: первый всегда «съест» масло."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кукурузная крупа",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-37",
+      "name": "Каша: кукурузная крупа и банан",
+      "description": "Кукурузная крупа, молоко, вода, банан. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "кукурузная",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Чтобы тосты были хрустящи, нарежьте хлеб заранее и слегка подсушите."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кукурузная крупа",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Банан",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-38",
+      "name": "Каша: кукурузная крупа и груша",
+      "description": "Кукурузная крупа, молоко, вода, груша. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "кукурузная",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Яйца варите 8–10 минут после закипания — желток останется мягким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кукурузная крупа",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Груша",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-39",
+      "name": "Каша: кукурузная крупа и изюм",
+      "description": "Кукурузная крупа, молоко, вода, изюм. 2 порции, ~18 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 3,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "кукурузная",
+        "молоко",
+        "быстро"
+      ],
+      "tips": [
+        "Творог для сырников протирайте через сито: сырники будут нежнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кукурузная крупа",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте нарезанный фрукт или промытый изюм за 3",
+          "description": "Добавьте нарезанный фрукт или промытый изюм за 3 минуты до конца.",
+          "seconds": 180,
+          "ingredients": [
+            3
+          ],
+          "timers": [
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bf-40",
+      "name": "Каша: кукурузная крупа и тыква",
+      "description": "Кукурузная крупа, молоко, вода, тыква. 2 порции, ~50 минут.",
+      "category": "Завтраки",
+      "photo": null,
+      "servings": 2,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "в кастрюле",
+        "кукурузная",
+        "молоко"
+      ],
+      "tips": [
+        "Сырники лучше жарить на среднем огне: так они пропекутся, но не подгорят."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кукурузная крупа",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Тыква",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Доведите молоко с водой до кипения",
+          "description": "Доведите молоко с водой до кипения, всыпьте крупу, помешивая.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите до мягкости по инструкции на упаковке",
+          "description": "Варите до мягкости по инструкции на упаковке.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тыкву нарежьте мелко и варите вместе с крупой до",
+          "description": "Тыкву нарежьте мелко и варите вместе с крупой до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        }
+      ]
+    }
+  ]
+}

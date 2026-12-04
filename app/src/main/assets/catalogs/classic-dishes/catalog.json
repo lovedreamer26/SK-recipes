@@ -1,0 +1,3751 @@
+{
+  "catalog": {
+    "id": "classic-dishes",
+    "name": "Классические блюда",
+    "description": "Сорок проверенных классических блюд: бефстроганов, гуляш, борщ, котлеты, салаты и запеканки. Рецепты, которые знают в каждой семье.",
+    "cover": "photos/cover_classic-dishes.webp",
+    "type": "imported",
+    "sourceCatalogId": "classic-dishes",
+    "sourceVersion": 1,
+    "createdAt": 0
+  },
+  "recipes": [
+    {
+      "id": "cd-01",
+      "name": "Бефстроганов",
+      "description": "Говядина, сметана, лук, мука, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "сметана"
+      ],
+      "tips": [
+        "Соус из сметаны с мукой держите на слабом огне: он не свернётся."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте мясо полосками",
+          "description": "Нарежьте мясо полосками, обжарьте с луком, добавьте муку и сметану, тушите до мягкости.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            2,
+            3
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cd-02",
+      "name": "Плов",
+      "description": "Рис, баранина, морковь, лук, масло растительное. 3 порции, ~70 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 55,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "баранина",
+        "морковь"
+      ],
+      "tips": [
+        "Лук для обжарки режьте полукольцами — он отдаст больше сока."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Баранина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте мясо и овощи",
+          "description": "Обжарьте мясо и овощи, добавьте 600 мл воды, тушите 30 минут, всыпьте рис и готовьте 25 минут.",
+          "seconds": 3300,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "30 минут",
+              "seconds": 1800
+            },
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-03",
+      "name": "Карбонара",
+      "description": "Спагетти, гуанчале, яичные желтки, пекорино, масло растительное. 3 порции, ~40 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "спагетти",
+        "гуанчале"
+      ],
+      "tips": [
+        "Соль слоями, а не только в конце: мясо приготовится вкуснее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Спагетти",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Гуанчале",
+          "quantity": "120",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яичные желтки",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Пекорино",
+          "quantity": "70",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите пасту, обжарьте гуанчале",
+          "description": "Отварите пасту, обжарьте гуанчале.",
+          "seconds": null,
+          "ingredients": [
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте горячую пасту с пастеризованными желтками",
+          "description": "Смешайте горячую пасту с пастеризованными желтками и сыром вне огня.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cd-04",
+      "name": "Оливье",
+      "description": "Картофель, морковь, яйца, колбаса, огурцы солёные. 3 порции, ~45 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 25,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "в кастрюле",
+        "картофель",
+        "морковь"
+      ],
+      "tips": [
+        "Бульон для бефстроганова лучше делать на кости — он будет наваристым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Колбаса",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Огурцы солёные",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горошек",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Майонез",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите овощи и яйца",
+          "description": "Отварите овощи и яйца, остудите, нарежьте кубиками и смешайте.",
+          "seconds": null,
+          "ingredients": [
+            2
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cd-05",
+      "name": "Гуляш",
+      "description": "Говядина, лук, томатная паста, паприка, масло растительное. 3 порции, ~105 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 90,
+      "difficulty": "hard",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "томатная"
+      ],
+      "tips": [
+        "Картофель сажайте в горячее масло — он сразу схватит корочку."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "450",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Паприка",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте мясо и лук",
+          "description": "Обжарьте мясо и лук, добавьте пасту, паприку и 350 мл воды, тушите 90 минут.",
+          "seconds": 5400,
+          "ingredients": [
+            1,
+            3
+          ],
+          "timers": [
+            {
+              "name": "90 минут",
+              "seconds": 5400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-06",
+      "name": "Жюльен",
+      "description": "Шампиньоны, курица, сливки, сыр, масло растительное. 3 порции, ~30 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "шампиньоны",
+        "курица"
+      ],
+      "tips": [
+        "Салат заправляйте в самом конце — так он не потечёт."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Курица",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте курицу и грибы",
+          "description": "Обжарьте курицу и грибы, добавьте сливки, посыпьте сыром и запекайте 15 минут при 190 °C.",
+          "seconds": 900,
+          "ingredients": [
+            1,
+            2,
+            3
+          ],
+          "timers": [
+            {
+              "name": "15 минут",
+              "seconds": 900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-07",
+      "name": "Шакшука",
+      "description": "Яйца, томаты, перец, лук, масло растительное. 3 порции, ~30 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "яйца",
+        "томаты"
+      ],
+      "tips": [
+        "Горячее мясо дайте «отдохнуть» 5 минут перед подачей — сок не вытечет."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Яйца",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Тушите овощи 15 минут",
+          "description": "Тушите овощи 15 минут, сделайте углубления, добавьте яйца и готовьте под крышкой до готовности.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "15 минут",
+              "seconds": 900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-08",
+      "name": "Рататуй",
+      "description": "Баклажан, кабачок, томаты, перец, масло растительное. 3 порции, ~60 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "баклажан",
+        "кабачок",
+        "томаты"
+      ],
+      "tips": [
+        "Мясо обжаривайте на сильном огне до золотистой корочки — вкус будет насыщеннее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Баклажан",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте овощи, уложите в форму",
+          "description": "Нарежьте овощи, уложите в форму, запекайте 45 минут при 180 °C.",
+          "seconds": 2700,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "45 минут",
+              "seconds": 2700
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-09",
+      "name": "Цезарь с курицей",
+      "description": "Курица, романо, хлеб, пармезан, соус цезарь. 3 порции, ~40 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "курица",
+        "романо"
+      ],
+      "tips": [
+        "Соус из сметаны с мукой держите на слабом огне: он не свернётся."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Курица",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Романо",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Хлеб",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Пармезан",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соус цезарь",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте курицу до готовности",
+          "description": "Обжарьте курицу до готовности, подсушите хлеб, смешайте с салатом и соусом.",
+          "seconds": null,
+          "ingredients": [
+            0,
+            2,
+            4
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cd-10",
+      "name": "Ризотто с грибами",
+      "description": "Рис арборио, грибы, бульон, пармезан, масло растительное. 3 порции, ~35 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "грибы",
+        "бульон"
+      ],
+      "tips": [
+        "Лук для обжарки режьте полукольцами — он отдаст больше сока."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис арборио",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Грибы",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Бульон",
+          "quantity": "750",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Пармезан",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте грибы и рис",
+          "description": "Обжарьте грибы и рис, постепенно вливайте горячий бульон 20 минут, вмешайте сыр.",
+          "seconds": 1200,
+          "ingredients": [
+            0,
+            1,
+            2
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-11",
+      "name": "Куриное филе — томатном вариант",
+      "description": "Куриное филе, томаты, чеснок, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "куриное",
+        "томаты"
+      ],
+      "tips": [
+        "Соль слоями, а не только в конце: мясо приготовится вкуснее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-12",
+      "name": "Куриное филе — сливочном вариант",
+      "description": "Куриное филе, сливки, лук, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "куриное",
+        "сливки"
+      ],
+      "tips": [
+        "Бульон для бефстроганова лучше делать на кости — он будет наваристым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-13",
+      "name": "Куриное филе — горчичном вариант",
+      "description": "Куриное филе, сметана, горчица, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "куриное",
+        "сметана"
+      ],
+      "tips": [
+        "Картофель сажайте в горячее масло — он сразу схватит корочку."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-14",
+      "name": "Куриное филе — с грибами вариант",
+      "description": "Куриное филе, шампиньоны, сливки, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "куриное",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Салат заправляйте в самом конце — так он не потечёт."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-15",
+      "name": "Куриное филе — с овощами вариант",
+      "description": "Куриное филе, перец, морковь, томаты, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "куриное",
+        "морковь"
+      ],
+      "tips": [
+        "Горячее мясо дайте «отдохнуть» 5 минут перед подачей — сок не вытечет."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-16",
+      "name": "Свинина — томатном вариант",
+      "description": "Свинина, томаты, чеснок, масло растительное. 3 порции, ~50 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "свинина",
+        "томаты"
+      ],
+      "tips": [
+        "Мясо обжаривайте на сильном огне до золотистой корочки — вкус будет насыщеннее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свинина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 25–35 минут до полной готовности",
+          "description": "Тушите 25–35 минут до полной готовности.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "35 минут",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-17",
+      "name": "Свинина — сливочном вариант",
+      "description": "Свинина, сливки, лук, масло растительное. 3 порции, ~50 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "свинина",
+        "сливки"
+      ],
+      "tips": [
+        "Соус из сметаны с мукой держите на слабом огне: он не свернётся."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свинина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 25–35 минут до полной готовности",
+          "description": "Тушите 25–35 минут до полной готовности.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "35 минут",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-18",
+      "name": "Свинина — горчичном вариант",
+      "description": "Свинина, сметана, горчица, масло растительное. 3 порции, ~50 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "свинина",
+        "сметана"
+      ],
+      "tips": [
+        "Лук для обжарки режьте полукольцами — он отдаст больше сока."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свинина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 25–35 минут до полной готовности",
+          "description": "Тушите 25–35 минут до полной готовности.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "35 минут",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-19",
+      "name": "Свинина — с грибами вариант",
+      "description": "Свинина, шампиньоны, сливки, масло растительное. 3 порции, ~50 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "свинина",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Соль слоями, а не только в конце: мясо приготовится вкуснее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свинина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 25–35 минут до полной готовности",
+          "description": "Тушите 25–35 минут до полной готовности.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "35 минут",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-20",
+      "name": "Свинина — с овощами вариант",
+      "description": "Свинина, перец, морковь, томаты, масло растительное. 3 порции, ~50 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "свинина",
+        "морковь"
+      ],
+      "tips": [
+        "Бульон для бефстроганова лучше делать на кости — он будет наваристым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свинина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 25–35 минут до полной готовности",
+          "description": "Тушите 25–35 минут до полной готовности.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "35 минут",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-21",
+      "name": "Говядина — томатном вариант",
+      "description": "Говядина, томаты, чеснок, масло растительное. 3 порции, ~105 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 90,
+      "difficulty": "hard",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "томаты"
+      ],
+      "tips": [
+        "Картофель сажайте в горячее масло — он сразу схватит корочку."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 60–90 минут до мягкости",
+          "description": "Тушите 60–90 минут до мягкости.",
+          "seconds": 5400,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "90 минут",
+              "seconds": 5400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-22",
+      "name": "Говядина — сливочном вариант",
+      "description": "Говядина, сливки, лук, масло растительное. 3 порции, ~105 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 90,
+      "difficulty": "hard",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "сливки"
+      ],
+      "tips": [
+        "Салат заправляйте в самом конце — так он не потечёт."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 60–90 минут до мягкости",
+          "description": "Тушите 60–90 минут до мягкости.",
+          "seconds": 5400,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "90 минут",
+              "seconds": 5400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-23",
+      "name": "Говядина — горчичном вариант",
+      "description": "Говядина, сметана, горчица, масло растительное. 3 порции, ~105 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 90,
+      "difficulty": "hard",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "сметана"
+      ],
+      "tips": [
+        "Горячее мясо дайте «отдохнуть» 5 минут перед подачей — сок не вытечет."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 60–90 минут до мягкости",
+          "description": "Тушите 60–90 минут до мягкости.",
+          "seconds": 5400,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "90 минут",
+              "seconds": 5400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-24",
+      "name": "Говядина — с грибами вариант",
+      "description": "Говядина, шампиньоны, сливки, масло растительное. 3 порции, ~105 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 90,
+      "difficulty": "hard",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Мясо обжаривайте на сильном огне до золотистой корочки — вкус будет насыщеннее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 60–90 минут до мягкости",
+          "description": "Тушите 60–90 минут до мягкости.",
+          "seconds": 5400,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "90 минут",
+              "seconds": 5400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-25",
+      "name": "Говядина — с овощами вариант",
+      "description": "Говядина, перец, морковь, томаты, масло растительное. 3 порции, ~105 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 90,
+      "difficulty": "hard",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "говядина",
+        "морковь"
+      ],
+      "tips": [
+        "Соус из сметаны с мукой держите на слабом огне: он не свернётся."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Говядина",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 60–90 минут до мягкости",
+          "description": "Тушите 60–90 минут до мягкости.",
+          "seconds": 5400,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "90 минут",
+              "seconds": 5400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-26",
+      "name": "Филе индейки — томатном вариант",
+      "description": "Филе индейки, томаты, чеснок, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "томаты"
+      ],
+      "tips": [
+        "Лук для обжарки режьте полукольцами — он отдаст больше сока."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе индейки",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-27",
+      "name": "Филе индейки — сливочном вариант",
+      "description": "Филе индейки, сливки, лук, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "сливки"
+      ],
+      "tips": [
+        "Соль слоями, а не только в конце: мясо приготовится вкуснее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе индейки",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-28",
+      "name": "Филе индейки — горчичном вариант",
+      "description": "Филе индейки, сметана, горчица, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "сметана"
+      ],
+      "tips": [
+        "Бульон для бефстроганова лучше делать на кости — он будет наваристым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе индейки",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-29",
+      "name": "Филе индейки — с грибами вариант",
+      "description": "Филе индейки, шампиньоны, сливки, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Картофель сажайте в горячее масло — он сразу схватит корочку."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе индейки",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-30",
+      "name": "Филе индейки — с овощами вариант",
+      "description": "Филе индейки, перец, морковь, томаты, масло растительное. 3 порции, ~35 минут.",
+      "category": "Мясные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "морковь"
+      ],
+      "tips": [
+        "Салат заправляйте в самом конце — так он не потечёт."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе индейки",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 15–20 минут до полной готовности",
+          "description": "Тушите 15–20 минут до полной готовности.",
+          "seconds": 1200,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-31",
+      "name": "Филе трески — томатном вариант",
+      "description": "Филе трески, томаты, чеснок, масло растительное. 3 порции, ~27 минут.",
+      "category": "Рыбные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "томаты"
+      ],
+      "tips": [
+        "Горячее мясо дайте «отдохнуть» 5 минут перед подачей — сок не вытечет."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе трески",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-32",
+      "name": "Филе трески — сливочном вариант",
+      "description": "Филе трески, сливки, лук, масло растительное. 3 порции, ~27 минут.",
+      "category": "Рыбные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "сливки"
+      ],
+      "tips": [
+        "Мясо обжаривайте на сильном огне до золотистой корочки — вкус будет насыщеннее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе трески",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-33",
+      "name": "Филе трески — горчичном вариант",
+      "description": "Филе трески, сметана, горчица, масло растительное. 3 порции, ~27 минут.",
+      "category": "Рыбные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "сметана"
+      ],
+      "tips": [
+        "Соус из сметаны с мукой держите на слабом огне: он не свернётся."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе трески",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-34",
+      "name": "Филе трески — с грибами вариант",
+      "description": "Филе трески, шампиньоны, сливки, масло растительное. 3 порции, ~27 минут.",
+      "category": "Рыбные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "шампиньоны"
+      ],
+      "tips": [
+        "Лук для обжарки режьте полукольцами — он отдаст больше сока."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе трески",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-35",
+      "name": "Филе трески — с овощами вариант",
+      "description": "Филе трески, перец, морковь, томаты, масло растительное. 3 порции, ~27 минут.",
+      "category": "Рыбные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "филе",
+        "морковь"
+      ],
+      "tips": [
+        "Соль слоями, а не только в конце: мясо приготовится вкуснее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Филе трески",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-36",
+      "name": "Шампиньоны — томатном вариант",
+      "description": "Шампиньоны, томаты, чеснок, масло растительное. 3 порции, ~27 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "шампиньоны",
+        "томаты"
+      ],
+      "tips": [
+        "Бульон для бефстроганова лучше делать на кости — он будет наваристым."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "5",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-37",
+      "name": "Шампиньоны — сливочном вариант",
+      "description": "Шампиньоны, сливки, лук, масло растительное. 3 порции, ~27 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "шампиньоны",
+        "сливки"
+      ],
+      "tips": [
+        "Картофель сажайте в горячее масло — он сразу схватит корочку."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-38",
+      "name": "Шампиньоны — горчичном вариант",
+      "description": "Шампиньоны, сметана, горчица, масло растительное. 3 порции, ~27 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "шампиньоны",
+        "сметана"
+      ],
+      "tips": [
+        "Салат заправляйте в самом конце — так он не потечёт."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-39",
+      "name": "Шампиньоны — с сыром вариант",
+      "description": "Шампиньоны, сливки, сыр, масло растительное. 3 порции, ~27 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "шампиньоны",
+        "сливки"
+      ],
+      "tips": [
+        "Горячее мясо дайте «отдохнуть» 5 минут перед подачей — сок не вытечет."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd-40",
+      "name": "Шампиньоны — с овощами вариант",
+      "description": "Шампиньоны, перец, морковь, томаты, масло растительное. 3 порции, ~27 минут.",
+      "category": "Основные блюда",
+      "photo": null,
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 12,
+      "difficulty": "medium",
+      "tags": [
+        "классика",
+        "на сковороде",
+        "шампиньоны",
+        "морковь"
+      ],
+      "tips": [
+        "Мясо обжаривайте на сильном огне до золотистой корочки — вкус будет насыщеннее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "если не указано отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте основной продукт",
+          "description": "Нарежьте основной продукт, обжарьте в масле.",
+          "seconds": null,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте ингредиенты соуса и 50 мл воды при",
+          "description": "Добавьте ингредиенты соуса и 50 мл воды при необходимости.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Тушите 8–12 минут до готовности",
+          "description": "Тушите 8–12 минут до готовности.",
+          "seconds": 720,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "12 минут",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

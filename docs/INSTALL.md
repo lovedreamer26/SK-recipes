@@ -6,7 +6,7 @@
 |---|---|
 | Операционная система | Android 8.0 (API 26) и новее |
 | Архитектура | armeabi-v7a, arm64-v8a, x86, x86_64 (universal APK) |
-| Свободное место | ~20 МБ (в состав входит библиотека из 80 рецептов с фотографиями) |
+| Свободное место | ~20 МБ (в состав входит библиотека из 280 рецептов: 80 с фотографиями и 200 без) |
 | Разрешения | запрашиваются по необходимости: уведомления (Android 13+), точные будильники (Android 12+) |
 
 Регистрация, авторизация и подключение к сети не требуются.
@@ -21,8 +21,8 @@
 [lovedreamer26/SK-recipes](https://github.com/lovedreamer26/SK-recipes):
 
 - https://github.com/lovedreamer26/SK-recipes/releases/latest — страница релиза;
-- `SK-1.1.0-release.apk` — готовый подписанный APK (7 866 897 Б,
-  SHA-256 `BAC9D3323FDFEBCFCE04C4A7B19929EF9463FBA3194F1AC802344C559D0506EC`);
+- `SK-1.1.0-release.apk` — готовый подписанный APK (7 955 889 Б,
+  SHA-256 `D1829B3F97AA6E0C751B4677DCE6CB067277668D2FD4205D53674EAEF5A1F3CA`);
 - `SK-v1.1.0-source-and-release.zip` — исходный код и APK одним архивом.
 
 Готовый APK лежит и в самом репозитории: `dist/SK-1.1.0-release.apk`.
@@ -128,8 +128,8 @@ apksigner verify --print-certs dist/SK-1.1.0-release.apk
 
 | Параметр | Значение |
 |---|---|
-| SHA-256 файла APK | `BAC9D3323FDFEBCFCE04C4A7B19929EF9463FBA3194F1AC802344C559D0506EC` |
-| Размер файла | 7 866 897 байт |
+| SHA-256 файла APK | `D1829B3F97AA6E0C751B4677DCE6CB067277668D2FD4205D53674EAEF5A1F3CA` |
+| Размер файла | 7 955 889 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
 | Идентификатор пакета | `com.sk.app`, versionName 1.1.0, versionCode 2 |

@@ -1,0 +1,5531 @@
+{
+  "catalog": {
+    "id": "budget-soups",
+    "name": "Бюджетные супы",
+    "description": "Сорок простых супов из доступных продуктов: куриные бульоны, овощные, с вермишелью и крупой. Готовятся на любой плите и подходят для полноценного обеда.",
+    "cover": "photos/cover_budget-soups.webp",
+    "type": "imported",
+    "sourceCatalogId": "budget-soups",
+    "sourceVersion": 1,
+    "createdAt": 0
+  },
+  "recipes": [
+    {
+      "id": "bs-01",
+      "name": "Куриный с вермишелью",
+      "description": "Курица, картофель, вермишель, вода, лук. 4 порции, ~80 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 60,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "курица",
+        "картофель"
+      ],
+      "tips": [
+        "Соль лучше добавлять в конце варки: так вкус сохраняется ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Курица",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вермишель",
+          "quantity": "70",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            4,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Курицу варите 30 минут",
+          "description": "Курицу варите 30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "30 минут",
+              "seconds": 1800
+            }
+          ]
+        },
+        {
+          "title": "Добавьте картофель на 15 минут",
+          "description": "Добавьте картофель на 15 минут, затем вермишель на 5 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": [
+            {
+              "name": "15 минут",
+              "seconds": 900
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-02",
+      "name": "Гороховый",
+      "description": "Колотый горох, картофель, вода, лук, морковь. 4 порции, ~190 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 120,
+      "cookMinutes": 70,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "колотый",
+        "картофель"
+      ],
+      "tips": [
+        "Овощи режьте мельче, чем обычно, — в супе всё быстрее дойдёт до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Колотый горох",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Замочите горох на 2 часа",
+          "description": "Замочите горох на 2 часа, варите 45 минут, добавьте картофель на 15 минут.",
+          "seconds": 10800,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "2 часа",
+              "seconds": 7200
+            },
+            {
+              "name": "45 минут",
+              "seconds": 2700
+            },
+            {
+              "name": "15 минут",
+              "seconds": 900
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-03",
+      "name": "Чечевичный",
+      "description": "Красная чечевица, томаты, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "красная",
+        "томаты"
+      ],
+      "tips": [
+        "Если суп загустел, разбавьте его кипятком прямо в кастрюле."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Красная чечевица",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Варите чечевицу 20 минут",
+          "description": "Варите чечевицу 20 минут, добавьте томаты и варите ещё 10 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "10 минут",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-04",
+      "name": "Щи",
+      "description": "Капуста, картофель, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "капуста",
+        "картофель"
+      ],
+      "tips": [
+        "Зелень и лавровый лист добавляйте за 5 минут до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Капуста",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Варите картофель 10 минут",
+          "description": "Варите картофель 10 минут, добавьте нашинкованную капусту на 20 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "10 минут",
+              "seconds": 600
+            },
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-05",
+      "name": "Борщ постный",
+      "description": "Свёкла, капуста, картофель, томатная паста, вода. 4 порции, ~75 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 50,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "свекла",
+        "капуста"
+      ],
+      "tips": [
+        "Вместо картофеля можно положить фасоль — суп получится сытнее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свёкла",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            5,
+            6,
+            7
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Свёклу потушите с пастой 15 минут",
+          "description": "Свёклу потушите с пастой 15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "15 минут",
+              "seconds": 900
+            }
+          ]
+        },
+        {
+          "title": "Картофель и капусту варите 20 минут",
+          "description": "Картофель и капусту варите 20 минут, добавьте свёклу на 5 минут.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            1,
+            2
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-06",
+      "name": "Рассольник",
+      "description": "Перловка, солёные огурцы, картофель, вода, лук. 4 порции, ~90 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 70,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "перловка",
+        "соленые"
+      ],
+      "tips": [
+        "Зажарку из лука и моркови стоит делать на сливочном масле — так вкус ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Перловка",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Солёные огурцы",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            4,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Перловку варите 40 минут",
+          "description": "Перловку варите 40 минут, добавьте картофель на 15 минут, затем нарезанные огурцы на 5 минут.",
+          "seconds": 3600,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": [
+            {
+              "name": "40 минут",
+              "seconds": 2400
+            },
+            {
+              "name": "15 минут",
+              "seconds": 900
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-07",
+      "name": "Грибной",
+      "description": "Шампиньоны, картофель, вода, лук, морковь. 4 порции, ~58 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 38,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "шампиньоны",
+        "картофель"
+      ],
+      "tips": [
+        "Куриное филе варите цельным: бульон получится наваристым, а мясо останется сочным."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Обжарьте грибы 8 минут",
+          "description": "Обжарьте грибы 8 минут, варите с картофелем 20 минут.",
+          "seconds": 1680,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "8 минут",
+              "seconds": 480
+            },
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-08",
+      "name": "Сырный",
+      "description": "Плавленый сыр, картофель, вода, лук, морковь. 4 порции, ~50 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "плавленый",
+        "картофель"
+      ],
+      "tips": [
+        "Чтобы суп был вкуснее, не кипятите бульон — держите его на слабом огне."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Плавленый сыр",
+          "quantity": "180",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Варите картофель 20 минут",
+          "description": "Варите картофель 20 минут, растворите сыр в горячем супе.",
+          "seconds": 1200,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-09",
+      "name": "Гречневый",
+      "description": "Гречка, картофель, вода, лук, морковь. 4 порции, ~50 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "гречка",
+        "картофель"
+      ],
+      "tips": [
+        "Соль лучше добавлять в конце варки: так вкус сохраняется ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Гречка",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Варите гречку и картофель 20 минут",
+          "description": "Варите гречку и картофель 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-10",
+      "name": "Рисовый с яйцом",
+      "description": "Рис, яйца, картофель, вода, лук. 4 порции, ~53 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 33,
+      "difficulty": "medium",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "яйца",
+        "картофель"
+      ],
+      "tips": [
+        "Овощи режьте мельче, чем обычно, — в супе всё быстрее дойдёт до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            4,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Варите рис и картофель 20 минут",
+          "description": "Варите рис и картофель 20 минут, влейте взбитые яйца, помешивая, проварите 3 минуты.",
+          "seconds": 1380,
+          "ingredients": [
+            0,
+            1,
+            2
+          ],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "3 минуты",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-11",
+      "name": "Картофельный",
+      "description": "Картофель, вода, лук, морковь, масло растительное. 4 порции, ~50 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "морковь"
+      ],
+      "tips": [
+        "Если суп загустел, разбавьте его кипятком прямо в кастрюле."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "600",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            2,
+            3,
+            4
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-12",
+      "name": "Капустный с фасолью",
+      "description": "Капуста, фасоль консервированная, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "капуста",
+        "фасоль"
+      ],
+      "tips": [
+        "Зелень и лавровый лист добавляйте за 5 минут до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Капуста",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фасоль консервированная",
+          "quantity": "240",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-13",
+      "name": "Томатный с рисом",
+      "description": "Томаты, рис, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "томаты",
+        "морковь"
+      ],
+      "tips": [
+        "Вместо картофеля можно положить фасоль — суп получится сытнее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Томаты",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Рис",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-14",
+      "name": "Овощной с кабачком",
+      "description": "Кабачок, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "кабачок",
+        "картофель"
+      ],
+      "tips": [
+        "Зажарку из лука и моркови стоит делать на сливочном масле — так вкус ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Кабачок",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-15",
+      "name": "Тыквенный крем-суп",
+      "description": "Тыква, картофель, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "тыква",
+        "картофель"
+      ],
+      "tips": [
+        "Куриное филе варите цельным: бульон получится наваристым, а мясо останется сочным."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Тыква",
+          "quantity": "600",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Измельчите блендером до однородности",
+          "description": "Измельчите блендером до однородности.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-16",
+      "name": "Морковный крем-суп",
+      "description": "Морковь, картофель, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "морковь",
+        "картофель"
+      ],
+      "tips": [
+        "Чтобы суп был вкуснее, не кипятите бульон — держите его на слабом огне."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Морковь",
+          "quantity": "500",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Измельчите блендером до однородности",
+          "description": "Измельчите блендером до однородности.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-17",
+      "name": "Суп из цветной капусты",
+      "description": "Цветная капуста, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "цветная",
+        "картофель"
+      ],
+      "tips": [
+        "Соль лучше добавлять в конце варки: так вкус сохраняется ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Цветная капуста",
+          "quantity": "500",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-18",
+      "name": "Суп с пшеном",
+      "description": "Пшено, картофель, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "пшено",
+        "картофель"
+      ],
+      "tips": [
+        "Овощи режьте мельче, чем обычно, — в супе всё быстрее дойдёт до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Пшено",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-19",
+      "name": "Суп с овсяными хлопьями",
+      "description": "Овсяные хлопья, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "овсяные",
+        "картофель"
+      ],
+      "tips": [
+        "Если суп загустел, разбавьте его кипятком прямо в кастрюле."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-20",
+      "name": "Суп с кукурузой",
+      "description": "Кукуруза консервированная, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "кукуруза",
+        "картофель"
+      ],
+      "tips": [
+        "Зелень и лавровый лист добавляйте за 5 минут до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Кукуруза консервированная",
+          "quantity": "240",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-21",
+      "name": "Суп с зелёным горошком",
+      "description": "Горошек замороженный, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "горошек",
+        "картофель"
+      ],
+      "tips": [
+        "Вместо картофеля можно положить фасоль — суп получится сытнее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Горошек замороженный",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-22",
+      "name": "Суп с брокколи",
+      "description": "Брокколи, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "брокколи",
+        "картофель"
+      ],
+      "tips": [
+        "Зажарку из лука и моркови стоит делать на сливочном масле — так вкус ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Брокколи",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-23",
+      "name": "Свекольник горячий",
+      "description": "Свёкла, картофель, вода, лук, морковь. 4 порции, ~65 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 45,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "свекла",
+        "картофель"
+      ],
+      "tips": [
+        "Куриное филе варите цельным: бульон получится наваристым, а мясо останется сочным."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Свёкла",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 30 минут до мягкости;",
+          "description": "Варите основные ингредиенты 30 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "30 минут",
+              "seconds": 1800
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-24",
+      "name": "Суп с квашеной капустой",
+      "description": "Квашеная капуста, картофель, вода, лук, морковь. 4 порции, ~65 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 45,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "квашеная",
+        "картофель"
+      ],
+      "tips": [
+        "Чтобы суп был вкуснее, не кипятите бульон — держите его на слабом огне."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Квашеная капуста",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 30 минут до мягкости;",
+          "description": "Варите основные ингредиенты 30 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 2100,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "30 минут",
+              "seconds": 1800
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-25",
+      "name": "Суп с булгуром",
+      "description": "Булгур, томаты, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "булгур",
+        "томаты"
+      ],
+      "tips": [
+        "Соль лучше добавлять в конце варки: так вкус сохраняется ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-26",
+      "name": "Суп с макаронами",
+      "description": "Макароны, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "макароны",
+        "картофель"
+      ],
+      "tips": [
+        "Овощи режьте мельче, чем обычно, — в супе всё быстрее дойдёт до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-27",
+      "name": "Суп с нутом",
+      "description": "Нут консервированный, томаты, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "томаты",
+        "морковь"
+      ],
+      "tips": [
+        "Если суп загустел, разбавьте его кипятком прямо в кастрюле."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Нут консервированный",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-28",
+      "name": "Суп с белой фасолью",
+      "description": "Белая фасоль консервированная, картофель, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "белая",
+        "картофель"
+      ],
+      "tips": [
+        "Зелень и лавровый лист добавляйте за 5 минут до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Белая фасоль консервированная",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-29",
+      "name": "Суп с красной фасолью",
+      "description": "Красная фасоль консервированная, томаты, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "красная",
+        "томаты"
+      ],
+      "tips": [
+        "Вместо картофеля можно положить фасоль — суп получится сытнее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Красная фасоль консервированная",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томаты",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-30",
+      "name": "Суп с сельдереем",
+      "description": "Сельдерей, картофель, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "сельдерей",
+        "картофель"
+      ],
+      "tips": [
+        "Зажарку из лука и моркови стоит делать на сливочном масле — так вкус ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Сельдерей",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-31",
+      "name": "Суп с репой",
+      "description": "Репа, картофель, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "репа",
+        "картофель"
+      ],
+      "tips": [
+        "Куриное филе варите цельным: бульон получится наваристым, а мясо останется сочным."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Репа",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-32",
+      "name": "Суп с замороженными овощами",
+      "description": "Овощная смесь, рис, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "овощная",
+        "морковь"
+      ],
+      "tips": [
+        "Чтобы суп был вкуснее, не кипятите бульон — держите его на слабом огне."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Овощная смесь",
+          "quantity": "500",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Рис",
+          "quantity": "70",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-33",
+      "name": "Суп с капустой и пшеном",
+      "description": "Капуста, пшено, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "капуста",
+        "пшено"
+      ],
+      "tips": [
+        "Соль лучше добавлять в конце варки: так вкус сохраняется ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Капуста",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Пшено",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-34",
+      "name": "Суп с тыквой и чечевицей",
+      "description": "Тыква, красная чечевица, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "тыква",
+        "красная"
+      ],
+      "tips": [
+        "Овощи режьте мельче, чем обычно, — в супе всё быстрее дойдёт до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Тыква",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Красная чечевица",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-35",
+      "name": "Суп с кабачком и рисом",
+      "description": "Кабачок, рис, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "кабачок",
+        "морковь"
+      ],
+      "tips": [
+        "Если суп загустел, разбавьте его кипятком прямо в кастрюле."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Кабачок",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Рис",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-36",
+      "name": "Суп с картофелем и горошком",
+      "description": "Картофель, горошек, вода, лук, морковь. 4 порции, ~55 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 35,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "картофель",
+        "горошек"
+      ],
+      "tips": [
+        "Зелень и лавровый лист добавляйте за 5 минут до готовности."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горошек",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 20 минут до мягкости;",
+          "description": "Варите основные ингредиенты 20 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1500,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "20 минут",
+              "seconds": 1200
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-37",
+      "name": "Суп с томатами и вермишелью",
+      "description": "Томаты, вермишель, вода, лук, морковь. 4 порции, ~50 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "томаты",
+        "вермишель"
+      ],
+      "tips": [
+        "Вместо картофеля можно положить фасоль — суп получится сытнее."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Томаты",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вермишель",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 15 минут до мягкости;",
+          "description": "Варите основные ингредиенты 15 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1200,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "15 минут",
+              "seconds": 900
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-38",
+      "name": "Суп с грибами и гречкой",
+      "description": "Шампиньоны, гречка, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "шампиньоны",
+        "гречка"
+      ],
+      "tips": [
+        "Зажарку из лука и моркови стоит делать на сливочном масле — так вкус ярче."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Шампиньоны",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Гречка",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-39",
+      "name": "Суп с капустой и чечевицей",
+      "description": "Капуста, красная чечевица, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "капуста",
+        "красная"
+      ],
+      "tips": [
+        "Куриное филе варите цельным: бульон получится наваристым, а мясо останется сочным."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Капуста",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Красная чечевица",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bs-40",
+      "name": "Суп с тыквой и пшеном",
+      "description": "Тыква, пшено, вода, лук, морковь. 4 порции, ~60 минут.",
+      "category": "Супы",
+      "photo": null,
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "hard",
+      "tags": [
+        "бюджетно",
+        "на сковороде",
+        "тыква",
+        "пшено"
+      ],
+      "tips": [
+        "Чтобы суп был вкуснее, не кипятите бульон — держите его на слабом огне."
+      ],
+      "notes": "Часть продуктов отмечена как «если не указана отдельно» — их количество в рецепте не задано, добавляйте по вкусу.",
+      "ingredients": [
+        {
+          "name": "Тыква",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Пшено",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "если не указана отдельно",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "15",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "0",
+          "unit": "taste",
+          "note": "",
+          "optional": false,
+          "toTaste": true
+        }
+      ],
+      "steps": [
+        {
+          "title": "Измельчите лук и морковь",
+          "description": "Измельчите лук и морковь, обжарьте в масле 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте овощи кубиками",
+          "description": "Нарежьте овощи кубиками, крупу промойте, если она есть в составе.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Варите основные ингредиенты 25 минут до мягкости;",
+          "description": "Варите основные ингредиенты 25 минут до мягкости; консервированные продукты и вермишель добавляйте за 5 минут до конца.",
+          "seconds": 1800,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "25 минут",
+              "seconds": 1500
+            },
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте горячим",
+          "description": "Подавайте горячим.",
+          "seconds": null,
+          "ingredients": [],
+          "timers": []
+        },
+        {
+          "title": "Добавьте зажарку за 5 минут до конца варки",
+          "description": "Добавьте зажарку за 5 минут до конца варки.",
+          "seconds": 300,
+          "ingredients": [],
+          "timers": [
+            {
+              "name": "5 минут",
+              "seconds": 300
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
