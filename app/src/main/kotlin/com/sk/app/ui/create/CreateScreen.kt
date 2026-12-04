@@ -13,12 +13,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -33,7 +35,8 @@ import com.sk.app.ui.common.SectionCard
 @Composable
 fun CreateScreen(
     onManualCreate: () -> Unit,
-    onChatGpt: () -> Unit
+    onChatGpt: () -> Unit,
+    onImportShared: () -> Unit = {}
 ) {
     Scaffold(
         topBar = { TopAppBar(title = { Text("Создать") }) }
@@ -73,6 +76,27 @@ fun CreateScreen(
                     Icon(Icons.Filled.Edit, contentDescription = null)
                     Spacer(Modifier.width(8.dp))
                     Text("Создать вручную", style = MaterialTheme.typography.titleSmall)
+                }
+            }
+
+            SectionCard(title = "От другого пользователя") {
+                Text(
+                    "Вставьте сообщение, присланное в мессенджере: список покупок, " +
+                        "рецепт или цены на продукты.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(4.dp))
+                OutlinedButton(
+                    onClick = onImportShared,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(54.dp),
+                    shape = RoundedCornerShape(14.dp)
+                ) {
+                    Icon(Icons.Filled.Download, contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Получить из сообщения", style = MaterialTheme.typography.titleSmall)
                 }
             }
 

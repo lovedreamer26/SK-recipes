@@ -58,6 +58,15 @@ interface ProductDao {
     @Query("UPDATE products SET packQuantity = :quantity, packUnit = :unit WHERE id = :id")
     suspend fun updatePack(id: Long, quantity: java.math.BigDecimal, unit: String)
 
+    /**
+     * Магазин заполняется, только если он ещё не указан.
+     *
+     * Так цена, присланная другим пользователем, дополняет карточку товара,
+     * но не затирает магазин, который выбрал сам человек.
+     */
+    @Query("UPDATE products SET store = :store WHERE id = :id AND (store IS NULL OR store = '')")
+    suspend fun setStoreIfEmpty(id: Long, store: String): Int
+
     // --------------------------------------------------------------- псевдонимы
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

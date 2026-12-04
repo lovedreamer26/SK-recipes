@@ -44,6 +44,15 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+            <!--
+                Приём сообщения с содержимым от другого пользователя:
+                в мессенджере можно выбрать SK Recipes в списке «Поделиться».
+            -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
         </activity>
 
         <!-- Срабатывание кухонного таймера в фоне -->

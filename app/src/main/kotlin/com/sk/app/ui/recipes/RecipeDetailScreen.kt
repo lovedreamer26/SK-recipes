@@ -25,6 +25,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FolderCopy
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.AlertDialog
@@ -54,6 +55,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -64,6 +66,7 @@ import com.sk.app.ui.common.RecipePhoto
 import com.sk.app.ui.common.SectionCard
 import com.sk.app.ui.common.skViewModel
 import com.sk.app.ui.catalogs.CatalogPickerSheet
+import com.sk.app.ui.share.ShareActions
 import java.math.BigDecimal
 
 private enum class DetailTab(val title: String) {
@@ -84,6 +87,7 @@ fun RecipeDetailScreen(
     val viewModel = skViewModel(key = "recipe_$recipeId") { RecipeDetailViewModel(it, recipeId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val lists by viewModel.shoppingLists.collectAsStateWithLifecycle(initialValue = emptyList())
+    val context = LocalContext.current
 
     var tab by remember { mutableIntStateOf(0) }
     var showDelete by remember { mutableStateOf(false) }
@@ -109,6 +113,13 @@ fun RecipeDetailScreen(
                 actions = {
                     val recipe = state.recipe
                     if (recipe != null) {
+                        IconButton(onClick = {
+                            viewModel.share { text ->
+                                ShareActions.shareText(context, "Рецепт: ${recipe.name}", text)
+                            }
+                        }) {
+                            Icon(Icons.Filled.Share, contentDescription = "Поделиться")
+                        }
                         IconButton(onClick = { viewModel.toggleFavorite(recipe.isFavorite) }) {
                             Icon(
                                 imageVector = if (recipe.isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,

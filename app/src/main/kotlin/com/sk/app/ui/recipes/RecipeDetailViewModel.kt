@@ -252,6 +252,20 @@ class RecipeDetailViewModel(
     }
 
     /**
+     * Готовит сообщение с рецептом для другого пользователя.
+     *
+     * В сообщение идут состав, шаги, таймеры и, если помещается, фотография.
+     */
+    fun share(onReady: (String) -> Unit) {
+        viewModelScope.launch {
+            val packet = container.shareBuilder.recipe(recipeId) ?: return@launch
+            onReady(
+                com.sk.app.data.share.ShareMessage.render(packet, state.value.currency)
+            )
+        }
+    }
+
+    /**
      * Задаёт набор каталогов рецепта.
      *
      * Рецепт без каталога не остаётся: если снят со всех, он возвращается

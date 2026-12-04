@@ -65,6 +65,21 @@ class ShoppingListsViewModel(private val container: AppContainer) : ViewModel() 
             container.shopping.updateList(list.copy(isCompleted = completed))
         }
     }
+
+    /**
+     * Готовит сообщение со списком покупок для отправки другому пользователю.
+     *
+     * В сообщение попадают позиции, отметки «куплено» и цены — всё, что нужно
+     * получателю, чтобы повторить покупку.
+     */
+    fun share(listId: Long, onReady: (String) -> Unit) {
+        viewModelScope.launch {
+            val packet = container.shareBuilder.shoppingList(listId) ?: return@launch
+            onReady(
+                com.sk.app.data.share.ShareMessage.render(packet, state.value.currency)
+            )
+        }
+    }
 }
 
 data class ShoppingItemUi(
@@ -204,6 +219,14 @@ class ShoppingListViewModel(
     fun exportText(): String = runCatching {
         kotlinx.coroutines.runBlocking { container.shopping.exportAsText(listId) }
     }.getOrDefault("")
+
+    /** Сообщение со списком для отправки другому пользователю. */
+    fun share(onReady: (String) -> Unit) {
+        viewModelScope.launch {
+            val packet = container.shareBuilder.shoppingList(listId) ?: return@launch
+            onReady(com.sk.app.data.share.ShareMessage.render(packet, state.value.currency))
+        }
+    }
 
     /** Обновление цены продукта в общей базе после ввода фактической цены. */
     fun updateProductPrice(productId: Long, price: BigDecimal) {

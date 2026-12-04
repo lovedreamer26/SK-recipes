@@ -103,6 +103,31 @@ class ProductsViewModel(private val container: AppContainer) : ViewModel() {
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ProductsUiState())
 
+    /**
+     * Цены на все продукты — сообщение для другого пользователя.
+     *
+     * В сообщение попадают только продукты с известной ценой: без цены
+     * делиться нечем.
+     */
+    fun sharePrices(onReady: (String) -> Unit) {
+        viewModelScope.launch {
+            val packet = container.shareBuilder.allPrices() ?: return@launch
+            onReady(
+                com.sk.app.data.share.ShareMessage.render(packet, state.value.currency)
+            )
+        }
+    }
+
+    /** Цена одного продукта — сообщение для другого пользователя. */
+    fun sharePrice(productId: Long, onReady: (String) -> Unit) {
+        viewModelScope.launch {
+            val packet = container.shareBuilder.prices(listOf(productId)) ?: return@launch
+            onReady(
+                com.sk.app.data.share.ShareMessage.render(packet, state.value.currency)
+            )
+        }
+    }
+
     fun setQuery(value: String) {
         query.value = value
     }

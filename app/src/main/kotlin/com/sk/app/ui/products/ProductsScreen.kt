@@ -19,6 +19,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
@@ -44,6 +45,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -52,6 +54,7 @@ import com.sk.app.domain.Units
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.SectionCard
 import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.share.ShareActions
 import java.math.BigDecimal
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -65,11 +68,25 @@ fun ProductsScreen(
 ) {
     val viewModel = skViewModel { ProductsViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     var deleteTarget by remember { mutableStateOf<ProductUi?>(null) }
     var priceTarget by remember { mutableStateOf<ProductUi?>(null) }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Продукты") }) },
+        topBar = {
+            TopAppBar(
+                title = { Text("Продукты") },
+                actions = {
+                    IconButton(onClick = {
+                        viewModel.sharePrices { text ->
+                            ShareActions.shareText(context, "Цены на продукты", text)
+                        }
+                    }) {
+                        Icon(Icons.Filled.Share, contentDescription = "Поделиться ценами")
+                    }
+                }
+            )
+        },
         floatingActionButton = {
             Button(onClick = onCreateProduct, shape = androidx.compose.foundation.shape.RoundedCornerShape(14.dp)) {
                 Icon(Icons.Filled.Add, contentDescription = null)
@@ -446,6 +463,7 @@ fun ProductDetailScreen(
     val viewModel = skViewModel(key = "product_detail_$productId") { ProductsViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
     val product = state.items.firstOrNull { it.id == productId }
+    val context = LocalContext.current
     val usage by viewModel.usageCount(productId).collectAsStateWithLifecycle(initialValue = 0)
     val recipes by viewModel.recipesUsing(productId).collectAsStateWithLifecycle(initialValue = emptyList())
     var showPrice by remember { mutableStateOf(false) }
@@ -460,6 +478,13 @@ fun ProductDetailScreen(
                     }
                 },
                 actions = {
+                    IconButton(onClick = {
+                        viewModel.sharePrice(productId) { text ->
+                            ShareActions.shareText(context, "Цена: ${product?.name ?: "продукт"}", text)
+                        }
+                    }) {
+                        Icon(Icons.Filled.Share, contentDescription = "Поделиться ценой")
+                    }
                     TextButton(onClick = { onEdit(productId) }) { Text("Изменить") }
                 }
             )

@@ -14,6 +14,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
@@ -45,16 +46,19 @@ import com.sk.app.ui.products.ProductsScreen
 import com.sk.app.ui.recipes.RecipeDetailScreen
 import com.sk.app.ui.recipes.RecipeEditorScreen
 import com.sk.app.ui.settings.SettingsScreen
+import com.sk.app.ui.share.ShareImportScreen
 import com.sk.app.ui.shopping.ShoppingListScreen
 import com.sk.app.ui.shopping.ShoppingListsScreen
 import com.sk.app.ui.theme.SkTheme
+import kotlinx.coroutines.flow.collect
 
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        val container = (application as SkApplication).container
+        handleSharedText(intent, container)
         setContent {
-            val container = (application as SkApplication).container
             val settings by container.settings.settings.collectAsStateWithLifecycle(
                 initialValue = com.sk.app.data.settings.AppSettings()
             )
@@ -62,6 +66,26 @@ class MainActivity : ComponentActivity() {
                 SkApp()
             }
         }
+    }
+
+    /**
+     * Приложение выбрано получателем в мессенджере: приходит обычный текст.
+     *
+     * Текст кладётся в сеанс обмена, а экран импорта подхватывает его
+     * при открытии. Ничего не разбирается заранее: пользователь сам
+     * решает, добавлять ли присланное.
+     */
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        handleSharedText(intent, (application as SkApplication).container)
+    }
+
+    private fun handleSharedText(intent: android.content.Intent?, container: AppContainer) {
+        if (intent == null) return
+        if (intent.action != android.content.Intent.ACTION_SEND) return
+        val text = intent.getStringExtra(android.content.Intent.EXTRA_TEXT) ?: return
+        container.shareSession.setPendingText(text)
     }
 
     companion object {
@@ -81,6 +105,15 @@ fun SkApp() {
     )
 
     val topLevel = TopLevelDestination.entries.any { it.route == currentRoute }
+
+    // Сообщение из мессенджера: открываем экран получения содержимого.
+    LaunchedEffect(Unit) {
+        container.shareSession.pending.collect { text ->
+            if (!text.isNullOrBlank()) {
+                navController.navigate(Routes.SHARE_IMPORT)
+            }
+        }
+    }
 
     Scaffold(
         bottomBar = {
@@ -246,7 +279,8 @@ fun SkApp() {
             composable(Routes.CREATE) {
                 CreateScreen(
                     onManualCreate = { navController.navigate(Routes.recipeEditor()) },
-                    onChatGpt = { navController.navigate(Routes.CHATGPT) }
+                    onChatGpt = { navController.navigate(Routes.CHATGPT) },
+                    onImportShared = { navController.navigate(Routes.SHARE_IMPORT) }
                 )
             }
 
@@ -310,7 +344,29 @@ fun SkApp() {
             composable(Routes.SHOPPING) {
                 ShoppingListsScreen(
                     onOpenList = { navController.navigate(Routes.shoppingDetail(it)) },
-                    onCreateList = { }
+                    onCreateList = { },
+                    onImportShared = { navController.navigate(Routes.SHARE_IMPORT) }
+                )
+            }
+
+            composable(Routes.SHARE_IMPORT) {
+                ShareImportScreen(
+                    onBack = { navController.popBackStack() },
+                    onShoppingImported = { listId ->
+                        navController.navigate(Routes.shoppingDetail(listId)) {
+                            popUpTo(Routes.SHARE_IMPORT) { inclusive = true }
+                        }
+                    },
+                    onRecipeImported = { recipeId ->
+                        navController.navigate(Routes.recipeDetail(recipeId)) {
+                            popUpTo(Routes.SHARE_IMPORT) { inclusive = true }
+                        }
+                    },
+                    onPricesImported = {
+                        navController.navigate(Routes.PRODUCTS) {
+                            popUpTo(Routes.SHARE_IMPORT) { inclusive = true }
+                        }
+                    }
                 )
             }
 

@@ -43,6 +43,9 @@ class ProductRepository(private val db: SkDatabase) {
 
     suspend fun getProduct(id: Long) = dao.getById(id)
 
+    /** Все продукты с синонимами — для подбора и передачи цен. */
+    suspend fun allProducts() = dao.getAll()
+
     suspend fun count(): Int = dao.count()
 
     suspend fun saveProduct(input: ProductInput): Long = db.withTransaction {
@@ -99,6 +102,11 @@ class ProductRepository(private val db: SkDatabase) {
 
     suspend fun updatePack(id: Long, quantity: BigDecimal, unit: String) =
         dao.updatePack(id, quantity, unit)
+
+    /** Магазин заполняется, только если он ещё не указан. */
+    suspend fun setStoreIfEmpty(id: Long, store: String) {
+        dao.setStoreIfEmpty(id, store.trim())
+    }
 
     suspend fun addAlias(productId: Long, alias: String) {
         val trimmed = alias.trim()

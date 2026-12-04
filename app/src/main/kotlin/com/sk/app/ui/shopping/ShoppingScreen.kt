@@ -1,6 +1,5 @@
 package com.sk.app.ui.shopping
 
-import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +22,7 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Archive
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Inventory2
@@ -66,6 +66,7 @@ import com.sk.app.domain.Units
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.SectionCard
 import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.share.ShareActions
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
@@ -73,17 +74,28 @@ import java.math.BigDecimal
 @Composable
 fun ShoppingListsScreen(
     onOpenList: (Long) -> Unit,
-    onCreateList: () -> Unit
+    onCreateList: () -> Unit,
+    onImportShared: () -> Unit = {}
 ) {
     val viewModel = skViewModel { ShoppingListsViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
     var showCreate by remember { mutableStateOf(false) }
     var newName by remember { mutableStateOf("") }
     var renameTarget by remember { mutableStateOf<com.sk.app.data.db.entity.ShoppingListEntity?>(null) }
     var deleteTarget by remember { mutableStateOf<com.sk.app.data.db.entity.ShoppingListEntity?>(null) }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Покупки") }) }
+        topBar = {
+            TopAppBar(
+                title = { Text("Покупки") },
+                actions = {
+                    IconButton(onClick = onImportShared) {
+                        Icon(Icons.Filled.ContentPaste, contentDescription = "Получить из сообщения")
+                    }
+                }
+            )
+        }
     ) { padding ->
         LazyColumn(
             modifier = Modifier
@@ -114,6 +126,11 @@ fun ShoppingListsScreen(
                     onDuplicate = { viewModel.duplicate(list.id) },
                     onArchive = { viewModel.setArchived(list, !list.isArchived) },
                     onComplete = { viewModel.setCompleted(list, !list.isCompleted) },
+                    onShare = {
+                        viewModel.share(list.id) { text ->
+                            ShareActions.shareText(context, "Список покупок: ${list.name}", text)
+                        }
+                    },
                     onDelete = { deleteTarget = list }
                 )
             }
@@ -205,6 +222,7 @@ private fun ShoppingListCard(
     onDuplicate: () -> Unit,
     onArchive: () -> Unit,
     onComplete: () -> Unit,
+    onShare: () -> Unit,
     onDelete: () -> Unit
 ) {
     var menuOpen by remember { mutableStateOf(false) }
@@ -259,6 +277,10 @@ private fun ShoppingListCard(
                         onClick = { menuOpen = false; onComplete() }
                     )
                     androidx.compose.material3.DropdownMenuItem(
+                        text = { Text("Поделиться") },
+                        onClick = { menuOpen = false; onShare() }
+                    )
+                    androidx.compose.material3.DropdownMenuItem(
                         text = { Text("Удалить") },
                         onClick = { menuOpen = false; onDelete() }
                     )
@@ -300,17 +322,17 @@ fun ShoppingListScreen(
                 },
                 actions = {
                     IconButton(onClick = {
-                        val text = viewModel.exportText()
-                        val intent = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_TEXT, text)
+                        viewModel.share { text ->
+                            ShareActions.shareText(context, "Список покупок: ${state.list?.name ?: "Список"}", text)
                         }
-                        context.startActivity(Intent.createChooser(intent, "Отправить список"))
                     }) {
                         Icon(Icons.Filled.Share, contentDescription = "Поделиться")
                     }
                     IconButton(onClick = {
-                        scope.launch { snackbar.showSnackbar("Список скопирован в буфер") }
+                        viewModel.share { text ->
+                            ShareActions.copyToClipboard(context, "Список покупок", text)
+                            scope.launch { snackbar.showSnackbar("Список скопирован в буфер") }
+                        }
                     }) {
                         Icon(Icons.Filled.ContentCopy, contentDescription = "Копировать")
                     }

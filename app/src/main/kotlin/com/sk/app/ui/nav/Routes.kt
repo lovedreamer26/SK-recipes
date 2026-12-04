@@ -27,6 +27,7 @@ object Routes {
     const val PRODUCT_EDITOR = "product_editor?productId={productId}"
     const val SHOPPING = "shopping"
     const val SHOPPING_DETAIL = "shopping/{listId}"
+    const val SHARE_IMPORT = "share_import"
     const val SETTINGS = "settings"
     const val COOKING = "cooking/{recipeId}"
 

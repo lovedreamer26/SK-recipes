@@ -40,6 +40,31 @@ class AppContainer(context: Context) {
     val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage, catalogs)
 
     /**
+     * Обмен содержимым между пользователями.
+     *
+     * Сборщик готовит сообщение для отправки, импортёр — принимает чужое
+     * сообщение и переносит содержимое в базу получателя.
+     */
+    val shareBuilder = com.sk.app.data.share.ShareBuilder(
+        shopping = shopping,
+        recipes = recipes,
+        products = products,
+        photoStorage = photoStorage
+    )
+    val shareImporter = com.sk.app.data.share.ShareImporter(
+        db = database,
+        shopping = shopping,
+        recipes = recipes,
+        products = products,
+        catalogs = catalogs,
+        transfer = catalogTransfer,
+        photoStorage = photoStorage
+    )
+
+    /** Сообщение, полученное из мессенджера. */
+    val shareSession = com.sk.app.ui.share.ShareSession()
+
+    /**
      * Проверка обновлений на GitHub.
      *
      * Единственное место в приложении, где используется сеть: один запрос

@@ -80,6 +80,9 @@ class RecipeRepository(private val db: SkDatabase) {
 
     fun observeStepLinks(recipeId: Long) = dao.observeStepLinks(recipeId)
 
+    /** Связи «шаг ↔ ингредиент» — нужны при передаче рецепта другому пользователю. */
+    suspend fun stepLinks(recipeId: Long) = dao.stepLinks(recipeId)
+
     fun observeCategories(): Flow<List<RecipeCategoryEntity>> = dao.observeRecipeCategories()
 
     suspend fun categories(): List<RecipeCategoryEntity> = dao.recipeCategories()
@@ -89,6 +92,9 @@ class RecipeRepository(private val db: SkDatabase) {
     suspend fun count(): Int = dao.count()
 
     suspend fun getRecipe(id: Long) = dao.getById(id)
+
+    /** Все рецепты с составом и шагами — на данный момент. */
+    suspend fun allRecipes() = dao.getAllRecipes()
 
     /** Сохранение рецепта вместе с ингредиентами, шагами, связями и таймерами. */
     suspend fun saveRecipe(input: RecipeInput): Long = db.withTransaction {

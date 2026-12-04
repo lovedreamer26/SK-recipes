@@ -34,6 +34,9 @@ class ShoppingRepository(private val db: SkDatabase) {
 
     fun observeLists() = dao.observeLists()
 
+    /** Список покупок на данный момент — для проверки имён при импорте. */
+    suspend fun observeListsOnce() = dao.getAllLists()
+
     fun observeList(id: Long) = dao.observeList(id)
 
     fun observeItems(listId: Long) = dao.observeItems(listId)
@@ -43,6 +46,37 @@ class ShoppingRepository(private val db: SkDatabase) {
     suspend fun getList(id: Long) = dao.getList(id)
 
     suspend fun itemsOf(listId: Long) = dao.itemsOf(listId)
+
+    /** Рецепты, из которых собран список. */
+    suspend fun listRecipesOf(listId: Long) = dao.listRecipesOf(listId)
+
+    /** Готовые позиции списка — при импорте чужого списка покупок. */
+    suspend fun addImportedItems(listId: Long, items: List<ShoppingListItemEntity>) {
+        if (items.isEmpty()) return
+        dao.insertItems(items)
+    }
+
+    /** Привязка рецепта к списку покупок. */
+    suspend fun linkRecipe(listId: Long, recipeId: Long, servings: Int) {
+        val existing = dao.listRecipesOf(listId).firstOrNull { it.recipeId == recipeId }
+        if (existing == null) {
+            dao.insertListRecipes(
+                listOf(
+                    ShoppingListRecipeEntity(
+                        listId = listId,
+                        recipeId = recipeId,
+                        servings = servings.coerceAtLeast(1)
+                    )
+                )
+            )
+        }
+    }
+
+    /** Название категории продукта — для передачи в другие приложения. */
+    suspend fun categoryName(categoryId: Long?): String? {
+        if (categoryId == null) return null
+        return productDao.productCategories().firstOrNull { it.id == categoryId }?.name
+    }
 
     suspend fun countLists() = dao.countLists()
 
