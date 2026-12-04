@@ -124,4 +124,57 @@ class UpdateCheckerTest {
         assertNull(release?.apkUrl)
         assertNull(release?.apkSize)
     }
+
+    // ------------------------------------------- разбор ответа по коду
+
+    @Test
+    fun успешныйОтветДаётРелиз() {
+        val checker = UpdateChecker()
+        val result = checker.classify(
+            200,
+            """{"tag_name":"v1.2.0","name":"Каталоги","prerelease":false,"draft":false,"assets":[]}""",
+            "59"
+        )
+        assertTrue(result is UpdateCheckResult.Found)
+        assertEquals("1.2.0", (result as UpdateCheckResult.Found).release.version)
+    }
+
+    @Test
+    fun превышенныйЛимитЗапросовОтличаетсяОтОшибкиСети() {
+        val checker = UpdateChecker()
+        val body = """{"message":"API rate limit exceeded for 195.72.61.243."}"""
+        assertEquals(UpdateCheckResult.RateLimited, checker.classify(403, body, "0"))
+        assertEquals(UpdateCheckResult.RateLimited, checker.classify(429, body, null))
+    }
+
+    @Test
+    fun лимитОпределяетсяПоЗаголовкуДажеБезТекста() {
+        val checker = UpdateChecker()
+        assertEquals(UpdateCheckResult.RateLimited, checker.classify(403, "", "0"))
+    }
+
+    @Test
+    fun запретБезПричиныЛимитаНеСчитаетсяЛимитом() {
+        val checker = UpdateChecker()
+        val result = checker.classify(403, """{"message":"Forbidden"}""", "42")
+        assertTrue(result is UpdateCheckResult.Unexpected)
+    }
+
+    @Test
+    fun отсутствиеРелизовОтличаетсяОтНеожиданногоОтвета() {
+        val checker = UpdateChecker()
+        assertEquals(UpdateCheckResult.NoRelease, checker.classify(404, "", "58"))
+        assertEquals(
+            UpdateCheckResult.NoRelease,
+            checker.classify(200, """{"tag_name":"v1.2.0","prerelease":true}""", "58")
+        )
+        assertTrue(checker.classify(200, "не json", "58") is UpdateCheckResult.Unexpected)
+    }
+
+    @Test
+    fun сервернаяОшибкаНеПутаетсяСЛимитом() {
+        val checker = UpdateChecker()
+        val result = checker.classify(500, "oops", "58")
+        assertTrue(result is UpdateCheckResult.Unexpected)
+    }
 }

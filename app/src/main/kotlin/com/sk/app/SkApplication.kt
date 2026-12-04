@@ -47,7 +47,7 @@ class AppContainer(context: Context) {
      * Остальные данные приложения по-прежнему полностью локальны.
      */
     val updates = com.sk.app.data.update.UpdateRepository(
-        checker = com.sk.app.data.update.UpdateChecker(),
+        source = com.sk.app.data.update.UpdateChecker(),
         currentVersion = BuildConfig.VERSION_NAME
     )
 

@@ -268,23 +268,28 @@ SkApplication.onCreate
       │
       └─► UpdateRepository.checkSilently()          — фон, при запуске
                 │
-                └─► UpdateChecker.latestRelease()    — GET api.github.com/…/releases/latest
+                └─► UpdateChecker.check()            — GET api.github.com/…/releases/latest
                           │
-                          ├─► AppVersion.isNewer()   — сравнение версий
+                          ├─► UpdateCheckResult.Found → AppVersion.isNewer()
+                          │                              — сравнение версий
+                          │                                  │
+                          │                                  └─► UpdateState.Available
+                          │                                        │
+                          │                                        ├─► UpdateBanner (главный экран)
+                          │                                        └─► PulsingUpdateButton (настройки)
+                          │                                              │
+                          │                                              └─► openRelease() — страница релиза или APK
                           │
-                          └─► UpdateState.Available  — новая версия найдена
-                                    │
-                                    ├─► UpdateBanner (главный экран)  — плашка
-                                    └─► PulsingUpdateButton (настройки)
-                                              │
-                                              └─► openRelease() — страница релиза или APK
+                          ├─► UpdateCheckResult.RateLimited — лимит GitHub (общий адрес CGNAT)
+                          ├─► UpdateCheckResult.NoNetwork   — сети нет
+                          └─► UpdateCheckResult.NoRelease / Unexpected
 ```
 
 | Слой | Файл | Ответственность |
 |---|---|---|
-| Сеть | `data/update/UpdateChecker.kt` | запрос к API GitHub, разбор ответа; любая ошибка → `null` |
+| Сеть | `data/update/UpdateChecker.kt` | запрос к API GitHub, разбор ответа, различение причин отказа (`Found`, `RateLimited`, `NoNetwork`, `NoRelease`, `Unexpected`) |
 | Сравнение версий | `data/update/UpdateInfo.kt` (`AppVersion`) | разбор и сравнение версий, без Android-зависимостей |
-| Состояние | `data/update/UpdateRepository.kt` | тихая фоновая проверка и ручная проверка с ответом |
+| Состояние | `data/update/UpdateRepository.kt` | тихая фоновая проверка и ручная проверка с ответом; хранит последний найденный релиз |
 | Интерфейс | `ui/update/UpdateComponents.kt` | плашка и мерцающая кнопка |
 
 Правила, которые делают проверку безобидной:
@@ -293,9 +298,13 @@ SkApplication.onCreate
   нет или сеть недоступна, состояние не меняется и пользователь ничего не видит;
 - сравнение версий идёт по числам через точку, предварительные выпуски и черновики
   не предлагаются;
-- ручная проверка в настройках всегда даёт ответ: есть обновление, версия актуальна
-  или проверить не удалось;
-- найденное ранее обновление не теряется, если сеть в этот раз недоступна;
+- ручная проверка в настройках всегда даёт ответ и называет настоящую причину
+  отказа: обновление есть, версия актуальна, нет сети, исчерпан лимит запросов
+  GitHub или сервер ответил неожиданно;
+- найденное ранее обновление не теряется, если сеть в этот раз недоступна или
+  закончился лимит запросов;
+- после отказа по лимиту запросы прекращаются на полчаса, чтобы не тратить
+  остаток лимита;
 - данные пользователя в запросе не участвуют, открытый трафик запрещён
   (`res/xml/network_security_config.xml`).
 
