@@ -43,6 +43,13 @@
 
 ![Готовые сборники](docs/screenshots/catalog-library.png)
 
+Сборник можно открыть и посмотреть до импорта: обложка, список рецептов с
+фотографиями, состав и шаги каждого рецепта:
+
+![Просмотр готового сборника](docs/screenshots/catalog-preview.png)
+
+![Рецепт готового сборника до импорта](docs/screenshots/catalog-preview-recipe.png)
+
 Приложение само узнаёт о выходе новой версии на GitHub и предлагает обновиться:
 
 ![Предложение обновиться](docs/screenshots/update.png)
@@ -115,7 +122,7 @@
 ## Установка
 
 Готовый APK лежит в репозитории: `dist/SK-1.1.0-release.apk`
-(7 850 513 Б, SHA-256 `69D5FE3BF605E8058D831C240D14C71201B5B2CB03670896CC85443C79FAF067`).
+(7 866 897 Б, SHA-256 `BAC9D3323FDFEBCFCE04C4A7B19929EF9463FBA3194F1AC802344C559D0506EC`).
 
 Также доступна страница релиза:
 https://github.com/lovedreamer26/SK-recipes/releases/latest

@@ -14,6 +14,7 @@ object Routes {
     const val CATALOG_DETAIL = "catalog/{catalogId}"
     const val CATALOG_EDITOR = "catalog_editor?catalogId={catalogId}"
     const val CATALOG_LIBRARY = "catalog_library"
+    const val BUILT_IN_CATALOG = "built_in_catalog/{catalogId}"
     const val CATALOG_IMPORT = "catalog_import"
     const val RECIPE_DETAIL = "recipe/{recipeId}"
     const val PRODUCTS = "products"
@@ -30,6 +31,7 @@ object Routes {
     const val COOKING = "cooking/{recipeId}"
 
     fun catalogDetail(id: String) = "catalog/$id"
+    fun builtInCatalog(id: String) = "built_in_catalog/$id"
     fun catalogEditor(id: String? = null) = "catalog_editor?catalogId=${id ?: ""}"
     fun recipeDetail(id: Long) = "recipe/$id"
     fun productDetail(id: Long) = "product/$id"

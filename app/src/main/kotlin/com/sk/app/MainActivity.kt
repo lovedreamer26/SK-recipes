@@ -26,6 +26,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.sk.app.ui.catalogs.BuiltInCatalogPreviewScreen
 import com.sk.app.ui.catalogs.BuiltInCatalogsScreen
 import com.sk.app.ui.catalogs.CatalogDetailScreen
 import com.sk.app.ui.catalogs.CatalogEditorScreen
@@ -168,7 +169,24 @@ fun SkApp() {
                 BuiltInCatalogsScreen(
                     onBack = { navController.popBackStack() },
                     onOpenCatalog = { navController.navigate(Routes.catalogDetail(it)) },
+                    onOpenPreview = { navController.navigate(Routes.builtInCatalog(it)) },
                     onImportFromFile = { navController.navigate(Routes.CATALOG_IMPORT) }
+                )
+            }
+
+            composable(
+                route = Routes.BUILT_IN_CATALOG,
+                arguments = listOf(navArgument("catalogId") { type = NavType.StringType })
+            ) { entry ->
+                val id = entry.arguments?.getString("catalogId").orEmpty()
+                BuiltInCatalogPreviewScreen(
+                    catalogId = id,
+                    onBack = { navController.popBackStack() },
+                    onOpenCatalog = { catalogId ->
+                        navController.navigate(Routes.catalogDetail(catalogId)) {
+                            popUpTo(Routes.BUILT_IN_CATALOG) { inclusive = true }
+                        }
+                    }
                 )
             }
 

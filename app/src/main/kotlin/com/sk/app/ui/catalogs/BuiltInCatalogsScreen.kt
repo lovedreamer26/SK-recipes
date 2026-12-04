@@ -1,6 +1,7 @@
 package com.sk.app.ui.catalogs
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -46,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
@@ -55,6 +58,7 @@ import com.sk.app.AppContainer
 import com.sk.app.data.catalog.BuiltInCatalogEntry
 import com.sk.app.data.catalog.BuiltInCatalogs
 import com.sk.app.domain.Catalog
+import com.sk.app.domain.CatalogIds
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.skViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -85,10 +89,18 @@ class BuiltInCatalogsViewModel(private val container: AppContainer) : ViewModel(
     init {
         viewModelScope.launch {
             val entries = builtIn.list()
-            val imported = container.catalogs.allCatalogs()
-                .mapNotNull { it.sourceCatalogId }
-                .toSet()
-            _state.value = _state.value.copy(entries = entries, importedIds = imported, isLoading = false)
+            _state.value = _state.value.copy(entries = entries, isLoading = false)
+        }
+        // Каталоги наблюдаются: импорт из экрана просмотра сразу виден в списке —
+        // метка «Импортирован» и кнопка «Обновить» появляются без перезахода.
+        viewModelScope.launch {
+            container.catalogs.observeCatalogs().collect { catalogs ->
+                val imported = catalogs
+                    .filter { it.id != CatalogIds.FAVORITES }
+                    .mapNotNull { it.sourceCatalogId }
+                    .toSet()
+                _state.value = _state.value.copy(importedIds = imported)
+            }
         }
     }
 
@@ -145,6 +157,7 @@ class BuiltInCatalogsViewModel(private val container: AppContainer) : ViewModel(
 fun BuiltInCatalogsScreen(
     onBack: () -> Unit,
     onOpenCatalog: (String) -> Unit,
+    onOpenPreview: (String) -> Unit,
     onImportFromFile: () -> Unit
 ) {
     val viewModel = skViewModel { BuiltInCatalogsViewModel(it) }
@@ -229,6 +242,7 @@ fun BuiltInCatalogsScreen(
                             selected = if (entry.id in selected) selected - entry.id
                             else selected + entry.id
                         },
+                        onPreview = { onOpenPreview(entry.id) },
                         onImport = { viewModel.import(entry.id) { id -> id?.let(onOpenCatalog) } }
                     )
                 }
@@ -245,6 +259,7 @@ private fun BuiltInCatalogCard(
     selected: Boolean,
     busy: Boolean,
     onSelect: () -> Unit,
+    onPreview: () -> Unit,
     onImport: () -> Unit
 ) {
     Card(
@@ -303,11 +318,34 @@ private fun BuiltInCatalogCard(
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                Text(
-                    text = pluralRecipes(entry.recipeCount),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                // Сборник можно посмотреть до импорта: рецепты, состав и шаги.
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onPreview)
+                        .padding(vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = pluralRecipes(entry.recipeCount),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        text = "Посмотреть",
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Icon(
+                        imageVector = Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button(
                         onClick = onImport,

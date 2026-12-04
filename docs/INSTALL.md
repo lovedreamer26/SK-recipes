@@ -21,8 +21,8 @@
 [lovedreamer26/SK-recipes](https://github.com/lovedreamer26/SK-recipes):
 
 - https://github.com/lovedreamer26/SK-recipes/releases/latest — страница релиза;
-- `SK-1.1.0-release.apk` — готовый подписанный APK (7 850 513 Б,
-  SHA-256 `69D5FE3BF605E8058D831C240D14C71201B5B2CB03670896CC85443C79FAF067`);
+- `SK-1.1.0-release.apk` — готовый подписанный APK (7 866 897 Б,
+  SHA-256 `BAC9D3323FDFEBCFCE04C4A7B19929EF9463FBA3194F1AC802344C559D0506EC`);
 - `SK-v1.1.0-source-and-release.zip` — исходный код и APK одним архивом.
 
 Готовый APK лежит и в самом репозитории: `dist/SK-1.1.0-release.apk`.
@@ -128,8 +128,8 @@ apksigner verify --print-certs dist/SK-1.1.0-release.apk
 
 | Параметр | Значение |
 |---|---|
-| SHA-256 файла APK | `69D5FE3BF605E8058D831C240D14C71201B5B2CB03670896CC85443C79FAF067` |
-| Размер файла | 7 850 513 байт |
+| SHA-256 файла APK | `BAC9D3323FDFEBCFCE04C4A7B19929EF9463FBA3194F1AC802344C559D0506EC` |
+| Размер файла | 7 866 897 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
 | Идентификатор пакета | `com.sk.app`, versionName 1.1.0, versionCode 2 |
