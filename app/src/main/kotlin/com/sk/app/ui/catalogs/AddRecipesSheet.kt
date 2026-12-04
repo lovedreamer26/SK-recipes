@@ -121,6 +121,7 @@ fun AddRecipesSheet(
 
             Button(onClick = onCreateNew, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Filled.Add, contentDescription = null)
+                SpacerGap()
                 Text("Создать новый рецепт в этом каталоге")
             }
 

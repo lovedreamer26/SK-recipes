@@ -161,6 +161,7 @@ fun CatalogPickerSheet(
             } else {
                 TextButton(onClick = { showNew = true }) {
                     Icon(Icons.Filled.Add, contentDescription = null)
+                    SpacerGap()
                     Text("Создать новый каталог")
                 }
             }

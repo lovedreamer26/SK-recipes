@@ -48,6 +48,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -423,15 +424,23 @@ private fun CatalogGridCard(
                 contentDescription = catalog.name
             )
             if (catalog.isFavorites) {
-                Icon(
-                    imageVector = Icons.Filled.Favorite,
-                    contentDescription = "Системный каталог",
-                    tint = MaterialTheme.colorScheme.onPrimary,
+                // Значок лежит на фотографии: без подложки в тёмной теме его не видно.
+                Surface(
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(8.dp)
-                        .size(24.dp)
-                )
+                        .padding(8.dp),
+                    shape = RoundedCornerShape(50),
+                    color = MaterialTheme.colorScheme.primary
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Favorite,
+                        contentDescription = "Системный каталог",
+                        tint = MaterialTheme.colorScheme.onPrimary,
+                        modifier = Modifier
+                            .padding(6.dp)
+                            .size(16.dp)
+                    )
+                }
             }
             Box(modifier = Modifier.align(Alignment.BottomEnd)) {
                 CatalogMenu(catalog, onMenu)
@@ -585,6 +594,6 @@ fun pluralRecipes(count: Int): String = when {
 
 /** Небольшой отступ между иконкой и подписью кнопки. */
 @Composable
-private fun SpacerGap() {
+internal fun SpacerGap() {
     androidx.compose.foundation.layout.Spacer(Modifier.size(6.dp))
 }

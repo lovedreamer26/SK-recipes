@@ -155,6 +155,7 @@ fun CatalogImportScreen(
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Icon(Icons.Filled.FolderOpen, contentDescription = null)
+                SpacerGap()
                 Text("Выбрать файл каталога")
             }
 
