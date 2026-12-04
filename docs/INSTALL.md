@@ -21,8 +21,8 @@
 [lovedreamer26/SK-recipes](https://github.com/lovedreamer26/SK-recipes):
 
 - https://github.com/lovedreamer26/SK-recipes/releases/latest — страница релиза;
-- `SK-1.1.0-release.apk` — готовый подписанный APK (7 833 677 Б,
-  SHA-256 `267CD22FC02ACBD62CC1EDF2034CB8D19EFDC6B724F71FB7F9330B6771C753EE`);
+- `SK-1.1.0-release.apk` — готовый подписанный APK (7 850 513 Б,
+  SHA-256 `51BA1E4FE9E1BA8027EA5E26D7C6D39B660BACAC7A8C617DC0962C29ED1FB800`);
 - `SK-v1.1.0-source-and-release.zip` — исходный код и APK одним архивом.
 
 Готовый APK лежит и в самом репозитории: `dist/SK-1.1.0-release.apk`.
@@ -128,8 +128,8 @@ apksigner verify --print-certs dist/SK-1.1.0-release.apk
 
 | Параметр | Значение |
 |---|---|
-| SHA-256 файла APK | `267CD22FC02ACBD62CC1EDF2034CB8D19EFDC6B724F71FB7F9330B6771C753EE` |
-| Размер файла | 7 833 677 байт |
+| SHA-256 файла APK | `51BA1E4FE9E1BA8027EA5E26D7C6D39B660BACAC7A8C617DC0962C29ED1FB800` |
+| Размер файла | 7 850 513 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
 | Идентификатор пакета | `com.sk.app`, versionName 1.1.0, versionCode 2 |
@@ -138,4 +138,8 @@ apksigner verify --print-certs dist/SK-1.1.0-release.apk
 Сертификат подписи единый для всех сборок v1.0.0 и v1.1.0: обновление приложения
 поверх установленного не потребует удаления данных.
 
-В манифесте нет разрешения `INTERNET` — приложение полностью работает офлайн.
+В манифесте есть только одно сетевое разрешение — `INTERNET`. Оно используется
+исключительно для проверки, не вышла ли новая версия приложения на GitHub:
+один HTTPS-запрос к публичному API. Рецепты, продукты, цены и фотографии
+никуда не передаются, открытый трафик запрещён. Вся работа приложения —
+расчёты, списки, таймеры — выполняется на устройстве.

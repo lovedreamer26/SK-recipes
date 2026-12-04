@@ -50,9 +50,13 @@ import com.sk.app.data.db.entity.RecipeCategoryEntity
 import com.sk.app.data.settings.RecipeSort
 import com.sk.app.data.settings.RecipeViewMode
 import com.sk.app.data.settings.ThemeMode
+import com.sk.app.data.update.UpdateState
 import com.sk.app.domain.Money
 import com.sk.app.ui.common.SectionCard
+import com.sk.app.ui.common.appContainer
 import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.update.PulsingUpdateButton
+import com.sk.app.ui.update.rememberReleaseOpener
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -61,6 +65,9 @@ import java.util.Locale
 fun SettingsScreen() {
     val viewModel = skViewModel { SettingsViewModel(it) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val container = appContainer()
+    val updateState by container.updates.state.collectAsStateWithLifecycle()
+    val openRelease = rememberReleaseOpener()
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
@@ -287,7 +294,62 @@ fun SettingsScreen() {
                     KeyValue("Название", "SK")
                     KeyValue("Версия", BuildConfig.VERSION_NAME)
                     KeyValue("Сборка", BuildConfig.VERSION_CODE.toString())
-                    KeyValue("Хранилище", "только на устройстве")
+                    KeyValue("Данные", "только на устройстве")
+                    KeyValue("Сеть", "только проверка обновлений")
+                    HorizontalDivider()
+
+                    // Кнопка появляется и мерцает, только когда вышла новая версия.
+                    when (val current = updateState) {
+                        is UpdateState.Available -> {
+                            Text(
+                                "Доступна версия ${current.release.version}: ${current.release.title}",
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.Medium
+                            )
+                            PulsingUpdateButton(
+                                onClick = { openRelease(current.release) },
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                        is UpdateState.UpToDate -> Text(
+                            "Установлена актуальная версия.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        is UpdateState.Failed -> Text(
+                            current.message,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.error
+                        )
+                        UpdateState.Checking -> Text(
+                            "Проверка обновлений…",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        UpdateState.Idle -> Text(
+                            "Проверка обновлений выполняется при запуске приложения.",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                val result = container.updates.checkManually()
+                                snackbar.showSnackbar(
+                                    when (result) {
+                                        is UpdateState.Available ->
+                                            "Доступно обновление ${result.release.version}"
+                                        is UpdateState.UpToDate -> "Установлена актуальная версия"
+                                        is UpdateState.Failed -> result.message
+                                        else -> "Проверка выполнена"
+                                    }
+                                )
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) { Text("Проверить обновления") }
                 }
             }
         }

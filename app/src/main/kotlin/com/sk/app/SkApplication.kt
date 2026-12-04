@@ -39,6 +39,18 @@ class AppContainer(context: Context) {
     )
     val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage, catalogs)
 
+    /**
+     * Проверка обновлений на GitHub.
+     *
+     * Единственное место в приложении, где используется сеть: один запрос
+     * к публичному API GitHub, чтобы узнать, не вышла ли новая версия.
+     * Остальные данные приложения по-прежнему полностью локальны.
+     */
+    val updates = com.sk.app.data.update.UpdateRepository(
+        checker = com.sk.app.data.update.UpdateChecker(),
+        currentVersion = BuildConfig.VERSION_NAME
+    )
+
     /** Общее состояние сеанса импорта из ChatGPT. */
     val chatGptSession = com.sk.app.ui.create.ChatGptSession(context)
 }
@@ -60,6 +72,8 @@ class SkApplication : Application() {
             // библиотеки в каталоги. Операция идемпотентна: повторный запуск
             // не создаёт ни новых каталогов, ни дублей рецептов.
             container.catalogs.bootstrapCatalogs()
+            // Тихое обновление: если новой версии нет — ничего не происходит.
+            container.updates.checkSilently()
         }
     }
 }

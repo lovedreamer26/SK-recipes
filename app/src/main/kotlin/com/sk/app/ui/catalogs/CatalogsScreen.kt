@@ -64,11 +64,15 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.data.settings.CatalogViewMode
+import com.sk.app.data.update.UpdateState
 import com.sk.app.domain.Catalog
 import com.sk.app.domain.DeletionPlan
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.RecipePhoto
+import com.sk.app.ui.common.appContainer
 import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.update.UpdateBanner
+import com.sk.app.ui.update.rememberReleaseOpener
 import kotlinx.coroutines.launch
 
 /**
@@ -86,6 +90,9 @@ fun CatalogsScreen(
 ) {
     val viewModel = skViewModel { CatalogsViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val container = appContainer()
+    val updateState by container.updates.state.collectAsStateWithLifecycle()
+    val openRelease = rememberReleaseOpener()
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
 
@@ -170,6 +177,16 @@ fun CatalogsScreen(
                 .fillMaxSize()
                 .padding(padding)
         ) {
+            // Предложение обновиться появляется только когда вышла новая версия.
+            val availableRelease = (updateState as? UpdateState.Available)?.release
+            if (availableRelease != null) {
+                UpdateBanner(
+                    release = availableRelease,
+                    onUpdate = { openRelease(availableRelease) },
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                )
+            }
+
             // Действия — в столбец: в ряд на узком экране подписи обрезаются,
             // а при увеличенном шрифте тем более.
             Column(
