@@ -9,7 +9,12 @@ import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.ui.graphics.vector.ImageVector
 
 object Routes {
-    const val RECIPES = "recipes"
+    /** Раздел «Рецепты» открывается сразу экраном каталогов. */
+    const val CATALOGS = "catalogs"
+    const val CATALOG_DETAIL = "catalog/{catalogId}"
+    const val CATALOG_EDITOR = "catalog_editor?catalogId={catalogId}"
+    const val CATALOG_LIBRARY = "catalog_library"
+    const val CATALOG_IMPORT = "catalog_import"
     const val RECIPE_DETAIL = "recipe/{recipeId}"
     const val PRODUCTS = "products"
     const val PRODUCT_DETAIL = "product/{productId}"
@@ -17,17 +22,19 @@ object Routes {
     const val CHATGPT = "chatgpt"
     const val CHATGPT_RESPONSE = "chatgpt_response"
     const val IMPORT = "import"
-    const val RECIPE_EDITOR = "recipe_editor?recipeId={recipeId}&draft={draft}"
+    const val RECIPE_EDITOR = "recipe_editor?recipeId={recipeId}&draft={draft}&catalogId={catalogId}"
     const val PRODUCT_EDITOR = "product_editor?productId={productId}"
     const val SHOPPING = "shopping"
     const val SHOPPING_DETAIL = "shopping/{listId}"
     const val SETTINGS = "settings"
     const val COOKING = "cooking/{recipeId}"
 
+    fun catalogDetail(id: String) = "catalog/$id"
+    fun catalogEditor(id: String? = null) = "catalog_editor?catalogId=${id ?: ""}"
     fun recipeDetail(id: Long) = "recipe/$id"
     fun productDetail(id: Long) = "product/$id"
-    fun recipeEditor(id: Long? = null, draft: String = "") =
-        "recipe_editor?recipeId=${id ?: -1L}&draft=$draft"
+    fun recipeEditor(id: Long? = null, draft: String = "", catalogId: String? = null) =
+        "recipe_editor?recipeId=${id ?: -1L}&draft=$draft&catalogId=${catalogId.orEmpty()}"
     fun productEditor(id: Long? = null) = "product_editor?productId=${id ?: -1L}"
     fun shoppingDetail(id: Long) = "shopping/$id"
     fun cooking(id: Long) = "cooking/$id"
@@ -38,7 +45,7 @@ enum class TopLevelDestination(
     val label: String,
     val icon: ImageVector
 ) {
-    RECIPES(Routes.RECIPES, "Рецепты", Icons.Filled.Kitchen),
+    RECIPES(Routes.CATALOGS, "Рецепты", Icons.Filled.Kitchen),
     PRODUCTS(Routes.PRODUCTS, "Продукты", Icons.Filled.Storefront),
     CREATE(Routes.CREATE, "Создать", Icons.Filled.Add),
     SHOPPING(Routes.SHOPPING, "Покупки", Icons.Filled.ShoppingCart),

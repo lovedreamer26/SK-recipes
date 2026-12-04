@@ -26,6 +26,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.sk.app.ui.catalogs.BuiltInCatalogsScreen
+import com.sk.app.ui.catalogs.CatalogDetailScreen
+import com.sk.app.ui.catalogs.CatalogEditorScreen
+import com.sk.app.ui.catalogs.CatalogImportScreen
+import com.sk.app.ui.catalogs.CatalogsScreen
 import com.sk.app.ui.cooking.CookingScreen
 import com.sk.app.ui.create.ChatGptScreen
 import com.sk.app.ui.create.CreateScreen
@@ -38,7 +43,6 @@ import com.sk.app.ui.products.ProductEditorScreen
 import com.sk.app.ui.products.ProductsScreen
 import com.sk.app.ui.recipes.RecipeDetailScreen
 import com.sk.app.ui.recipes.RecipeEditorScreen
-import com.sk.app.ui.recipes.RecipesScreen
 import com.sk.app.ui.settings.SettingsScreen
 import com.sk.app.ui.shopping.ShoppingListScreen
 import com.sk.app.ui.shopping.ShoppingListsScreen
@@ -112,17 +116,70 @@ fun SkApp() {
     ) { padding ->
         NavHost(
             navController = navController,
-            startDestination = Routes.RECIPES,
+            startDestination = Routes.CATALOGS,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            composable(Routes.RECIPES) {
-                RecipesScreen(
+            composable(Routes.CATALOGS) {
+                CatalogsScreen(
+                    onOpenCatalog = { navController.navigate(Routes.catalogDetail(it)) },
+                    onCreateCatalog = { navController.navigate(Routes.catalogEditor()) },
+                    onImportFromFile = { navController.navigate(Routes.CATALOG_IMPORT) },
+                    onOpenBuiltIn = { navController.navigate(Routes.CATALOG_LIBRARY) }
+                )
+            }
+
+            composable(
+                route = Routes.CATALOG_DETAIL,
+                arguments = listOf(navArgument("catalogId") { type = NavType.StringType })
+            ) { entry ->
+                val id = entry.arguments?.getString("catalogId").orEmpty()
+                CatalogDetailScreen(
+                    catalogId = id,
                     currency = settings.activeCurrency,
+                    onBack = { navController.popBackStack() },
                     onOpenRecipe = { navController.navigate(Routes.recipeDetail(it)) },
-                    onCreateRecipe = { navController.navigate(Routes.CREATE) },
-                    onOpenCooking = { navController.navigate(Routes.cooking(it)) }
+                    onCreateRecipe = { navController.navigate(Routes.recipeEditor(catalogId = id)) },
+                    onOpenCooking = { navController.navigate(Routes.cooking(it)) },
+                    onEditCatalog = { navController.navigate(Routes.catalogEditor(id)) },
+                    onExportCatalog = { navController.popBackStack() }
+                )
+            }
+
+            composable(
+                route = Routes.CATALOG_EDITOR,
+                arguments = listOf(
+                    navArgument("catalogId") { type = NavType.StringType; defaultValue = "" }
+                )
+            ) { entry ->
+                val id = entry.arguments?.getString("catalogId").orEmpty()
+                CatalogEditorScreen(
+                    catalogId = id.ifEmpty { null },
+                    onBack = { navController.popBackStack() },
+                    onSaved = {
+                        if (navController.previousBackStackEntry != null) navController.popBackStack()
+                        else navController.popBackStack()
+                    }
+                )
+            }
+
+            composable(Routes.CATALOG_LIBRARY) {
+                BuiltInCatalogsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenCatalog = { navController.navigate(Routes.catalogDetail(it)) },
+                    onImportFromFile = { navController.navigate(Routes.CATALOG_IMPORT) }
+                )
+            }
+
+            composable(Routes.CATALOG_IMPORT) {
+                CatalogImportScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenCatalog = { id ->
+                        navController.navigate(Routes.catalogDetail(id)) {
+                            popUpTo(Routes.CATALOGS)
+                        }
+                    }
                 )
             }
 
@@ -208,11 +265,13 @@ fun SkApp() {
                 route = Routes.RECIPE_EDITOR,
                 arguments = listOf(
                     navArgument("recipeId") { type = NavType.LongType; defaultValue = -1L },
-                    navArgument("draft") { type = NavType.StringType; defaultValue = "" }
+                    navArgument("draft") { type = NavType.StringType; defaultValue = "" },
+                    navArgument("catalogId") { type = NavType.StringType; defaultValue = "" }
                 )
             ) { entry ->
                 val id = entry.arguments?.getLong("recipeId") ?: -1L
                 val draftEncoded = entry.arguments?.getString("draft").orEmpty()
+                val catalogId = entry.arguments?.getString("catalogId").orEmpty().ifEmpty { null }
                 val session = container.chatGptSession
                 // Черновик приходит либо из маршрута (короткие рецепты),
                 // либо из сеанса импорта — большой JSON не помещается в маршрут.
@@ -224,6 +283,7 @@ fun SkApp() {
                 RecipeEditorScreen(
                     recipeId = if (id > 0) id else null,
                     draft = draft,
+                    initialCatalogId = catalogId,
                     onBack = { navController.popBackStack() },
                     onSaved = { navController.popBackStack() }
                 )
@@ -245,7 +305,7 @@ fun SkApp() {
                     ShoppingListScreen(
                         listId = id,
                         onBack = { navController.popBackStack() },
-                        onAddFromRecipe = { navController.navigate(Routes.RECIPES) }
+                        onAddFromRecipe = { navController.navigate(Routes.CATALOGS) }
                     )
                 } else {
                     ShoppingListsScreen(

@@ -3,9 +3,11 @@ package com.sk.app.data.repo
 import android.content.Context
 import androidx.room.withTransaction
 import com.sk.app.data.db.SkDatabase
+import com.sk.app.data.db.entity.CatalogEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
 import com.sk.app.data.db.entity.ProductEntity
+import com.sk.app.data.db.entity.RecipeCatalogEntity
 import com.sk.app.data.db.entity.RecipeCategoryEntity
 import com.sk.app.data.db.entity.RecipeEntity
 import com.sk.app.data.db.entity.RecipeIngredientEntity
@@ -16,6 +18,7 @@ import com.sk.app.data.db.entity.ShoppingListEntity
 import com.sk.app.data.db.entity.ShoppingListItemEntity
 import com.sk.app.data.db.entity.ShoppingListRecipeEntity
 import com.sk.app.data.backup.BackupCategory
+import com.sk.app.data.backup.BackupCatalog
 import com.sk.app.data.backup.BackupIngredient
 import com.sk.app.data.backup.BackupManifest
 import com.sk.app.data.backup.BackupPayload
@@ -51,7 +54,8 @@ sealed interface BackupResult {
 class BackupRepository(
     private val context: Context,
     private val db: SkDatabase,
-    private val photoStorage: com.sk.app.data.PhotoStorage
+    private val photoStorage: com.sk.app.data.PhotoStorage,
+    private val catalogs: CatalogRepository = CatalogRepository(db)
 ) {
 
     private val json = Json {
@@ -154,6 +158,26 @@ class BackupRepository(
             )
         }
 
+        // Каталоги и их связи с рецептами — часть пользовательских данных.
+        val catalogDao = db.catalogDao()
+        val backupCatalogs = catalogDao.allCatalogs().map { catalog ->
+            BackupCatalog(
+                id = catalog.id,
+                name = catalog.name,
+                description = catalog.description,
+                coverFile = catalog.coverPath?.let { path -> File(path).name },
+                type = catalog.type,
+                sortOrder = catalog.sortOrder,
+                createdAt = catalog.createdAt,
+                updatedAt = catalog.updatedAt,
+                sourceCatalogId = catalog.sourceCatalogId,
+                sourceVersion = catalog.sourceVersion,
+                recipeNames = catalogDao.linksOfCatalog(catalog.id).mapNotNull { link ->
+                    recipeDao.getById(link.recipeId)?.recipe?.name
+                }
+            )
+        }
+
         val shoppingLists = mutableListOf<BackupShoppingList>()
         shoppingDao.getAllLists().forEach { list ->
             val items = shoppingDao.itemsOf(list.id)
@@ -194,6 +218,7 @@ class BackupRepository(
             productCategories = productCategories,
             products = products,
             recipes = recipes,
+            catalogs = backupCatalogs,
             shoppingLists = shoppingLists,
             settings = settings
         )
@@ -230,6 +255,7 @@ class BackupRepository(
                 "recipes" to payload.recipes.size,
                 "products" to payload.products.size,
                 "recipe_categories" to payload.categories.size,
+                "catalogs" to payload.catalogs.size,
                 "shopping_lists" to payload.shoppingLists.size
             ),
             files = listOf(MANIFEST_NAME, PAYLOAD_NAME)
@@ -247,6 +273,18 @@ class BackupRepository(
 
             payload.recipes.forEach { recipe ->
                 recipe.photoFile?.let { name ->
+                    val source = File(photoStorage.photoDirectory(), name)
+                    if (source.exists()) {
+                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
+                        source.inputStream().use { it.copyTo(zip) }
+                        zip.closeEntry()
+                    }
+                }
+            }
+
+            // Обложки каталогов едут вместе с копией, иначе каталог останется без картинки.
+            payload.catalogs.forEach { catalog ->
+                catalog.coverFile?.let { name ->
                     val source = File(photoStorage.photoDirectory(), name)
                     if (source.exists()) {
                         zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
@@ -280,7 +318,7 @@ class BackupRepository(
             is ArchiveRead.Failure -> BackupResult.Failure(parsed.message)
             is ArchiveRead.Ok -> BackupResult.Success(
                 "Архив корректен: рецептов ${parsed.payload.recipes.size}, продуктов ${parsed.payload.products.size}, " +
-                    "списков ${parsed.payload.shoppingLists.size}"
+                    "каталогов ${parsed.payload.catalogs.size}, списков ${parsed.payload.shoppingLists.size}"
             )
         }
     }
@@ -354,6 +392,7 @@ class BackupRepository(
                 recipeDao.clearAll()
                 productDao.clearAll()
                 shoppingDao.clearAll()
+                db.catalogDao().clearCatalogs()
 
                 // Категории
                 val recipeCategoryIds = mutableMapOf<String, Long>()
@@ -371,6 +410,29 @@ class BackupRepository(
                     productCategoryIds[category.name] = productDao.insertProductCategory(
                         ProductCategoryEntity(name = category.name, isCustom = category.isCustom)
                     )
+                }
+
+                // Каталоги: восстанавливаются вместе со связями рецептов.
+                val catalogDao = db.catalogDao()
+                val catalogIds = mutableSetOf<String>()
+                ok.payload.catalogs.forEach { catalog ->
+                    catalogDao.insertCatalog(
+                        CatalogEntity(
+                            id = catalog.id,
+                            name = catalog.name,
+                            description = catalog.description,
+                            coverPath = catalog.coverFile?.let { name ->
+                                photoStorage.restorePhoto(name, ok.photos[name])
+                            },
+                            type = catalog.type,
+                            createdAt = catalog.createdAt,
+                            updatedAt = catalog.updatedAt,
+                            sortOrder = catalog.sortOrder,
+                            sourceCatalogId = catalog.sourceCatalogId,
+                            sourceVersion = catalog.sourceVersion
+                        )
+                    )
+                    catalogIds += catalog.id
                 }
 
                 // Продукты
@@ -399,6 +461,7 @@ class BackupRepository(
                 }
 
                 // Рецепты
+                val recipeIdsByName = mutableMapOf<String, Long>()
                 ok.payload.recipes.forEach { recipe ->
                     val recipeId = recipeDao.insertRecipe(
                         RecipeEntity(
@@ -422,6 +485,7 @@ class BackupRepository(
                             updatedAt = recipe.updatedAt
                         )
                     )
+                    recipeIdsByName.putIfAbsent(recipe.name, recipeId)
 
                     val ingredientIds = mutableMapOf<String, Long>()
                     recipe.ingredients.forEachIndexed { index, ingredient ->
@@ -467,6 +531,23 @@ class BackupRepository(
                                 )
                             )
                         }
+                    }
+                }
+
+                // Связи «каталог ↔ рецепт» восстанавливаются по названиям рецептов.
+                val now = System.currentTimeMillis()
+                ok.payload.catalogs.forEach { catalog ->
+                    if (catalog.id !in catalogIds) return@forEach
+                    catalog.recipeNames.forEach { name ->
+                        val recipeId = recipeIdsByName[name] ?: return@forEach
+                        catalogDao.insertLink(
+                            RecipeCatalogEntity(
+                                catalogId = catalog.id,
+                                recipeId = recipeId,
+                                addedAt = now,
+                                sortOrder = 0
+                            )
+                        )
                     }
                 }
 
@@ -521,6 +602,9 @@ class BackupRepository(
                     )
                 )
             }
+            // Инварианты каталогов: системные каталоги на месте,
+            // рецепт без каталога не остаётся, «избранное» согласовано с флагом.
+            catalogs.bootstrapCatalogs()
             BackupResult.Success("Резервная копия восстановлена.")
         } catch (e: Exception) {
             BackupResult.Failure("Не удалось восстановить данные: ${e.message ?: "неизвестная ошибка"}. Текущие данные не изменены.")

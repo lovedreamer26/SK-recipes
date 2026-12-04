@@ -61,6 +61,7 @@ import com.sk.app.ui.common.RecipePhoto
 import com.sk.app.ui.common.appContainer
 import com.sk.app.ui.common.SectionCard
 import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.catalogs.CatalogPickerSheet
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -68,11 +69,14 @@ import kotlinx.coroutines.launch
 fun RecipeEditorScreen(
     recipeId: Long?,
     draft: com.sk.app.domain.RecipeDraft? = null,
+    initialCatalogId: String? = null,
     onBack: () -> Unit,
     onSaved: (Long) -> Unit
 ) {
-    val viewModel = skViewModel(key = "editor_${recipeId ?: "new"}_${draft?.hashCode() ?: 0}") {
-        RecipeEditorViewModel(it, recipeId, draft)
+    val viewModel = skViewModel(
+        key = "editor_${recipeId ?: "new"}_${draft?.hashCode() ?: 0}_${initialCatalogId.orEmpty()}"
+    ) {
+        RecipeEditorViewModel(it, recipeId, draft, initialCatalogId)
     }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
@@ -94,6 +98,7 @@ fun RecipeEditorScreen(
     var productTarget by remember { mutableStateOf<IngredientDraft?>(null) }
     var newTip by remember { mutableStateOf("") }
     var showCategoryPicker by remember { mutableStateOf(false) }
+    var showCatalogPicker by remember { mutableStateOf(false) }
 
     val photoPicker = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.PickVisualMedia()
@@ -222,6 +227,30 @@ fun RecipeEditorScreen(
                             singleLine = true,
                             modifier = Modifier.weight(1f)
                         )
+                    }
+                }
+            }
+
+            item {
+                SectionCard(title = "Каталоги") {
+                    Text(
+                        text = if (state.catalogNames.isEmpty()) {
+                            "Рецепт должен принадлежать хотя бы одному каталогу."
+                        } else {
+                            state.catalogNames.joinToString(", ")
+                        },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (state.catalogNames.isEmpty()) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        }
+                    )
+                    OutlinedButton(
+                        onClick = { showCatalogPicker = true },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Выбрать каталоги")
                     }
                 }
             }
@@ -381,6 +410,17 @@ fun RecipeEditorScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showCategoryPicker = false }) { Text("Закрыть") }
+            }
+        )
+    }
+
+    if (showCatalogPicker) {
+        CatalogPickerSheet(
+            selected = state.catalogIds.toSet(),
+            onDismiss = { showCatalogPicker = false },
+            onConfirm = { ids ->
+                viewModel.setCatalogIds(ids.toList())
+                showCatalogPicker = false
             }
         )
     }

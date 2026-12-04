@@ -35,7 +35,12 @@ data class ProductCategoryEntity(
             onDelete = ForeignKey.SET_NULL
         )
     ],
-    indices = [Index("categoryId"), Index("name"), Index("updatedAt"), Index("createdAt")]
+    indices = [
+        Index("categoryId"),
+        Index("name"),
+        Index("updatedAt"),
+        Index("createdAt")
+    ]
 )
 data class RecipeEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,

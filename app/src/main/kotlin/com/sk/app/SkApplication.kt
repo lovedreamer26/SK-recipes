@@ -3,6 +3,7 @@ package com.sk.app
 import android.app.Application
 import android.content.Context
 import com.sk.app.data.db.SkDatabase
+import com.sk.app.data.repo.CatalogRepository
 import com.sk.app.data.repo.CookingRepository
 import com.sk.app.data.repo.ProductRepository
 import com.sk.app.data.repo.RecipeRepository
@@ -28,7 +29,15 @@ class AppContainer(context: Context) {
     val products = ProductRepository(database)
     val shopping = ShoppingRepository(database)
     val cooking = CookingRepository(database)
-    val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage)
+    val catalogs = CatalogRepository(database)
+    val catalogTransfer = com.sk.app.data.catalog.CatalogTransfer(
+        db = database,
+        catalogs = catalogs,
+        recipes = recipes,
+        products = products,
+        photoStorage = photoStorage
+    )
+    val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage, catalogs)
 
     /** Общее состояние сеанса импорта из ChatGPT. */
     val chatGptSession = com.sk.app.ui.create.ChatGptSession(context)
@@ -47,6 +56,10 @@ class SkApplication : Application() {
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             container.recipes.seedCategoriesIfEmpty()
             container.products.seedCategoriesIfEmpty()
+            // Системные каталоги «Избранное» и «Мои блюда» и перенос прежней
+            // библиотеки в каталоги. Операция идемпотентна: повторный запуск
+            // не создаёт ни новых каталогов, ни дублей рецептов.
+            container.catalogs.bootstrapCatalogs()
         }
     }
 }

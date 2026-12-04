@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.FolderCopy
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.ShoppingCart
@@ -62,6 +63,7 @@ import com.sk.app.ui.common.CostBadge
 import com.sk.app.ui.common.RecipePhoto
 import com.sk.app.ui.common.SectionCard
 import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.catalogs.CatalogPickerSheet
 import java.math.BigDecimal
 
 private enum class DetailTab(val title: String) {
@@ -85,6 +87,7 @@ fun RecipeDetailScreen(
 
     var tab by remember { mutableIntStateOf(0) }
     var showDelete by remember { mutableStateOf(false) }
+    var showCatalogPicker by remember { mutableStateOf(false) }
     var showShopping by remember { mutableStateOf(false) }
     var showActual by remember { mutableStateOf(false) }
     var showServings by remember { mutableStateOf(false) }
@@ -113,6 +116,9 @@ fun RecipeDetailScreen(
                                 tint = if (recipe.isFavorite) MaterialTheme.colorScheme.tertiary
                                 else MaterialTheme.colorScheme.onSurface
                             )
+                        }
+                        IconButton(onClick = { showCatalogPicker = true }) {
+                            Icon(Icons.Filled.FolderCopy, contentDescription = "Каталоги")
                         }
                         IconButton(onClick = { onEdit(recipeId) }) {
                             Icon(Icons.Filled.Edit, contentDescription = "Редактировать")
@@ -258,6 +264,17 @@ fun RecipeDetailScreen(
                 }
             }
         }
+    }
+
+    if (showCatalogPicker) {
+        CatalogPickerSheet(
+            selected = state.recipeCatalogIds.toSet(),
+            onDismiss = { showCatalogPicker = false },
+            onConfirm = { ids ->
+                viewModel.setCatalogs(ids.toList())
+                showCatalogPicker = false
+            }
+        )
     }
 
     if (showDelete) {

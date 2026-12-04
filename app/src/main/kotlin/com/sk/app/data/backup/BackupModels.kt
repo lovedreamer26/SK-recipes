@@ -121,6 +121,23 @@ data class BackupShoppingList(
 )
 
 @Serializable
+data class BackupCatalog(
+    val id: String,
+    val name: String,
+    val description: String = "",
+    val coverFile: String? = null,
+    /** system | user | imported */
+    val type: String = "user",
+    val sortOrder: Int = 0,
+    val createdAt: Long = 0,
+    val updatedAt: Long = 0,
+    val sourceCatalogId: String? = null,
+    val sourceVersion: Int = 0,
+    /** Названия рецептов каталога — связи восстанавливаются по названию. */
+    val recipeNames: List<String> = emptyList()
+)
+
+@Serializable
 data class BackupSettings(
     val themeMode: String = "SYSTEM",
     val recipeViewMode: String = "CARDS",
@@ -144,6 +161,7 @@ data class BackupPayload(
     val productCategories: List<BackupProductCategory> = emptyList(),
     val products: List<BackupProduct> = emptyList(),
     val recipes: List<BackupRecipe> = emptyList(),
+    val catalogs: List<BackupCatalog> = emptyList(),
     val shoppingLists: List<BackupShoppingList> = emptyList(),
     val settings: BackupSettings = BackupSettings()
 )

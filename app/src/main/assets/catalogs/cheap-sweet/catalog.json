@@ -1,0 +1,4940 @@
+{
+  "catalog": {
+    "id": "cheap-sweet",
+    "name": "Сладко и недорого",
+    "description": "Доступные десерты, сладкие завтраки и домашняя выпечка: блины и оладьи, печенье и пироги, желе и мороженое. Всё из продуктов, которые найдутся в обычном магазине.",
+    "cover": "photos/cover_cheap-sweet.webp",
+    "type": "imported",
+    "sourceCatalogId": "cheap-sweet",
+    "sourceVersion": 1,
+    "createdAt": 0
+  },
+  "recipes": [
+    {
+      "id": "cs-01",
+      "name": "Классические блины",
+      "description": "Тонкие блинчики с дырочками по краю — классика, которую умеет каждая хозяйка.",
+      "category": "Выпечка",
+      "photo": "photos/cs-01.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "medium",
+      "tags": [
+        "блины",
+        "выпечка",
+        "завтрак"
+      ],
+      "tips": [
+        "Первая ложка теста — «пробная»: с неё снимается первый тонкий слой.",
+        "Смазывайте сковороду после каждого блина: масло должно быть совсем тонким."
+      ],
+      "notes": "Подавайте со сметаной, мёдом или вареньем.",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "500",
+          "unit": "ml",
+          "note": "тёплое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Растительное масло",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Яйца взбейте с сахаром и солью, влейте молоко и масло, добавьте просеянную муку. Взбивайте 1–2 минуты до гладкости.",
+          "seconds": 120,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Оставьте настаиваться",
+          "description": "Укройте тесто и дайте постоять 20–30 минут: мука набухнет, и блинчики станут тоньше.",
+          "seconds": 1500,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Настаивание теста",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Разогрейте сковороду, смажьте её и вылейте тесто тонким слоем. Жарьте 1–2 минуты, переверните и доведите до готовности.",
+          "seconds": 120,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Жарка блина",
+              "seconds": 60
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-02",
+      "name": "Оладьи на кефире",
+      "description": "Пышные кефирные оладьи с румяной корочкой — завтрак, который любят и дети, и взрослые.",
+      "category": "Выпечка",
+      "photo": "photos/cs-02.webp",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "оладьи",
+        "завтрак",
+        "быстро"
+      ],
+      "tips": [
+        "Кефир лучше брать комнатной температуры — тесто будет ровнее.",
+        "Не перемешивайте тесто после добавления разрыхлителя: оладьи получатся пышнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кефир",
+          "quantity": "300",
+          "unit": "ml",
+          "note": "комнатной температуры",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "25",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Взбейте яйцо с сахаром и солью, влейте кефир, добавьте муку и разрыхлитель. Перемешайте и оставьте на 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выкладывайте оладьи",
+          "description": "Разогрейте сливочное масло и выкладывайте тесто столовой ложкой, формуя лепёшки.",
+          "seconds": null,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Жарьте оладьи по 2–3 минуты с каждой стороны до золотистой корочки.",
+          "seconds": 300,
+          "ingredients": [
+            5
+          ],
+          "timers": [
+            {
+              "name": "Жарка оладий",
+              "seconds": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-03",
+      "name": "Банановые оладьи",
+      "description": "Оладьи с бананом и хрустящей корочкой — сладкий завтрак без лишних украшений.",
+      "category": "Завтраки",
+      "photo": "photos/cs-03.webp",
+      "servings": 3,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "оладьи",
+        "банан",
+        "завтрак"
+      ],
+      "tips": [
+        "Разомните банан вилкой — так он равномернее смешается с тестом.",
+        "Берите бананы переспелые: они дадут больше сладости и влаги."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Бананы",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "спелые",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "120",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "80",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Разомните бананы",
+          "description": "Очистите бананы и разомните их вилкой в пюре.",
+          "seconds": 180,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте тесто",
+          "description": "Добавьте яйцо, сахар, соль и молоко, затем всыпьте муку с разрыхлителем. Перемешайте до однородности.",
+          "seconds": 180,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Разогрейте масло и жарьте оладьи по 2–3 минуты с каждой стороны.",
+          "seconds": 300,
+          "ingredients": [
+            6
+          ],
+          "timers": [
+            {
+              "name": "Жарка оладий",
+              "seconds": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-04",
+      "name": "Сырники",
+      "description": "Домашние сырники с румяной корочкой и нежной серединкой — классика без лишних слов.",
+      "category": "Завтраки",
+      "photo": "photos/cs-04.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "сырники",
+        "творог",
+        "завтрак"
+      ],
+      "tips": [
+        "Протрите творог через сито или протрите через марлю — сырники будут без крупинок.",
+        "Добавьте в тесто щепотку соды: скисший творог начнёт пузыриться и оладьи станут пышнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Творог 5%",
+          "quantity": "500",
+          "unit": "g",
+          "note": "протереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "100",
+          "unit": "g",
+          "note": "для подачи",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Смешайте творог, яйцо, сахар, соль и муку. Вымешивайте 2–3 минуты до однородной массы.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте сырники",
+          "description": "Сформируйте 10–12 штук, придавая им форму плоского кружка толщиной 1,5 см.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Обжарьте сырники в сливочном масле по 3–4 минуты с каждой стороны до золотистой корочки.",
+          "seconds": 480,
+          "ingredients": [
+            5
+          ],
+          "timers": [
+            {
+              "name": "Жарка сырников",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Дайте стечь лишнему маслу и подавайте со сметаной.",
+          "seconds": null,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-05",
+      "name": "Ленивые вареники",
+      "description": "Вареники без лепки: творог и картофель, нарезанные кубиками и запечённые в духовке.",
+      "category": "Десерты",
+      "photo": "photos/cs-05.webp",
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "tags": [
+        "вареники",
+        "творог",
+        "десерт"
+      ],
+      "tips": [
+        "Вареники будут сладкими, если добавить сахар в творог и картофель после варки.",
+        "Духовку разогревайте заранее: вареники сразу попадут в горячее и пропекутся равномерно."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Творог 5%",
+          "quantity": "400",
+          "unit": "g",
+          "note": "протереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "400",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "150",
+          "unit": "g",
+          "note": "для подачи",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Нарежьте картофель",
+          "description": "Отварите картофель 20 минут, остудите и нарежьте небольшими кубиками.",
+          "seconds": 1200,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "Варка картофеля",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Смешайте",
+          "description": "Смешайте творог с яйцом, солью и мукой, добавьте картофель. Перемешайте аккуратно.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте вареники",
+          "description": "Сформуйте небольшие шарики с гладкой поверхностью — они получатся без классических «хвостиков».",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Выложите в форму, смазанную маслом, и запекайте при 190 °C 25–30 минут до румяной корочки.",
+          "seconds": 1800,
+          "ingredients": [
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание вареников",
+              "seconds": 1500
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Дайте немного остыть и подавайте со сметаной.",
+          "seconds": 300,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-06",
+      "name": "Сладкие гренки",
+      "description": "Хрустящие хлебные ломтики в яичном «молоке» с ванилью — простой сладкий завтрак.",
+      "category": "Завтраки",
+      "photo": "photos/cs-06.webp",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "гренки",
+        "завтрак",
+        "сладкое"
+      ],
+      "tips": [
+        "Берите хлеб, который не рассыпается: батон, бриошь или тонкий тост.",
+        "Вымочите ломтики не дольше минуты, иначе они размокнут."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Хлеб",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "ломтики",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "100",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте смесь",
+          "description": "Взбейте яйца с молоком, сахаром, солью и ванильным сахаром.",
+          "seconds": 120,
+          "ingredients": [
+            1,
+            2,
+            3,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Вымочите хлеб",
+          "description": "Обмакните ломтики в яичную смесь с обеих сторон.",
+          "seconds": 60,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Обжарьте на сливочном масле по 2–3 минуты с каждой стороны до золотистой корочки.",
+          "seconds": 300,
+          "ingredients": [
+            4
+          ],
+          "timers": [
+            {
+              "name": "Жарка гренков",
+              "seconds": 120
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-07",
+      "name": "Американские панкейки",
+      "description": "Пышные панкейки с воздушным тестом — американский завтрак в домашних условиях.",
+      "category": "Завтраки",
+      "photo": "photos/cs-07.webp",
+      "servings": 3,
+      "prepMinutes": 10,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "панкейки",
+        "завтрак",
+        "выпечка"
+      ],
+      "tips": [
+        "Не взбивайте тесто слишком долго: лёгкие хлопья — залог пышности.",
+        "Готовьте на среднем огне: при сильном панкейки получатся плотными."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "200",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сироп",
+          "quantity": "40",
+          "unit": "ml",
+          "note": "для подачи",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Смешайте муку, разрыхлитель, соль-щепотку с молоком, яйцом и сахаром. Перемешайте до однородности.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Разогрейте сливочное масло на сковороде и выкладывайте тесто ложкой, формируя лепёшки 8–10 см.",
+          "seconds": null,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Жарьте по 2–3 минуты с каждой стороны, донышки должны стать золотистыми.",
+          "seconds": 300,
+          "ingredients": [
+            5
+          ],
+          "timers": [
+            {
+              "name": "Жарка панкейков",
+              "seconds": 120
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Сложите стопкой и полейте сиропом.",
+          "seconds": null,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-08",
+      "name": "Творожная запеканка",
+      "description": "Нежная творожная запеканка с изюмом — классика домашнего десерта.",
+      "category": "Десерты",
+      "photo": "photos/cs-08.webp",
+      "servings": 5,
+      "prepMinutes": 20,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "запеканка",
+        "творог",
+        "десерт"
+      ],
+      "tips": [
+        "Дайте творогу стечь, если он влажный: иначе запеканка будет мокрой.",
+        "Изюм обдайте кипятком на 5 минут — он останется мягким и не затвердеет."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Творог 5%",
+          "quantity": "700",
+          "unit": "g",
+          "note": "протереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "50",
+          "unit": "g",
+          "note": "обдать кипятком",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте изюм",
+          "description": "Залейте изюм кипятком на 5 минут и обсушите.",
+          "seconds": 300,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Взбейте творог с яйцами",
+          "description": "Разотрите творог с сахаром и ванильным сахаром, введите яйца, затем муку. Перемешайте до гладкости.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте сметану и изюм",
+          "description": "Влейте часть сметаны и перемешайте с изюмом.",
+          "seconds": 120,
+          "ingredients": [
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выложите в смазанную форму, смажьте верх оставшейся сметаной и выпекайте при 180 °C 40–45 минут.",
+          "seconds": 2700,
+          "ingredients": [
+            0,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание запеканки",
+              "seconds": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-09",
+      "name": "Овсяное печенье",
+      "description": "Плотные овсяные печенья с хрустящими краями — вариант, который обойдётся без сахара и яиц.",
+      "category": "Выпечка",
+      "photo": "photos/cs-09.webp",
+      "servings": 12,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "печенье",
+        "овсяное",
+        "простое"
+      ],
+      "tips": [
+        "Дайте тесту настояться 15 минут: овсяные хлопья впитают влагу, и печенья не разойдутся.",
+        "Выкладывайте печенья на расстоянии 3–4 см, иначе они слипнутся."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мёд",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "80",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Смешайте хлопья, муку, разрыхлитель и соль. Добавьте размягчённое масло, мёд и яйцо.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Оставьте настояться",
+          "description": "Уберите тесто в холодильник на 15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Сформуйте лепёшки и выпекайте при 180 °C 15–18 минут до золотистого цвета.",
+          "seconds": 1080,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание печенья",
+              "seconds": 900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-10",
+      "name": "Песочное печенье",
+      "description": "Хрустящее песочное печенье, которое рассыпается во рту, — основа для тортов и просто закуска к чаю.",
+      "category": "Выпечка",
+      "photo": "photos/cs-10.webp",
+      "servings": 14,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "печенье",
+        "песочное",
+        "к чаю"
+      ],
+      "tips": [
+        "Охладите тесто в холодильнике 30 минут: масло должно быть очень холодным.",
+        "Раскатывайте между пергаментом — тесто не прилипнет к столу."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "280",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "120",
+          "unit": "g",
+          "note": "холодное",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахарная пудра",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "желток",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Натрите масло на мелкой тёрке, смешайте с мукой, сахарной пудрой, солью и ванильным сахаром в крошку.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте желток",
+          "description": "Соберите тесто в шар, добавьте желток и замесите.",
+          "seconds": 180,
+          "ingredients": [
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Заверните тесто и уберите в холодильник на 30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Раскатайте и вырежьте",
+          "description": "Раскатайте тесто в слой 4–5 мм, вырежьте формочками печенья и проколите вилкой.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выпекайте при 175 °C 12–15 минут, не пересушивая: печенье должно остаться светлым.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-11",
+      "name": "Сахарное печенье",
+      "description": "Мягкое сахарное печенье с гладкой поверхностью — то самое, которое можно украсить глазурью.",
+      "category": "Выпечка",
+      "photo": "photos/cs-11.webp",
+      "servings": 12,
+      "prepMinutes": 20,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "печенье",
+        "сахарное",
+        "к чаю"
+      ],
+      "tips": [
+        "Раскатывайте тесто между двумя листами пергамента — так оно не прилипнет.",
+        "Если хотите глянцевую поверхность, смажьте печенье молоком перед выпечкой."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "70",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Смешайте масло с сахаром и яйцом, добавьте муку, разрыхлитель, ванильный сахар и соль.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Уберите тесто в холодильник на 30 минут, чтобы оно не растекалось при раскатке.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Вырежьте печенья",
+          "description": "Раскатайте слой 5 мм и вырежьте печенья формочками.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выпекайте при 180 °C 12–15 минут до золотистого цвета.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-12",
+      "name": "Печенье на кефире",
+      "description": "Мягкое печенье на кефире с нежной крошкой — готовится без яиц и духовка почти не нужна.",
+      "category": "Выпечка",
+      "photo": "photos/cs-12.webp",
+      "servings": 14,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "печенье",
+        "на кефире",
+        "простое"
+      ],
+      "tips": [
+        "Если тесто липнет к рукам, присыпьте мукой или слегка охладите его.",
+        "После выпечки дайте печенью остыть на противне 5 минут — оно станет хрустящим."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кефир",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "70",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "60",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Смешайте кефир с маслом, сахаром и ванильным сахаром, добавьте муку, разрыхлитель и соль.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте лепёшки",
+          "description": "Сформируйте шарики и придайте им форму лепёшек толщиной 1 см.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выпекайте при 180 °C 15–18 минут до румяного цвета.",
+          "seconds": 1080,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-13",
+      "name": "Банановое печенье",
+      "description": "Плотные банановые печенья с шоколадом — выпекаются за 20 минут и остаются мягкими.",
+      "category": "Выпечка",
+      "photo": "photos/cs-13.webp",
+      "servings": 12,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "печенье",
+        "банан",
+        "шоколад"
+      ],
+      "tips": [
+        "Чем спелее бананы, тем слаще и плотнее печенье.",
+        "Добавьте шоколад в тесто, пока оно горячее, — так он лучше распределится."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Бананы",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "переспелые",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "220",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "80",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шоколад тёмный",
+          "quantity": "50",
+          "unit": "g",
+          "note": "порубить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Разомните бананы",
+          "description": "Очистите бананы и разомните вилкой в пюре.",
+          "seconds": 180,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте тесто",
+          "description": "Добавьте масло, сахар, яйцо, муку, разрыхлитель и соль. Перемешайте и влейте в шоколад.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Сформуйте лепёшки и выпекайте при 180 °C 15–18 минут. Шоколад слегка подтает и загустеет при остывании.",
+          "seconds": 1080,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 900
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-14",
+      "name": "Печенье с вареньем",
+      "description": "Печенье с серединкой из варенья — «Linzer»-стиль: вкусно и красиво.",
+      "category": "Выпечка",
+      "photo": "photos/cs-14.webp",
+      "servings": 12,
+      "prepMinutes": 25,
+      "cookMinutes": 25,
+      "difficulty": "medium",
+      "tags": [
+        "печенье",
+        "варенье",
+        "праздничное"
+      ],
+      "tips": [
+        "Используйте густое варенье: жидкое растечётся и вытечет.",
+        "Прокатайте нижний слой чуть тоньше верхнего, чтобы печенье было ровным после сборки."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "холодное",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Варенье",
+          "quantity": "120",
+          "unit": "g",
+          "note": "густое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Смешайте муку, разрыхлитель, соль и сахар с холодным маслом в крошку, соберите в шар.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Уберите тесто в холодильник на 30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Вырежьте кружки",
+          "description": "Раскатайте тесто, вырежьте кружки, у половины вырежьте серединку и намажьте варенье.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Накройте начинку половинками и выпекайте при 175 °C 12–15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0,
+            3
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-15",
+      "name": "Шоколадное печенье",
+      "description": "Насыщенное шоколадное печенье с каплями шоколада — настолько простое, что повторяют все.",
+      "category": "Выпечка",
+      "photo": "photos/cs-15.webp",
+      "servings": 14,
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "печенье",
+        "шоколад",
+        "к чаю"
+      ],
+      "tips": [
+        "Охладите тесто 30 минут — так печенье будет держать форму.",
+        "Если печенья расплылись, в следующий раз добавьте 2–3 столовые ложки муки."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "230",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шоколад тёмный",
+          "quantity": "100",
+          "unit": "g",
+          "note": "порубить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Взбейте масло с сахаром и яйцом, добавьте муку, какао, разрыхлитель, соль и рубленый шоколад.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Уберите тесто в холодильник на 30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Сформуйте шарики и выпекайте при 180 °C 12–14 минут. Центр печенья должен остаться слегка мягким.",
+          "seconds": 840,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-16",
+      "name": "Творожные конвертики",
+      "description": "Конвертики из дрожжевого теста с творожно-сырной начинкой — праздничная выпечка без лишних усилий.",
+      "category": "Выпечка",
+      "photo": "photos/cs-16.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 25,
+      "difficulty": "medium",
+      "tags": [
+        "выпечка",
+        "творог",
+        "конвертики"
+      ],
+      "tips": [
+        "Берите готовое тесто для пирожков — так процесс занимает минимум времени.",
+        "Смажьте края конвертика белком: он не разойдётся при выпечке."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Тесто для пирожков",
+          "quantity": "500",
+          "unit": "g",
+          "note": "готовое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Творог 5%",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "для смазки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "для смазки формы",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте начинку",
+          "description": "Смешайте творог с сыром и сахаром.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте конвертики",
+          "description": "Раскатайте тесто, разложите начинку и заверните конвертиком, смазав края яйцом.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выложите на смазанный противень и выпекайте при 180 °C 20–25 минут до золотистой корочки.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-17",
+      "name": "Яблочная шарлотка",
+      "description": "Шарлотка из яблок и манной крупы — простой десерт, который растапливается во рту.",
+      "category": "Десерты",
+      "photo": "photos/cs-17.webp",
+      "servings": 6,
+      "prepMinutes": 25,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "десерт",
+        "яблоки",
+        "шарлотка"
+      ],
+      "tips": [
+        "Манную крупу всыпайте в горячее яблочное пюре: так она сварится без комков.",
+        "Дайте шарлотке остыть 10 минут в форме — она станет плотнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Яблоки",
+          "quantity": "700",
+          "unit": "g",
+          "note": "очистить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Манная крупа",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоко",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "для украшения",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте яблоки",
+          "description": "Очистите яблоки и нарежьте тонкими ломтиками. Пересыпьте сахаром и ванильным сахаром, оставьте 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте начинку",
+          "description": "Распустите масло в сотейнике, добавьте яблоки и тушите 10 минут до мягкости.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": [
+            {
+              "name": "Тушение яблок",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Добавьте манку",
+          "description": "Всыпьте манную крупу в горячие яблоки и перемешайте. Дайте постоять 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Переложите в форму и выпекайте при 180 °C 35–40 минут до золотистой корочки.",
+          "seconds": 2400,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-18",
+      "name": "Манник",
+      "description": "Манный пирог на сметане с изюмом — простой, но настолько же «домашний», что его знают все.",
+      "category": "Десерты",
+      "photo": "photos/cs-18.webp",
+      "servings": 8,
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "десерт",
+        "манная крупа",
+        "выпечка"
+      ],
+      "tips": [
+        "Сметану для теста берите жирную (15–20%) — с ней манник получается пышным.",
+        "Готовый манник полностью остывает 2 часа — он держит форму только после этого."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Манная крупа",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Творог 5%",
+          "quantity": "400",
+          "unit": "g",
+          "note": "протереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Изюм",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Смешайте творог, яйца, сахар, манную крупу, сметану, разрыхлитель, соль и изюм. Дайте постоять 15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выложите в смазанную форму и выпекайте при 180 °C 40–45 минут до золотистого цвета.",
+          "seconds": 2700,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2400
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Дайте маннику полностью остыть и подавайте со сметаной.",
+          "seconds": 7200,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-19",
+      "name": "Зебра",
+      "description": "Пирог с чередующимися светлыми и шоколадными слоями — эффектный и совсем несложный десерт.",
+      "category": "Выпечка",
+      "photo": "photos/cs-19.webp",
+      "servings": 8,
+      "prepMinutes": 30,
+      "cookMinutes": 45,
+      "difficulty": "medium",
+      "tags": [
+        "пирог",
+        "шоколад",
+        "праздничное"
+      ],
+      "tips": [
+        "Выкладывайте тесто ложкой, чередуя светлое и тёмное: узор получится ровным.",
+        "Разворачивайте шарж в обратную сторону после каждого слоя — линии будут контрастнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "120",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "2",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Взбейте яйца с сахаром и ванильным сахаром, добавьте масло, сметану, муку и разрыхлитель. Замесите однородное тесто.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Разделите тесто",
+          "description": "Разделите тесто на две равные части, в одну добавьте какао и перемешайте.",
+          "seconds": 300,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте слои",
+          "description": "Выкладывайте в форму ложкой, чередуя светлое и тёмное тесто слоями по 2–3 см.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выпекайте при 175 °C 40–45 минут. Готовый пирог остудите, не вынимая из формы.",
+          "seconds": 2700,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-20",
+      "name": "Тёртый пирог с вареньем",
+      "description": "Рассыпчатый пирог с прослойкой варенья — из тех десертов, которые хочется есть по чуть-чуть.",
+      "category": "Десерты",
+      "photo": "photos/cs-20.webp",
+      "servings": 10,
+      "prepMinutes": 25,
+      "cookMinutes": 40,
+      "difficulty": "medium",
+      "tags": [
+        "пирог",
+        "варенье",
+        "рассыпчатый"
+      ],
+      "tips": [
+        "Для рассыпчатости рубите масло с мукой ножом, а не разминайте — так сохранятся комочки.",
+        "Смажьте верх сметаной и посыпьте сахарной пудрой за 5 минут до подачи."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "холодное",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Варенье",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Смешайте муку, разрыхлитель, соль и сахар с холодным маслом в крошку, соберите в шар.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Уберите тесто в холодильник на 30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соберите пирог",
+          "description": "Разделите тесто на 3 части. Распределите варенье между двумя слоями теста и сформуровайте пирог.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Смажьте верх сметаной и выпекайте при 175 °C 35–40 минут до золотистого цвета.",
+          "seconds": 2400,
+          "ingredients": [
+            0,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-21",
+      "name": "Шоколадный кекс",
+      "description": "Насыщенный шоколадный кекс на кефире — густой, влажный и с глубоким вкусом какао.",
+      "category": "Десерты",
+      "photo": "photos/cs-21.webp",
+      "servings": 8,
+      "prepMinutes": 20,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "кекс",
+        "шоколад",
+        "праздничное"
+      ],
+      "tips": [
+        "Не передерживайте кекс: он готов, когда шпажка выходит сухой, но центру дайте остыть в форме.",
+        "Для ещё более насыщенного вкуса добавьте 50 г растёртого шоколада в тесто."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "200",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кефир",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "2",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Взбейте яйца с сахаром",
+          "description": "Взбивайте яйца с сахаром 5–7 минут до светлой пышной массы.",
+          "seconds": 420,
+          "ingredients": [
+            2,
+            3
+          ],
+          "timers": [
+            {
+              "name": "Взбивание",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Смешайте тесто",
+          "description": "Добавьте масло и кефир, затем всыпьте муку, какао, разрыхлитель и соль. Перемешайте до гладкости.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Вылейте в форму и выпекайте при 175 °C 40–45 минут. Готовность проверяйте сухой шпажкой.",
+          "seconds": 2700,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-22",
+      "name": "Морковный пирог",
+      "description": "Сочный морковный пирог с корицей и сметанным кремом — восточный классик в простой домашней форме.",
+      "category": "Десерты",
+      "photo": "photos/cs-22.webp",
+      "servings": 8,
+      "prepMinutes": 30,
+      "cookMinutes": 50,
+      "difficulty": "medium",
+      "tags": [
+        "пирог",
+        "морковь",
+        "корица"
+      ],
+      "tips": [
+        "Натрите морковь на мелкой тёрке и отожмите сок — пирог не будет влажным.",
+        "Не вынимайте пирог из формы сразу: он должен остыть внутри."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Морковь",
+          "quantity": "400",
+          "unit": "g",
+          "note": "натереть и отжать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "200",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "120",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "120",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "2",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Корица",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте морковь",
+          "description": "Натрите морковь на мелкой тёрке и отожмите сок.",
+          "seconds": 420,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте тесто",
+          "description": "Взбейте яйца с сахаром, добавьте масло, сметану, морковь, корицу, соль, муку и разрыхлитель. Перемешайте.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Вылейте в смазанную форму и выпекайте при 175 °C 45–50 минут.",
+          "seconds": 3000,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2700
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-23",
+      "name": "Булочки с корицей",
+      "description": "Мягкие дрожжевые булочки с корично-сахарной начинкой — как из скандинавской пекарни.",
+      "category": "Выпечка",
+      "photo": "photos/cs-23.webp",
+      "servings": 8,
+      "prepMinutes": 35,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "булочки",
+        "корица",
+        "дрожжи"
+      ],
+      "tips": [
+        "Растапливайте дрожжи в тёплом молоке, но не в горячем: выше 45 °C они погибнут.",
+        "Перед выпеканием дайте булочкам расстояться 15 минут — они увеличатся и получатся пышными."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "400",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "тёплое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "60",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Дрожжи сухие",
+          "quantity": "7",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Корица",
+          "quantity": "2",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахарная пудра",
+          "quantity": "20",
+          "unit": "g",
+          "note": "для посыпки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Приготовьте тесто",
+          "description": "В тёплом молоке растворите дрожжи и сахар, добавьте муку, яйцо, масло и соль. Замесите мягкое тесто 10 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            8
+          ],
+          "timers": [
+            {
+              "name": "Замес теста",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Поднимите тесто",
+          "description": "Накройте и оставьте в тёплом месте на 40–50 минут до увеличения в 2 раза.",
+          "seconds": 2700,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Расстойка теста",
+              "seconds": 2400
+            }
+          ]
+        },
+        {
+          "title": "Приготовьте начинку",
+          "description": "Смешайте сахар с корицей.",
+          "seconds": 60,
+          "ingredients": [
+            3,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте булочки",
+          "description": "Раскатайте тесто, посыпьте начинкой, скатайте булочки и уложите в форму.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            3,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Дайте расстояться 15 минут и выпекайте при 175 °C 22–25 минут. Посыпьте сахарной пудрой.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1320
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-24",
+      "name": "Рогалики с повидлом",
+      "description": "Рогалики из дрожжевого теста с повидлом — слоёные, хрустящие и очень душевные.",
+      "category": "Выпечка",
+      "photo": "photos/cs-24.webp",
+      "servings": 10,
+      "prepMinutes": 30,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "рогалики",
+        "повидло",
+        "дрожжи"
+      ],
+      "tips": [
+        "Раскатывайте тесто в прямоугольник, а не в круг — так рогалики получатся ровными.",
+        "Повидло наносите тонким слоем, иначе тесто размокнет и развалится."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Тесто дрожжевое",
+          "quantity": "500",
+          "unit": "g",
+          "note": "готовое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Повидло",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "для смазки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахарная пудра",
+          "quantity": "20",
+          "unit": "g",
+          "note": "для посыпки",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте начинку",
+          "description": "Смешайте повидло с сахаром.",
+          "seconds": 120,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Раскатайте тесто",
+          "description": "Раскатайте тесто в прямоугольный пласт, смажьте маслом и посыпьте частью сахара.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            4,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте рогалики",
+          "description": "Нанесите повидло, скатайте тесто в рулет, нарежьте на куски и скрутите в рогалики.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Дайте расстояться 15 минут, смажьте яйцом и выпекайте при 175 °C 20–25 минут. Посыпьте сахарной пудрой.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            3,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1320
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-25",
+      "name": "Пышки на кефире",
+      "description": "Пышные пышки без дрожжей — на кефире с разрыхлителем. Готовятся за полчаса.",
+      "category": "Выпечка",
+      "photo": "photos/cs-25.webp",
+      "servings": 8,
+      "prepMinutes": 20,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "пышки",
+        "на кефире",
+        "быстро"
+      ],
+      "tips": [
+        "Формуйте пышки круглыми и оставляйте между ними расстояние — при выпечке они увеличатся.",
+        "Для румяной корочки смажьте пышки яйцом перед духовкой."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Кефир",
+          "quantity": "300",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "350",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "50",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "2",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "для смазки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Смешайте кефир, сахар, яйцо, масло, соль, муку и разрыхлитель до однородного мягкого теста.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформуйте пышки",
+          "description": "Разделите тесто на 8 частей, сформруйте шарики и выложите на противень.",
+          "seconds": 420,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Смажьте пышки яйцом и выпекайте при 180 °C 20–22 минуты до золотистого цвета.",
+          "seconds": 1320,
+          "ingredients": [
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1200
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-26",
+      "name": "Яблочные слойки",
+      "description": "Слойки из готового слоёного теста с яблоками и корицей — быстрый десерт к чаю.",
+      "category": "Выпечка",
+      "photo": "photos/cs-26.webp",
+      "servings": 6,
+      "prepMinutes": 20,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "tags": [
+        "слойки",
+        "яблоки",
+        "выпечка"
+      ],
+      "tips": [
+        "Разморозьте тесто заранее при комнатной температуре — в духовке оно должно быть холодным.",
+        "Смажьте изделия яйцом перед выпечкой: так тесто будет золотистым."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Тесто слоёное",
+          "quantity": "500",
+          "unit": "g",
+          "note": "готовое, охлаждённое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоки",
+          "quantity": "400",
+          "unit": "g",
+          "note": "нарезать дольками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Корица",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "для смазки",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте яблоки",
+          "description": "Нарежьте яблоки тонкими дольками, смешайте с сахаром и корицей.",
+          "seconds": 420,
+          "ingredients": [
+            1,
+            2,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте слойки",
+          "description": "Раскатайте тесто, нарежьте на квадраты, выложите яблоки и защипните края.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Смажьте яйцом и выпекайте при 180 °C 25–30 минут до золотистого цвета.",
+          "seconds": 1800,
+          "ingredients": [
+            0,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-27",
+      "name": "Домашние пончики",
+      "description": "Пончики на сковороде без фритюра на сковороде: пышные, с сахарной пудрой и минимумом усилий.",
+      "category": "Десерты",
+      "photo": "photos/cs-27.webp",
+      "servings": 10,
+      "prepMinutes": 25,
+      "cookMinutes": 25,
+      "difficulty": "medium",
+      "tags": [
+        "пончики",
+        "сладкое",
+        "быстро"
+      ],
+      "tips": [
+        "Тесто должно быть густым: если капля с ложки сходит, добавьте ещё муки.",
+        "Не переворачивайте пончик сразу: дайте ему сформоваться 40–50 секунд."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "250",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кефир",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "60",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахарная пудра",
+          "quantity": "40",
+          "unit": "g",
+          "note": "для посыпки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замесите тесто",
+          "description": "Смешайте кефир, яйцо, сахар, соль, муку и разрыхлитель. Тесто должно быть густым, как густая сметана.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            5,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Отдохните",
+          "description": "Оставьте тесто на 15 минут, чтобы мука набухла.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Разогрейте масло на среднем огне и обжарьте пончики порциями по 2–3 минуты с каждой стороны.",
+          "seconds": 900,
+          "ingredients": [
+            4
+          ],
+          "timers": [
+            {
+              "name": "Жарка пончиков",
+              "seconds": 150
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Дайте стечь и посыпьте сахарной пудрой.",
+          "seconds": 120,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-28",
+      "name": "Лимонный кекс",
+      "description": "Ароматный кекс с цедрой и соком лимона — свежий и совсем не приторный.",
+      "category": "Выпечка",
+      "photo": "photos/cs-28.webp",
+      "servings": 8,
+      "prepMinutes": 20,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "кекс",
+        "лимон",
+        "выпечка"
+      ],
+      "tips": [
+        "Цедру снимайте только с верхнего слоя — белая часть даёт горечь.",
+        "Если верх кекса начинает темнеть раньше времени, накройте его фольгой."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "220",
+          "unit": "g",
+          "note": "просеять",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "130",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "100",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сок лимона",
+          "quantity": "40",
+          "unit": "ml",
+          "note": "свежий",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Цедра лимона",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "с одного лимона",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "2",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Взбейте яйца",
+          "description": "Взбейте яйца с сахаром и цедрой 5 минут до светлой пышной массы.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Взбивание",
+              "seconds": 240
+            }
+          ]
+        },
+        {
+          "title": "Добавьте масло и сок",
+          "description": "Влейте растопленное масло и лимонный сок, перемешайте.",
+          "seconds": 120,
+          "ingredients": [
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте муку",
+          "description": "Всыпьте муку, разрыхлитель и соль. Перемешайте до гладкости.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Вылейте в форму и выпекайте при 175 °C 40–45 минут.",
+          "seconds": 2700,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-29",
+      "name": "Шоколадная колбаска",
+      "description": "Домашний «сюрприз» из печенья, творога и какао — плотный десерт, который нарезают тонкими кружками.",
+      "category": "Десерты",
+      "photo": "photos/cs-29.webp",
+      "servings": 14,
+      "prepMinutes": 25,
+      "cookMinutes": 40,
+      "difficulty": "medium",
+      "tags": [
+        "десерт",
+        "шоколад",
+        "без выпечки"
+      ],
+      "tips": [
+        "Печенье берите мягкое: из рассыпчатого получится каша, а не колбаска.",
+        "Остудите десерт в форме, иначе он не уплотнится и не будет держать форму."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Печенье",
+          "quantity": "300",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Творог 5%",
+          "quantity": "200",
+          "unit": "g",
+          "note": "протереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Грецкие орехи",
+          "quantity": "50",
+          "unit": "g",
+          "note": "порубить",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Разотрите печенье",
+          "description": "Измельчите печенье в мелкую крошку.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте массу",
+          "description": "Смешайте творог, сметану, сахар, какао и масло. Соедините с крошкой и орехами.",
+          "seconds": 420,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте колбаску",
+          "description": "Плотно утрамбуйте массу в плёнку, придайте форму колбаски и уберите в холодильник на 4–6 часов.",
+          "seconds": 14400,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте",
+          "description": "Нарежьте охлаждённую колбаску кружками и подавайте.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-30",
+      "name": "Пирожное «Картошка»",
+      "description": "Классическое пирожное из варёной картошки с какао и орехами — то самое, что готовили в советской столовой.",
+      "category": "Десерты",
+      "photo": "photos/cs-30.webp",
+      "servings": 10,
+      "prepMinutes": 25,
+      "cookMinutes": 30,
+      "difficulty": "medium",
+      "tags": [
+        "десерт",
+        "картофель",
+        "шоколад"
+      ],
+      "tips": [
+        "Разотрите картофель в горячем виде — так пирожное получится однородным.",
+        "Охладите массу в холодильнике перед формовкой: с тёплой она размазывается."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "500",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки 20%",
+          "quantity": "100",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Миндаль",
+          "quantity": "40",
+          "unit": "g",
+          "note": "порубить",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель",
+          "description": "Отварите картофель 20–25 минут до мягкости и очистите.",
+          "seconds": 1500,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Варка картофеля",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Разотрите массу",
+          "description": "Разотрите горячий картофель с маслом и сливками, затем добавьте какао и сахар.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            3,
+            4,
+            2,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Уберите массу в холодильник на 1–2 часа.",
+          "seconds": 5400,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте",
+          "description": "Сформруйте шарики, обкатайте в рубленом миндале и охладите 30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-31",
+      "name": "Торт из печенья",
+      "description": "Торт без выпечки: слои печенья, сметаны и шоколада, пропитанные в холодильнике.",
+      "category": "Десерты",
+      "photo": "photos/cs-31.webp",
+      "servings": 10,
+      "prepMinutes": 25,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "торт",
+        "без выпечки",
+        "шоколад"
+      ],
+      "tips": [
+        "Берите сметану 15–20%: более жидкая растечётся, более густая не даст крема.",
+        "Дайте торгу пропитаться не менее 6 часов, идеально — ночь."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Печенье",
+          "quantity": "300",
+          "unit": "g",
+          "note": "песочное",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 20%",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "50",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шоколад тёмный",
+          "quantity": "50",
+          "unit": "g",
+          "note": "растопить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Бананы",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Приготовьте крем",
+          "description": "Смешайте сметану с сахаром и какао до однородности.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соберите торт",
+          "description": "Выложите слой печенья, пропитанного молоком, затем крем. Повторите 4–5 слоёв, чередуя банан.",
+          "seconds": 900,
+          "ingredients": [
+            0,
+            4,
+            6,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Покройте шоколадом",
+          "description": "Растопите шоколад и залейте торт сверху.",
+          "seconds": 300,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Дайте пропитаться",
+          "description": "Уберите торт в холодильник минимум на 6 часов перед подачей.",
+          "seconds": 21600,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-32",
+      "name": "Молочное желе",
+      "description": "Нежное молочное желе в стаканчиках — классика советского домашнего десерта.",
+      "category": "Десерты",
+      "photo": "photos/cs-32.webp",
+      "servings": 6,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "желе",
+        "молочное",
+        "десерт"
+      ],
+      "tips": [
+        "Желатин замачивайте в холодной воде на 10 минут — так он растворится без комков.",
+        "Добавляйте ванильный сахар в горячую массу: так аромат раскроется полностью."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Молоко",
+          "quantity": "600",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Желатин",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замочите желатин",
+          "description": "Залейте желатин холодной водой на 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нагрейте молоко",
+          "description": "Вскипятите молоко с сахаром и ванильным сахаром, убавьте огонь.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Растворите желатин",
+          "description": "Введите желатин в горячее молоко и размешайте до полного растворения.",
+          "seconds": 180,
+          "ingredients": [
+            2,
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Разлейте по стаканам и дайте застыть в холодильнике 4 часа.",
+          "seconds": 14400,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-33",
+      "name": "Шоколадный пудинг",
+      "description": "Густой шоколадный пудинг на крахмале — быстрый десерт, который можно подать сразу после приготовления.",
+      "category": "Десерты",
+      "photo": "photos/cs-33.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "пудинг",
+        "шоколад",
+        "быстро"
+      ],
+      "tips": [
+        "Мешайте пудинг непрерывно на слабом огне — он быстро густеет и может пригореть.",
+        "Дайте пудингу остыть в форме: он застынет и станет плотным."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Молоко",
+          "quantity": "400",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Крахмал",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте какао",
+          "description": "Разотрите какао с сахаром и небольшим количеством молока до гладкой пасты.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте пудинг",
+          "description": "Доведите оставшееся молоко до кипения, влейте какао, добавьте крахмал и варите, помешивая, 5–7 минут.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            3
+          ],
+          "timers": [
+            {
+              "name": "Варка пудинга",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Добавьте масло",
+          "description": "Снимите с огня, добавьте масло и ванильный сахар, перемешайте.",
+          "seconds": 120,
+          "ingredients": [
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Охладите",
+          "description": "Разложите по креманкам и дайте остыть 30–40 минут.",
+          "seconds": 2400,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-34",
+      "name": "Творожный десерт с бананом",
+      "description": "Десерт без готовки: нежный творог с бананом и мёдом — на все случаи жизни.",
+      "category": "Десерты",
+      "photo": "photos/cs-34.webp",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 0,
+      "difficulty": "easy",
+      "tags": [
+        "творог",
+        "банан",
+        "без готовки"
+      ],
+      "tips": [
+        "Для гладкой текстуры протрите творог блендером вместе со сметаной.",
+        "Не добавляйте банан заранее — он потемнеет и даст кислинку."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Творог 5%",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Бананы",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мёд",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Миндаль",
+          "quantity": "20",
+          "unit": "g",
+          "note": "порубить",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Взбейте творог",
+          "description": "Разотрите творог со сметаной и мёдом до кремовой текстуры.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выложите банан",
+          "description": "Разложите творожную массу в креманки и украсьте ломтиками банана и миндалём.",
+          "seconds": 180,
+          "ingredients": [
+            1,
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-35",
+      "name": "Домашнее молочное мороженое",
+      "description": "Сливочное мороженое всего из трёх продуктов — без яиц и морозилки-фабрики.",
+      "category": "Десерты",
+      "photo": "photos/cs-35.webp",
+      "servings": 6,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "мороженое",
+        "сливки",
+        "домашнее"
+      ],
+      "tips": [
+        "Взбивайте сливки до устойчивой пены — от этого зависит текстура мороженого.",
+        "Первые два часа морозилки не трогайте: масса должна полностью застыть."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Молоко",
+          "quantity": "300",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки 20%",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Желатин",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замочите желатин",
+          "description": "Залейте желатин холодной водой на 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте смесь",
+          "description": "Прогрейте молоко с сахаром и ванильным сахаром, введите желатин и размешайте до растворения.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            2,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Взбейте сливки",
+          "description": "Взбивайте охлаждённые сливки 3–4 минуты до устойчивой пены.",
+          "seconds": 240,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "Взбивание сливок",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Охладите",
+          "description": "Соедините смесь со взбитыми сливками и остудите до комнатной температуры.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Заморозьте",
+          "description": "Разложите в контейнер и уберите в морозильную камеру на 6–8 часов, взбивая вилкой каждые 2 часа.",
+          "seconds": 28800,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-36",
+      "name": "Сметанное желе",
+      "description": "Воздушное белое желе со сметаной и ягодами — нежное и почти без усилий.",
+      "category": "Десерты",
+      "photo": "photos/cs-36.webp",
+      "servings": 6,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "желе",
+        "сметана",
+        "ягоды"
+      ],
+      "tips": [
+        "Сметану взбивайте перед вливанием желатина — так десерт будет воздушным.",
+        "Ягоды добавляйте на дно формочек: на застывшем желе они смотрятся красиво."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Сметана 20%",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Желатин",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Ягоды",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замочите желатин",
+          "description": "Залейте желатин холодной водой на 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Прогрейте молоко",
+          "description": "Нагрейте молоко с сахаром и ванильным сахаром, введите желатин и размешайте.",
+          "seconds": 420,
+          "ingredients": [
+            1,
+            2,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Взбейте сметану",
+          "description": "Взбейте охлаждённую сметану в плотную пышную массу.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте и остудите",
+          "description": "Влейте остывшую молочную смесь в сметану, аккуратно перемешайте и остудите до 30 °C.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Дайте застыть",
+          "description": "Разложите по формочкам и уберите в холодильник на 4–5 часов.",
+          "seconds": 18000,
+          "ingredients": [
+            5,
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-37",
+      "name": "Шоколадный кекс в кружке",
+      "description": "Шоколадный кекс, который готовится в одной кружке за 5 минут в микроволновке.",
+      "category": "Десерты",
+      "photo": "photos/cs-37.webp",
+      "servings": 1,
+      "prepMinutes": 8,
+      "cookMinutes": 5,
+      "difficulty": "easy",
+      "tags": [
+        "кекс",
+        "в кружке",
+        "быстро"
+      ],
+      "tips": [
+        "Кружку смажьте маслом: тесто прилипнет ко дну.",
+        "Если микроволновка мощная, готовьте импульсами по 30 секунд."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Мука пшеничная",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Какао-порошок",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "60",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "15",
+          "unit": "g",
+          "note": "растопленное",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Разрыхлитель",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте тесто",
+          "description": "Смешайте муку, какао, сахар, разрыхлитель и соль. Добавьте молоко, яйцо и растопленное масло, перемешайте до гладкости.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте",
+          "description": "Вылейте тесто в смазанную кружку и готовьте в микроволновке 4–5 минут на средней мощности.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Микроволновка",
+              "seconds": 240
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Дайте постоять минуту и подавайте прямо из кружки.",
+          "seconds": 60,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-38",
+      "name": "Запечённые яблоки с корицей",
+      "description": "Яблоки, запечённые с мёдом, корицей и грецкими орехами, — согревающий десерт без лишних хлопот.",
+      "category": "Десерты",
+      "photo": "photos/cs-38.webp",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 35,
+      "difficulty": "easy",
+      "tags": [
+        "яблоки",
+        "корица",
+        "запечённые"
+      ],
+      "tips": [
+        "Выбирайте яблоки с плотной мякотью: кислые сорта дают больше сока.",
+        "Накройте форму фольгой на первые 15 минут, чтобы яблоки не подгорели."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Яблоки",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "с вырезкой сердцевины",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мёд",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Корица",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Грецкие орехи",
+          "quantity": "40",
+          "unit": "g",
+          "note": "порубить",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте яблоки",
+          "description": "Вымойте яблоки, вырежьте сердцевину и слегка надрежьте кожицу сверху.",
+          "seconds": 600,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Наполните",
+          "description": "Положите в углубления грецкие орехи, корицу, сахар, мёд и кусочек масла.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Запекайте при 180 °C 30–35 минут, поливая сиропом из выделившегося сока.",
+          "seconds": 2100,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Запекание",
+              "seconds": 1800
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cs-39",
+      "name": "Карамелизированные бананы",
+      "description": "Бананы в густой карамели со сливками — десерт, который готовится за десять минут.",
+      "category": "Десерты",
+      "photo": "photos/cs-39.webp",
+      "servings": 3,
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "difficulty": "easy",
+      "tags": [
+        "банан",
+        "карамель",
+        "быстро"
+      ],
+      "tips": [
+        "Не перемешивайте карамель во время жарки: она может свернуться комками.",
+        "Добавляйте сливки понемногу и сразу снимите с огня — иначе сироп расслоится."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Бананы",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "очистить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки 20%",
+          "quantity": "50",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Ванильный сахар",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Карамелизуйте сахар",
+          "description": "Растопите масло, добавьте сахар и доведите до золотистой карамели, не перемешивая.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": [
+            {
+              "name": "Карамель",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Добавьте бананы",
+          "description": "Положите бананы в сироп и переверните их, чтобы покрылись со всех сторон.",
+          "seconds": 240,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Влейте сливки",
+          "description": "Снимите с огня, влейте сливки, добавьте ванильный сахар и аккуратно перемешайте.",
+          "seconds": 180,
+          "ingredients": [
+            3,
+            4
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "cs-40",
+      "name": "Яблочный крамбл",
+      "description": "Яблоки под ореховой крошкой — простой, сытный и очень домашний десерт.",
+      "category": "Десерты",
+      "photo": "photos/cs-40.webp",
+      "servings": 6,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "easy",
+      "tags": [
+        "крамбл",
+        "яблоки",
+        "десерт"
+      ],
+      "tips": [
+        "Крошку втирайте руками: так получатся разные по размеру кусочки и более хрустящая текстура.",
+        "Посыпьте готовый крамбл сахарной пудрой — он будет выглядеть празднично."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Яблоки",
+          "quantity": "600",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "80",
+          "unit": "g",
+          "note": "холодное",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Корица",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте яблоки",
+          "description": "Нарежьте яблоки кубиками, смешайте с сахаром и корицей и выложите в форму.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сделайте крошку",
+          "description": "Смешайте муку, овсяные хлопья, соль и нарезанное холодное масло, разотрите руками в крошку.",
+          "seconds": 420,
+          "ingredients": [
+            2,
+            3,
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Посыпьте яблоки крошкой и запекайте при 190 °C 35–40 минут до золотистой корочки.",
+          "seconds": 2400,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Запекание",
+              "seconds": 2100
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

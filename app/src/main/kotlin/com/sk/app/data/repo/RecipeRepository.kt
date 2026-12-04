@@ -59,12 +59,20 @@ data class RecipeInput(
     val notes: String = "",
     val isFavorite: Boolean = false,
     val ingredients: List<IngredientInput> = emptyList(),
-    val steps: List<StepInput> = emptyList()
+    val steps: List<StepInput> = emptyList(),
+    /**
+     * Каталоги, в которые попадёт рецепт.
+     *
+     * Пустой список недопустим: рецепт без каталога сохранить нельзя —
+     * в этом случае используется каталог «Мои блюда».
+     */
+    val catalogIds: List<String> = emptyList()
 )
 
 class RecipeRepository(private val db: SkDatabase) {
 
     private val dao = db.recipeDao()
+    private val catalogDao = db.catalogDao()
 
     fun observeRecipes() = dao.observeAll()
 
@@ -215,22 +223,65 @@ class RecipeRepository(private val db: SkDatabase) {
         }
         if (timers.isNotEmpty()) dao.insertTimers(timers)
 
+        // ---- принадлежность каталогам: рецепт без каталога недопустим
+        val requested = input.catalogIds.filter { it.isNotBlank() }.distinct()
+        val targets = if (requested.isEmpty()) {
+            listOf(com.sk.app.domain.CatalogIds.MY_DISHES)
+        } else {
+            requested
+        }
+        val now2 = System.currentTimeMillis()
+        val catalogLinks = targets
+            .filter { catalogId ->
+                catalogDao.catalogById(catalogId) != null
+            }
+            .mapIndexed { index, catalogId ->
+                com.sk.app.data.db.entity.RecipeCatalogEntity(
+                    catalogId = catalogId,
+                    recipeId = recipeId,
+                    addedAt = now2,
+                    sortOrder = index
+                )
+            }
+        if (catalogLinks.isNotEmpty()) catalogDao.insertLinks(catalogLinks)
+
         recipeId
     }
 
     suspend fun deleteRecipe(id: Long) = dao.deleteRecipeById(id)
 
-    suspend fun toggleFavorite(id: Long, favorite: Boolean) =
-        dao.setFavorite(id, favorite, System.currentTimeMillis())
+    /**
+     * Отметка «избранное».
+     *
+     * Флаг рецепта и связь с системным каталогом «Избранное» обновляются вместе —
+     * так избранное остаётся единым источником данных для обоих представлений.
+     */
+    suspend fun toggleFavorite(id: Long, favorite: Boolean) = db.withTransaction {
+        val now = System.currentTimeMillis()
+        dao.setFavorite(id, favorite, now)
+        if (favorite) {
+            catalogDao.insertLink(
+                com.sk.app.data.db.entity.RecipeCatalogEntity(
+                    catalogId = com.sk.app.domain.CatalogIds.FAVORITES,
+                    recipeId = id,
+                    addedAt = now,
+                    sortOrder = 0
+                )
+            )
+        } else {
+            catalogDao.deleteLink(com.sk.app.domain.CatalogIds.FAVORITES, id)
+        }
+    }
 
     suspend fun setActualResult(id: Long, servings: Int?, cost: BigDecimal?) =
         dao.setActualResult(id, servings, cost, System.currentTimeMillis())
 
-    /** Дублирование рецепта: копия со сдвигом «(копия)». */
+    /** Дублирование рецепта: копия со сдвигом «(копия)». Копия попадает в те же каталоги. */
     suspend fun duplicateRecipe(id: Long): Long? {
         val source = dao.getById(id) ?: return null
         val links = dao.stepLinks(id)
         val now = System.currentTimeMillis()
+        val sourceCatalogs = catalogDao.catalogsOfRecipe(id)
         val newId = saveRecipe(
             RecipeInput(
                 name = "${source.recipe.name} (копия)",
@@ -270,7 +321,8 @@ class RecipeRepository(private val db: SkDatabase) {
                             TimerInput(id = it.id, name = it.name, durationSeconds = it.durationSeconds)
                         }
                     )
-                }
+                },
+                catalogIds = sourceCatalogs
             )
         )
         return newId

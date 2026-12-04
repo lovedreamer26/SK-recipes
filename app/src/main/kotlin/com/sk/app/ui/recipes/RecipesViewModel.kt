@@ -13,6 +13,7 @@ import com.sk.app.data.repo.RecipeListItem
 import com.sk.app.data.settings.AppSettings
 import com.sk.app.data.settings.RecipeSort
 import com.sk.app.data.settings.RecipeViewMode
+import com.sk.app.domain.Catalog
 import com.sk.app.domain.ProductPricing
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -39,7 +40,16 @@ data class CategoryOption(
     val isCustom: Boolean
 )
 
-class RecipesViewModel(private val container: AppContainer) : ViewModel() {
+/**
+ * Список рецептов каталога.
+ *
+ * Данные берутся из связи «каталог ↔ рецепт», поэтому один и тот же рецепт
+ * показывается в нескольких каталогах без копирования и сразу отражает правки.
+ */
+class RecipesViewModel(
+    private val container: AppContainer,
+    private val catalogId: String
+) : ViewModel() {
 
     private val filter = MutableStateFlow(RecipeFilter())
     private val sort = MutableStateFlow(RecipeSort.NAME to true)
@@ -54,7 +64,7 @@ class RecipesViewModel(private val container: AppContainer) : ViewModel() {
 
     val state: StateFlow<RecipesUiState> = combine(
         combine(
-            container.recipes.observeRecipes(),
+            container.catalogs.observeRecipesInCatalog(catalogId),
             container.recipes.observeCategories(),
             container.products.observeProducts()
         ) { recipes, categories, products -> Triple(recipes, categories, products) },
@@ -116,10 +126,6 @@ class RecipesViewModel(private val container: AppContainer) : ViewModel() {
         filter.value = filter.value.copy(categoryId = categoryId)
     }
 
-    fun toggleFavoritesOnly() {
-        filter.value = filter.value.copy(onlyFavorites = !filter.value.onlyFavorites)
-    }
-
     fun setDifficulty(difficulty: String?) {
         filter.value = filter.value.copy(difficulty = difficulty)
     }
@@ -142,8 +148,8 @@ class RecipesViewModel(private val container: AppContainer) : ViewModel() {
 
     fun hasActiveFilters(): Boolean {
         val f = filter.value
-        return f.query.isNotBlank() || f.categoryId != null || f.onlyFavorites ||
-            f.difficulty != null || f.maxPortionCost != null || f.maxTimeMinutes != null || f.onlyCompleteCost
+        return f.query.isNotBlank() || f.categoryId != null || f.difficulty != null ||
+            f.maxPortionCost != null || f.maxTimeMinutes != null || f.onlyCompleteCost
     }
 
     fun setSort(field: RecipeSort) {
@@ -161,10 +167,57 @@ class RecipesViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch { container.recipes.deleteRecipe(recipeId) }
     }
 
-    fun duplicateRecipe(recipeId: Long, onDone: (Long) -> Unit = {}) {
+    fun duplicateRecipe(recipeId: Long, onDone: (Long) -> Unit = {}): Unit {
         viewModelScope.launch {
             val newId = container.recipes.duplicateRecipe(recipeId)
             if (newId != null) onDone(newId)
         }
+    }
+
+    /** Убирает рецепт из каталога. Рецепт без каталога не остаётся. */
+    fun removeFromCatalog(recipeId: Long, fallbackCatalogId: String? = null, deleteRecipe: Boolean = false) {
+        viewModelScope.launch {
+            if (deleteRecipe) {
+                container.recipes.deleteRecipe(recipeId)
+            } else {
+                container.catalogs.removeRecipes(catalogId, listOf(recipeId))
+                if (fallbackCatalogId != null) {
+                    container.catalogs.addRecipes(fallbackCatalogId, listOf(recipeId))
+                }
+            }
+        }
+    }
+
+    /** Добавляет рецепт в другой каталог. */
+    fun addToCatalog(recipeId: Long, targetCatalogId: String) {
+        viewModelScope.launch {
+            container.catalogs.addRecipes(targetCatalogId, listOf(recipeId))
+        }
+    }
+
+    /** Переносит рецепт в другой каталог. */
+    fun moveToCatalog(recipeId: Long, targetCatalogId: String) {
+        viewModelScope.launch {
+            container.catalogs.moveRecipes(catalogId, targetCatalogId, listOf(recipeId))
+        }
+    }
+
+    /** Прочие каталоги рецепта — для предложения переноса. */
+    suspend fun otherCatalogsOf(recipeId: Long): List<Catalog> =
+        container.catalogs.allCatalogs().filter { it.id != catalogId }
+
+    /**
+     * Сведения о каталоге для шапки экрана.
+     *
+     * Наблюдаются, а не читаются один раз: счётчик рецептов в шапке
+     * должен меняться сразу после добавления или удаления рецепта.
+     */
+    val catalogInfo: StateFlow<Catalog?> = container.catalogs.observeCatalog(catalogId)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** Каталоги, в которые рецепт уже входит. */
+    suspend fun catalogsOf(recipeId: Long): List<Catalog> {
+        val ids = container.catalogs.catalogsOfRecipe(recipeId).toSet()
+        return container.catalogs.allCatalogs().filter { it.id in ids }
     }
 }

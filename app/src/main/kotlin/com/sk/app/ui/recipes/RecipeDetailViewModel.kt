@@ -71,6 +71,8 @@ data class RecipeDetailUiState(
     val actualTotalCost: BigDecimal? = null,
     val actualPortionCost: BigDecimal? = null,
     val currency: String = "RUB",
+    /** Каталоги, в которые входит рецепт. */
+    val recipeCatalogIds: List<String> = emptyList(),
     val isLoading: Boolean = true
 )
 
@@ -102,8 +104,12 @@ class RecipeDetailViewModel(
         val requestedServings: Int?
     )
 
-    val state: StateFlow<RecipeDetailUiState> = combine(recipeWithLinks, context) { pair, ctx ->
-        buildState(pair.first, pair.second, ctx)
+    val state: StateFlow<RecipeDetailUiState> = combine(
+        recipeWithLinks,
+        context,
+        container.catalogs.observeCatalogsOfRecipe(recipeId)
+    ) { pair, ctx, catalogIds ->
+        buildState(pair.first, pair.second, ctx).copy(recipeCatalogIds = catalogIds)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), RecipeDetailUiState())
 
     /** Списки покупок — для добавления ингредиентов рецепта. */
@@ -243,6 +249,30 @@ class RecipeDetailViewModel(
 
     fun toggleFavorite(current: Boolean) {
         viewModelScope.launch { container.recipes.toggleFavorite(recipeId, !current) }
+    }
+
+    /**
+     * Задаёт набор каталогов рецепта.
+     *
+     * Рецепт без каталога не остаётся: если снят со всех, он возвращается
+     * в «Мои блюда».
+     */
+    fun setCatalogs(ids: List<String>) {
+        viewModelScope.launch {
+            val target = ids.filter { it.isNotBlank() }.distinct()
+            if (target.isEmpty()) {
+                container.catalogs.removeRecipes(com.sk.app.domain.CatalogIds.MY_DISHES, listOf(recipeId))
+                container.catalogs.addRecipes(com.sk.app.domain.CatalogIds.MY_DISHES, listOf(recipeId))
+            } else {
+                val current = container.catalogs.catalogsOfRecipe(recipeId)
+                current.filter { it !in target }.forEach { catalogId ->
+                    container.catalogs.removeRecipes(catalogId, listOf(recipeId))
+                }
+                target.forEach { catalogId ->
+                    container.catalogs.addRecipes(catalogId, listOf(recipeId))
+                }
+            }
+        }
     }
 
     fun delete(onDone: () -> Unit) {

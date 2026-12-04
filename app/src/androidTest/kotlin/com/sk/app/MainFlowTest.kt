@@ -58,7 +58,27 @@ class MainFlowTest {
     }
 
     @Test
-    fun открываетсяБиблиотекаРецептов() {
+    fun открываетсяЭкранКаталогов() {
+        composeRule.onNodeWithContentDescription("Режим показа").assertExists()
+        composeRule.onAllNodesWithText("Создать каталог").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Импортировать").onFirst().assertExists()
+
+        // Системные каталоги создаются при первом запуске приложения.
+        composeRule.waitUntil(15_000) {
+            composeRule.onAllNodesWithText("Избранное").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onAllNodesWithText("Избранное").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Мои блюда").onFirst().assertExists()
+    }
+
+    @Test
+    fun открываетсяКаталогСоСпискомРецептов() {
+        composeRule.waitUntil(15_000) {
+            composeRule.onAllNodesWithText("Мои блюда").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onAllNodesWithText("Мои блюда").onFirst().performClick()
+        composeRule.waitForIdle()
+
         composeRule.onNodeWithContentDescription("Сортировка").assertExists()
         composeRule.onNodeWithContentDescription("Фильтры").assertExists()
         composeRule.onAllNodesWithText("Название, ингредиент, тег…").onFirst().assertExists()

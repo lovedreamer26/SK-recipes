@@ -5,17 +5,23 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import com.sk.app.data.db.dao.CatalogDao
 import com.sk.app.data.db.dao.CookingDao
 import com.sk.app.data.db.dao.ProductDao
 import com.sk.app.data.db.dao.RecipeDao
 import com.sk.app.data.db.dao.ShoppingDao
 import com.sk.app.data.db.entity.ActiveTimerEntity
+import com.sk.app.data.db.entity.CatalogEntity
 import com.sk.app.data.db.entity.CookingSessionEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
 import com.sk.app.data.db.entity.ProductEntity
+import com.sk.app.data.db.entity.RecipeCatalogEntity
 import com.sk.app.data.db.entity.RecipeCategoryEntity
 import com.sk.app.data.db.entity.RecipeEntity
+import com.sk.app.data.db.entity.RecipeExternalIdEntity
 import com.sk.app.data.db.entity.RecipeIngredientEntity
 import com.sk.app.data.db.entity.RecipeStepEntity
 import com.sk.app.data.db.entity.RecipeStepIngredientEntity
@@ -41,9 +47,12 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         ShoppingListRecipeEntity::class,
         CookingSessionEntity::class,
         ActiveTimerEntity::class,
-        UnitFactorEntity::class
+        UnitFactorEntity::class,
+        CatalogEntity::class,
+        RecipeCatalogEntity::class,
+        RecipeExternalIdEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -53,12 +62,98 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun productDao(): ProductDao
     abstract fun shoppingDao(): ShoppingDao
     abstract fun cookingDao(): CookingDao
+    abstract fun catalogDao(): CatalogDao
 
     companion object {
         private const val NAME = "sk.db"
 
+        /**
+         * Переход к системе каталогов.
+         *
+         * Разрушительным не является: прежние таблицы рецептов и продуктов не трогаются,
+         * добавляются только таблицы каталогов и связей. Данные переносятся один раз —
+         * системный каталог «Избранное», каталог «Мои блюда» и все прежние рецепты
+         * переезжают в «Мои блюда», отмеченные как избранные — в «Избранное».
+         */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `catalogs` (" +
+                        "`id` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT NOT NULL, " +
+                        "`coverPath` TEXT, `type` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                        "`updatedAt` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, " +
+                        "`sourceCatalogId` TEXT, `sourceVersion` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_catalogs_sortOrder` ON `catalogs` (`sortOrder`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_catalogs_sourceCatalogId` ON `catalogs` (`sourceCatalogId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_catalogs_type` ON `catalogs` (`type`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `recipe_catalogs` (" +
+                        "`catalogId` TEXT NOT NULL, `recipeId` INTEGER NOT NULL, " +
+                        "`addedAt` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`catalogId`, `recipeId`), " +
+                        "FOREIGN KEY(`catalogId`) REFERENCES `catalogs`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`recipeId`) REFERENCES `recipes`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_recipe_catalogs_catalogId` ON `recipe_catalogs` (`catalogId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_recipe_catalogs_recipeId` ON `recipe_catalogs` (`recipeId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `recipe_external_ids` (" +
+                        "`recipeId` INTEGER NOT NULL, `externalId` TEXT NOT NULL, " +
+                        "`sourceCatalogId` TEXT, PRIMARY KEY(`recipeId`), " +
+                        "FOREIGN KEY(`recipeId`) REFERENCES `recipes`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_recipe_external_ids_recipeId` ON `recipe_external_ids` (`recipeId`)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_recipe_external_ids_externalId` ON `recipe_external_ids` (`externalId`)"
+                )
+
+                // ---- перенос данных прежней библиотеки в каталоги
+                val now = "CAST(strftime('%s','now') AS INTEGER) * 1000"
+                db.execSQL(
+                    "INSERT OR IGNORE INTO `catalogs` " +
+                        "(`id`,`name`,`description`,`coverPath`,`type`,`createdAt`,`updatedAt`,`sortOrder`,`sourceCatalogId`,`sourceVersion`) " +
+                        "VALUES ('favorites','Избранное','Системный каталог с избранными рецептами',NULL,'system'," +
+                        "$now,$now,-1000,NULL,0)"
+                )
+                db.execSQL(
+                    "INSERT OR IGNORE INTO `catalogs` " +
+                        "(`id`,`name`,`description`,`coverPath`,`type`,`createdAt`,`updatedAt`,`sortOrder`,`sourceCatalogId`,`sourceVersion`) " +
+                        "VALUES ('my-dishes','Мои блюда','Личные рецепты и всё, что создано вручную',NULL,'user'," +
+                        "$now,$now,-999,NULL,0)"
+                )
+                db.execSQL(
+                    "INSERT OR IGNORE INTO `recipe_catalogs` (`catalogId`,`recipeId`,`addedAt`,`sortOrder`) " +
+                        "SELECT 'my-dishes', id, createdAt, 0 FROM recipes"
+                )
+                db.execSQL(
+                    "INSERT OR IGNORE INTO `recipe_catalogs` (`catalogId`,`recipeId`,`addedAt`,`sortOrder`) " +
+                        "SELECT 'favorites', id, createdAt, 0 FROM recipes WHERE isFavorite = 1"
+                )
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
+                .addMigrations(MIGRATION_1_2)
                 .build()
     }
 }

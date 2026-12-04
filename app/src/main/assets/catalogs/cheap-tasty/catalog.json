@@ -1,0 +1,5326 @@
+{
+  "catalog": {
+    "id": "cheap-tasty",
+    "name": "Вкусно и недорого",
+    "description": "Бюджетные повседневные блюда из доступных продуктов: завтраки, супы, вторые блюда и салаты. Всё готовится из продуктов, которые есть в любом магазине у дома.",
+    "cover": "photos/cover_cheap-tasty.webp",
+    "type": "imported",
+    "sourceCatalogId": "cheap-tasty",
+    "sourceVersion": 1,
+    "createdAt": 0
+  },
+  "recipes": [
+    {
+      "id": "ct-01",
+      "name": "Омлет с сыром",
+      "description": "Нежный омлет с пышной сырной корочкой — самый быстрый способ накормить всю семью сытным завтраком.",
+      "category": "Завтраки",
+      "photo": "photos/ct-01.webp",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "difficulty": "easy",
+      "tags": [
+        "завтрак",
+        "яйца",
+        "быстро",
+        "сыр"
+      ],
+      "tips": [
+        "Сыр натирайте на мелкой тёрке — он растает быстрее и не останется комками.",
+        "Если омлет начал прилипать, снимите с огня на минуту и верните обратно."
+      ],
+      "notes": "Для сытного варианта добавьте в начинку мелко нарезанные сосиски или шампиньоны.",
+      "ingredients": [
+        {
+          "name": "Яйца куриные",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "60",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "80",
+          "unit": "g",
+          "note": "натереть на мелкой тёрке",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "2",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "10",
+          "unit": "g",
+          "note": "мелко нарезать",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Взбейте яйца",
+          "description": "Яйца вылейте в миску, добавьте молоко, соль и перец. Взбивайте венчиком 40–60 секунд до однородной пены.",
+          "seconds": 60,
+          "ingredients": [
+            0,
+            1,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Прогрейте сковороду",
+          "description": "На сковороде среднего огня растопите сливочное масло. Масло должно равномерно смазать дно.",
+          "seconds": 120,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Вылейте смесь и добавьте сыр",
+          "description": "Вылейте яичную смесь на сковороду, разровняйте лопаткой. Как только схватится нижний слой, посыпьте сыром и накройте крышкой.",
+          "seconds": 240,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": [
+            {
+              "name": "Довести под крышкой",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Снимите омлет с огня, посыпьте укропом и чёрным перцем. Подавайте сразу, пока он пышный.",
+          "seconds": null,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-02",
+      "name": "Гренки с яйцом",
+      "description": "Поджаренный хлеб с яйцом пашот и свежими овощами — простой завтрак, который собирается за десять минут.",
+      "category": "Завтраки",
+      "photo": "photos/ct-02.webp",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 10,
+      "difficulty": "easy",
+      "tags": [
+        "завтрак",
+        "яйца",
+        "бутерброд"
+      ],
+      "tips": [
+        "Дайте хлебу остыть 2–3 минуты, иначе яйцо «схватит» кислоту от помидора.",
+        "Яйцо пашот готовится 3–4 минуты: опускайте в кипятку и сразу снимайте с огня."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Хлеб",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "ломтики",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Помидоры",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать кружками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "2",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подсушите хлеб",
+          "description": "Обжарьте ломтики хлеба на сливочном масле до румяной корочки — примерно по 2 минуты с каждой стороны.",
+          "seconds": 240,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сварите яйца пашот",
+          "description": "Вскипятите воду, опустите в неё яйца по одному, убавьте огонь и держите 3–4 минуты до готовности.",
+          "seconds": 210,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "Яйца пашот",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Соберите гренки",
+          "description": "На подсушенный хлеб выложите кружки помидора и половинки яиц, посолите и поперчите.",
+          "seconds": null,
+          "ingredients": [
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-03",
+      "name": "Овсяная каша с яблоком",
+      "description": "Сытная каша с яблоком и корицей — на завтрак или как лёгкий ужин.",
+      "category": "Завтраки",
+      "photo": "photos/ct-03.webp",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 12,
+      "difficulty": "easy",
+      "tags": [
+        "завтрак",
+        "овсянка",
+        "быстро"
+      ],
+      "tips": [
+        "Для сытной каши берите овсяные хлопья, для нежной — овсяные отруби.",
+        "Яблоко добавляйте в конце: так оно сохранит цвет и вкус."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Овсяные хлопья",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "100",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яблоки",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "очистить и нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Корица",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Сварите кашу",
+          "description": "В кастрюле смешайте хлопья, молоко, воду и соль. Доведите до кипения и варите на слабом огне 10–12 минут, помешивая.",
+          "seconds": 720,
+          "ingredients": [
+            0,
+            1,
+            2,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Варить кашу",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Добавьте яблоко",
+          "description": "Влейте яблочные кубики, сахар и корицу, прогрейте ещё 3 минуты.",
+          "seconds": 180,
+          "ingredients": [
+            3,
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Подавайте",
+          "description": "Снимите с огня, добавьте сливочное масло и перемешайте.",
+          "seconds": null,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-04",
+      "name": "Горячие бутерброды",
+      "description": "Хрустящий хлеб с расплавленным сыром, сочными овощами и зеленью — полноценный горячий завтрак или перекус.",
+      "category": "Завтраки",
+      "photo": "photos/ct-04.webp",
+      "servings": 2,
+      "prepMinutes": 5,
+      "cookMinutes": 12,
+      "difficulty": "easy",
+      "tags": [
+        "завтрак",
+        "бутерброд",
+        "сыр"
+      ],
+      "tips": [
+        "Держите сыр холодным до духовки — так он не растечётся, а останется слоем.",
+        "Готовьте сразу на решётке или пергаменте, чтобы низ не размок."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Хлеб",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "ломтики",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "120",
+          "unit": "g",
+          "note": "нарезать пластинами",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Помидоры",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать кружками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "мягкое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горчица дижонская",
+          "quantity": "1",
+          "unit": "tbsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "2",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте бутерброды",
+          "description": "Смажьте ломтики хлеба маслом, при желании горчицей. Сверху уложите помидор и сыр, посолите.",
+          "seconds": null,
+          "ingredients": [
+            0,
+            2,
+            3,
+            4,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запеките",
+          "description": "Выложите бутерброды на противень и запекайте при 180 °C 10–12 минут, пока сыр не расплавится и не начнёт золотиться.",
+          "seconds": 720,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "Запекание",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Добавьте зелень",
+          "description": "Достаньте бутерброды и посыпьте укропом. Подавайте горячими.",
+          "seconds": null,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-05",
+      "name": "Яичные конвертики из лаваша",
+      "description": "Румяные конвертики с начинкой из яйца, сыра и зелени — выглядят празднично, а готовятся из одного листа лаваша.",
+      "category": "Завтраки",
+      "photo": "photos/ct-05.webp",
+      "servings": 2,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "завтрак",
+        "лаваш",
+        "яйца"
+      ],
+      "tips": [
+        "Режьте лаваш на полосы шириной 8–10 см, иначе конвертики будут распадаться.",
+        "Смажьте края сметаной — они склеятся и не разойдутся при выпечке."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Лаваш",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "тонкий",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "60",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "15",
+          "unit": "g",
+          "note": "мелко нарезать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "2",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло для смазки",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте начинку",
+          "description": "Взбейте яйца со сметаной, добавьте сыр, укроп, соль и перец. Перемешайте до однородности.",
+          "seconds": 60,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Нарежьте лаваш",
+          "description": "Разрежьте лаваш на полосы шириной 8–10 см и нарежьте их треугольниками длиной 20–25 см.",
+          "seconds": null,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сверните конвертики",
+          "description": "На каждый треугольник выложите начинку и сверните конвертиком, закрепив края сметаной.",
+          "seconds": null,
+          "ingredients": [
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запеките",
+          "description": "Выложите конвертики на противень, смазанный маслом, и запекайте при 180 °C 18–20 минут до румяной корочки.",
+          "seconds": 1200,
+          "ingredients": [
+            7
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-06",
+      "name": "Картофельные драники",
+      "description": "Хрустящие картофельные лепёшки с чесноком — классика дешёвой кухни, которая уходит со стола за минуты.",
+      "category": "Гарниры",
+      "photo": "photos/ct-06.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "картофель",
+        "жареное"
+      ],
+      "tips": [
+        "Отжимайте тёртый картофель как можно сильнее — иначе драники развалятся.",
+        "Первые лепёшки жарьте на среднем огне, а когда сковорода прогреется — на сильном."
+      ],
+      "notes": "Подходят как самостоятельное блюдо или как замена хлебу к супу.",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "600",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "40",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Натрите картофель",
+          "description": "Натрите картофель на крупной тёрке, залейте холодной водой, отожмите и промойте дважды, чтобы убрать лишний крахмал.",
+          "seconds": 600,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте массу",
+          "description": "Добавьте к картофелю яйцо, муку, чеснок, соль и перец. Перемешайте и оставьте на 5 минут, чтобы мука набухла.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте лепёшки",
+          "description": "Раздерите массу на 8–10 частей и сформруйте лепёшки толщиной 1,5 см.",
+          "seconds": 120,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Разогрейте масло на сковороде и обжаривайте лепёшки по 4–5 минут с каждой стороны до золотистой корочки.",
+          "seconds": 600,
+          "ingredients": [
+            6
+          ],
+          "timers": [
+            {
+              "name": "Жарка драников",
+              "seconds": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-07",
+      "name": "Куриный суп с вермишелью",
+      "description": "Прозрачный бульон с курицей, картофелем и вермишелью — основа домашнего меню, которая выручает в любой день.",
+      "category": "Супы",
+      "photo": "photos/ct-07.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 40,
+      "difficulty": "easy",
+      "tags": [
+        "суп",
+        "бульон",
+        "курица"
+      ],
+      "tips": [
+        "Опускайте курицу в холодную воду — бульон получится прозрачнее.",
+        "Вермишель добавляйте за 8–10 минут до готовности, иначе она разварится."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "с кожей",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вермишель",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кружками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "2",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лавровый лист",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Сварите бульон",
+          "description": "Залейте куриное филе холодной водой, доведите до кипения, снимите пену и варите 25 минут на слабом огне.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "Варка бульона",
+              "seconds": 1500
+            }
+          ]
+        },
+        {
+          "title": "Добавьте овощи",
+          "description": "Достаньте курицу, добавьте в бульон картофель, морковь, лук, соль и лавровый лист. Варите 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Верните курицу и вермишель",
+          "description": "Положите обратно куриное филе, разобрав на куски, и всыпьте вермишель. Варите 8–10 минут.",
+          "seconds": 540,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "Варка вермишели",
+              "seconds": 480
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Уберите лавровый лист, поперчите и дайте супу настояться 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            8
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-08",
+      "name": "Гороховый суп",
+      "description": "Классический гороховый суп с картофелем и морковью — сытный, бархатистый и совсем недорогой.",
+      "category": "Супы",
+      "photo": "photos/ct-08.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 70,
+      "difficulty": "easy",
+      "tags": [
+        "суп",
+        "горох",
+        "постное"
+      ],
+      "tips": [
+        "Замочите горох на ночь — он сварится вдвое быстрее.",
+        "Не солите горох в начале варки: он останется жёстким."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Горох колотый",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "2",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Промойте горох",
+          "description": "Промойте горох в холодной воде до полной прозрачности воды.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Начните варку",
+          "description": "Залейте горох водой, доведите до кипения и варите 30 минут, периодически снимая пену.",
+          "seconds": 1800,
+          "ingredients": [
+            0,
+            4
+          ],
+          "timers": [
+            {
+              "name": "Варка гороха",
+              "seconds": 1800
+            }
+          ]
+        },
+        {
+          "title": "Добавьте овощи",
+          "description": "Добавьте картофель, морковь, лук и соль. Варите ещё 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Заправьте маслом",
+          "description": "Влейте масло, поперчите и перемешайте. Горох должен полностью развариться.",
+          "seconds": 120,
+          "ingredients": [
+            6,
+            7
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-09",
+      "name": "Борщ с курицей",
+      "description": "Наваристый борщ с курицей, свёклой и капустой — тот самый, с которым запахнет свежей капустой.",
+      "category": "Супы",
+      "photo": "photos/ct-09.webp",
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 90,
+      "difficulty": "medium",
+      "tags": [
+        "суп",
+        "борщ",
+        "курица"
+      ],
+      "tips": [
+        "Свёклу варите отдельно 20–25 минут: так борщ останется ярким.",
+        "Томатную пасту обжарьте с луком и морковью — вкус получится глубже."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Свёкла",
+          "quantity": "300",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "200",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лавровый лист",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "2",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите свёклу",
+          "description": "Положите свёклу в кастрюлю, залейте водой и варите 20–25 минут. Слейте воду, дайте остыть и нарежьте соломкой.",
+          "seconds": 1500,
+          "ingredients": [
+            1,
+            10
+          ],
+          "timers": [
+            {
+              "name": "Варка свёклы",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Сварите бульон",
+          "description": "Отварите куриное филе в 2 л воды 25 минут, снимите пену. Курицу достаньте, бульон оставьте.",
+          "seconds": 1500,
+          "ingredients": [
+            0,
+            9
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте овощи",
+          "description": "В сотейнике разогрейте масло, обжарьте лук и морковь 5 минут, добавьте томатную пасту и прогрейте ещё 2 минуты.",
+          "seconds": 420,
+          "ingredients": [
+            4,
+            5,
+            6,
+            11
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сварите борщ",
+          "description": "В кипящий бульон положите картофель, капусту, свёклу и обжаренные овощи. Варите 20 минут.",
+          "seconds": 1200,
+          "ingredients": [
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте чеснок и курицу",
+          "description": "Добавьте лавровый лист, соль, чеснок и куски курицы. Проварите 5 минут и дайте настояться 15 минут.",
+          "seconds": 300,
+          "ingredients": [
+            7,
+            8,
+            9
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-10",
+      "name": "Щи из свежей капусты",
+      "description": "Лёгкий овощной щи с курицей — летний вариант классики, в котором свежая капуста остаётся хрустящей.",
+      "category": "Супы",
+      "photo": "photos/ct-10.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "easy",
+      "tags": [
+        "суп",
+        "капуста",
+        "курица"
+      ],
+      "tips": [
+        "Свежую капусту добавляйте ближе к концу варки, квашеную — в начале.",
+        "Для навара положите в бульон куриную грудку целиком, а в конце разберите её."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "400",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Куриное филе",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "200",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Сварите бульон",
+          "description": "Отварите куриное филе в воде 20 минут, снимите пену и достаньте курицу, разобрав её на куски.",
+          "seconds": 1200,
+          "ingredients": [
+            1,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Варка бульона",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Добавьте овощи",
+          "description": "В кипящий бульон положите картофель, морковь и лук. Варите 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Положите капусту",
+          "description": "Добавьте капусту и соль, верните курицу. Варите ещё 8–10 минут.",
+          "seconds": 540,
+          "ingredients": [
+            0,
+            1,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Подавайте",
+          "description": "Поперчите, посыпьте укропом и дайте постоять 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            7,
+            8
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-11",
+      "name": "Картофельный суп с сыром",
+      "description": "Нежный кремовый суп с расплавленным сыром — согревает и не требует дорогих продуктов.",
+      "category": "Супы",
+      "photo": "photos/ct-11.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 40,
+      "difficulty": "easy",
+      "tags": [
+        "суп",
+        "сыр",
+        "сливки"
+      ],
+      "tips": [
+        "Сыр добавляйте в конце и не доводите до бурного кипения — он свернётся.",
+        "Для более гладкой текстуры протрите половину овощей блендером."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "500",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "150",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки 20%",
+          "quantity": "200",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "60",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте овощи",
+          "description": "Растопите масло в сотейнике, добавьте лук и морковь и обжарьте 5–6 минут.",
+          "seconds": 360,
+          "ingredients": [
+            3,
+            4,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите суп",
+          "description": "Добавьте картофель, воду и соль. Варите 20 минут до мягкости картофеля.",
+          "seconds": 1200,
+          "ingredients": [
+            0,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "Варка супа",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Добавьте сыр и сливки",
+          "description": "Прогрейте суп, влейте сливки, снимите с огня и всыпьте сыр. Доведите до кипения на слабом огне и снимите.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Подавайте",
+          "description": "Поперчите и подавайте горячим со свежей зеленью.",
+          "seconds": null,
+          "ingredients": [
+            8
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-12",
+      "name": "Чечевичный суп",
+      "description": "Питательный суп с чечевицей и овощами: варится из недорогих продуктов, а держится на втором дне.",
+      "category": "Супы",
+      "photo": "photos/ct-12.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "суп",
+        "чечевица",
+        "постное"
+      ],
+      "tips": [
+        "Чечевица не требует замачивания — достаточно промыть и удалить муть.",
+        "Добавляйте соль в конце: она сама по себе долго варится в жёсткой воде."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Чечевица красная",
+          "quantity": "200",
+          "unit": "g",
+          "note": "промыть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "200",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "1",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "1.5",
+          "unit": "l",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лавровый лист",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Промойте чечевицу",
+          "description": "Промойте чечевицу в холодной воде 3–4 раза, пока вода не станет прозрачной.",
+          "seconds": 180,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте овощи",
+          "description": "В кастрюле разогрейте масло, обжарьте лук и морковь 5 минут, добавьте томатную пасту.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            4,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите суп",
+          "description": "Добавьте чечевицу, картофель, воду и лавровый лист. Варите 25–30 минут до мягкости.",
+          "seconds": 1800,
+          "ingredients": [
+            0,
+            3,
+            5,
+            8
+          ],
+          "timers": [
+            {
+              "name": "Варка чечевицы",
+              "seconds": 1500
+            }
+          ]
+        },
+        {
+          "title": "Посолите и подавайте",
+          "description": "Уберите лавровый лист, посолите и дайте настояться 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-13",
+      "name": "Макароны по-флотски",
+      "description": "Макароны с мясным соусом из фарша — классика, которая нравится всем и не требует дорогих продуктов.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-13.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 35,
+      "difficulty": "easy",
+      "tags": [
+        "паста",
+        "фарш",
+        "семейное"
+      ],
+      "tips": [
+        "Не выкладывайте фарш в холодную сковороду — он прилипнет и останется комковатым.",
+        "Соус должен быть чуть гуще: он слегка загустеет за счёт макарон."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фарш куриный",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "100",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте овощи",
+          "description": "Разогрейте масло, обжарьте лук и морковь 5 минут до мягкости.",
+          "seconds": 300,
+          "ingredients": [
+            3,
+            4,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте фарш",
+          "description": "Выложите фарш и обжарьте 7–8 минут, постоянно разбивая его лопаткой.",
+          "seconds": 480,
+          "ingredients": [
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте соус",
+          "description": "Добавьте томатную пасту, воду, соль и перец. Тушите 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            2,
+            5,
+            6,
+            8
+          ],
+          "timers": [
+            {
+              "name": "Тушение соуса",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Отварите макароны",
+          "description": "Отварите макароны в подсоленной воде по инструкции на упаковке, за 1 минуту до готовности слейте воду.",
+          "seconds": 540,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соедините",
+          "description": "Добавьте макароны в соус и перемешайте, прогрейте 2–3 минуты.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-14",
+      "name": "Курица в сметанном соусе",
+      "description": "Кусочки курицы в нежном сметанном соусе с луком и чесноком — готовится за полчаса и подаётся с любой крупиной.",
+      "category": "Мясные блюда",
+      "photo": "photos/ct-14.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "tags": [
+        "курица",
+        "сметана",
+        "второе"
+      ],
+      "tips": [
+        "Обжарьте курицу до золотистой корочки, а уже потом добавляйте соус — так мясо не останется бледным.",
+        "Не кипятите сметану: держите огонь минимальным, иначе она свернётся."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "600",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "1",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте курицу",
+          "description": "Разогрейте масло и обжарьте куски курицы 6–7 минут до румяной корочки.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте лук",
+          "description": "Выложите лук и чеснок, готовьте 4 минуты до прозрачности.",
+          "seconds": 240,
+          "ingredients": [
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте соус",
+          "description": "Посыпьте мукой, перемешайте, влейте сметану и 100 мл воды. Посолите, поперчите и тушите 12–15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            4,
+            6,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Тушение в соусе",
+              "seconds": 720
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Дайте соусу загустеть на слабом огне и подайте с гречкой или рисом.",
+          "seconds": 120,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-15",
+      "name": "Плов с курицей",
+      "description": "Рассыпчатый плов с курицей, морковью и зирой — блюдо, которое готовят на большой праздник и на каждый день.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-15.webp",
+      "servings": 5,
+      "prepMinutes": 30,
+      "cookMinutes": 60,
+      "difficulty": "medium",
+      "tags": [
+        "плов",
+        "рис",
+        "курица"
+      ],
+      "tips": [
+        "Морковь нарезайте соломкой, а не кубиками — так плов получится рассыпчатым.",
+        "Не перемешивайте рис в конце: аккуратно соберите его горкой, чтобы слои не перемешались до паштета."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "400",
+          "unit": "g",
+          "note": "промыть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Куриное филе",
+          "quantity": "600",
+          "unit": "g",
+          "note": "нарезать крупными кусками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "250",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать полукольцами",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Растительное масло",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "3",
+          "unit": "clove",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1.5",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "700",
+          "unit": "ml",
+          "note": "горячая",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зира",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Барбарис",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте мясо и лук",
+          "description": "Разогрейте масло в казане, обжарьте куски курицы 8 минут до золотистого цвета, затем добавьте лук и жарьте ещё 7 минут.",
+          "seconds": 900,
+          "ingredients": [
+            1,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте морковь",
+          "description": "Выложите морковь, посолите и жарьте 8–10 минут, помешивая.",
+          "seconds": 600,
+          "ingredients": [
+            2,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Заложите рис",
+          "description": "Влейте горячую воду, посолите, добавьте зиру и барбарис. Доведите до кипения и сразу убавьте огонь.",
+          "seconds": 300,
+          "ingredients": [
+            7,
+            8,
+            9
+          ],
+          "timers": []
+        },
+        {
+          "title": "Дайте упреть",
+          "description": "Соберите рис горкой, воткните головку чеснока в центр и накройте крышкой. Пусть упревает 25–30 минут, затем дайте настояться 15 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            5
+          ],
+          "timers": [
+            {
+              "name": "Упревание риса",
+              "seconds": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-16",
+      "name": "Тушёная капуста с сосисками",
+      "description": "Капуста с сосисками и томатной пастой — сытное блюдо, которое готовится почти само.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-16.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 40,
+      "difficulty": "easy",
+      "tags": [
+        "капуста",
+        "сосиски",
+        "второе"
+      ],
+      "tips": [
+        "Обжарьте сосиски до румяной корочки — блюдо станет вкуснее.",
+        "Если капуста даёт много сока, снимите крышку в конце и выпарите влагу."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "500",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сосиски",
+          "quantity": "300",
+          "unit": "g",
+          "note": "нарезать кружками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "1",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте сосиски",
+          "description": "Обжарьте кружки сосисок на масле 5–6 минут до румяной корочки.",
+          "seconds": 360,
+          "ingredients": [
+            1,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте овощи",
+          "description": "Добавьте лук и морковь, готовьте 5 минут, затем влейте томатную пасту и перемешайте.",
+          "seconds": 300,
+          "ingredients": [
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Тушьте капусту",
+          "description": "Добавьте капусту, посолите, поперчите и тушите под крышкой на слабом огне 25–30 минут.",
+          "seconds": 1800,
+          "ingredients": [
+            0,
+            6,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Тушение капусты",
+              "seconds": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-17",
+      "name": "Картофельная запеканка с фаршем",
+      "description": "Слоёная запеканка из картофеля, фарша и сметаны — как в столовой, только дома.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-17.webp",
+      "servings": 5,
+      "prepMinutes": 25,
+      "cookMinutes": 55,
+      "difficulty": "medium",
+      "tags": [
+        "запеканка",
+        "картофель",
+        "фарш"
+      ],
+      "tips": [
+        "Нарежьте картофель тонкими пластинами — он приготовится быстрее и без сырых прослоек.",
+        "Смажьте форму сметаной заранее: запеканка не прилипнет к стенкам."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "800",
+          "unit": "g",
+          "note": "нарезать пластинами",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Фарш мясной",
+          "quantity": "400",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте форму",
+          "description": "Смажьте форму маслом и выложите половину картофеля, посолите и поперчите.",
+          "seconds": null,
+          "ingredients": [
+            0,
+            6,
+            7,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте фарш",
+          "description": "Обжарьте лук и морковь 5 минут, добавьте фарш и готовьте 10 минут до готовности. Посолите и поперчите.",
+          "seconds": 900,
+          "ingredients": [
+            1,
+            2,
+            3,
+            7,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соберите запеканку",
+          "description": "Выложите фарш, сверху оставшийся картофель, залейте сметаной и посыпьте сыром.",
+          "seconds": null,
+          "ingredients": [
+            0,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Запекайте при 180 °C 40–45 минут, пока картофель не станет мягким, а корочка не зарумянится.",
+          "seconds": 2700,
+          "ingredients": [
+            0,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Выпекание запеканки",
+              "seconds": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-18",
+      "name": "Ленивые голубцы",
+      "description": "Голубцы без листьев: фарш с рисом в капустном слое, залитом сметаной.",
+      "category": "Мясные блюда",
+      "photo": "photos/ct-18.webp",
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 50,
+      "difficulty": "medium",
+      "tags": [
+        "голубцы",
+        "фарш",
+        "капуста"
+      ],
+      "tips": [
+        "Рис отварите заранее наполовину — в готовом блюде он дойдёт до нужной текстуры.",
+        "Если капуста даёт много сока, слейте его перед заливкой соусом."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Фарш мясной",
+          "quantity": "500",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "500",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Рис",
+          "quantity": "80",
+          "unit": "g",
+          "note": "отварить до полуготовности",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "1",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте начинку",
+          "description": "Смешайте фарш с рисом, солью и перцем. Разделите на 8–10 крупных шариков.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            2,
+            7,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соберите голубцы",
+          "description": "На дно формы уложите капусту, сверху разместите шарики фарша и накройте оставшейся капустой.",
+          "seconds": null,
+          "ingredients": [
+            1,
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте соус",
+          "description": "Обжарьте лук и морковь 5 минут, добавьте томатную пасту и сметану, прогрейте 3 минуты.",
+          "seconds": 480,
+          "ingredients": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Залейте голубцы соусом и запекайте при 180 °C 40–45 минут.",
+          "seconds": 2700,
+          "ingredients": [
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "Выпекание голубцов",
+              "seconds": 2400
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-19",
+      "name": "Куриные котлеты",
+      "description": "Сочные котлеты в панировке: нежные благодаря вымоченному хлебу и молоку.",
+      "category": "Мясные блюда",
+      "photo": "photos/ct-19.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "котлеты",
+        "курица",
+        "жареное"
+      ],
+      "tips": [
+        "Вымочите хлеб в молоке 10 минут — котлеты будут мягче.",
+        "Не перемешивайте фарш долго: от долгого вымешивания мясо становится резиновым."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "500",
+          "unit": "g",
+          "note": "перебить в фарш",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Хлеб",
+          "quantity": "60",
+          "unit": "g",
+          "note": "замочить в молоке",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "80",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "50",
+          "unit": "g",
+          "note": "для панировки",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Замочите хлеб",
+          "description": "Залейте хлеб молоком и оставьте на 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте фарш",
+          "description": "Смешайте фарш с размоченным хлебом, яйцом, чесноком, солью и перцем. Сформируйте котлеты.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            3,
+            4,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обваляйте",
+          "description": "Обваляйте котлеты в муке и стряхните излишки.",
+          "seconds": 60,
+          "ingredients": [
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Обжарьте котлеты в масле по 4–5 минут с каждой стороны до золотистой корочки.",
+          "seconds": 600,
+          "ingredients": [
+            8
+          ],
+          "timers": [
+            {
+              "name": "Жарка котлет",
+              "seconds": 240
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-20",
+      "name": "Тефтели в томатном соусе",
+      "description": "Нежные тефтели из фарша с рисом в густом томатном соусе — классика домашней кухни.",
+      "category": "Мясные блюда",
+      "photo": "photos/ct-20.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 40,
+      "difficulty": "easy",
+      "tags": [
+        "тефтели",
+        "фарш",
+        "соус"
+      ],
+      "tips": [
+        "Рис в фарше держите наполовину сырым: он разварится в соусе.",
+        "Формуйте тефтели влажными руками — так они не раскроются."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Фарш мясной",
+          "quantity": "500",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Рис",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "400",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте фарш",
+          "description": "Смешайте фарш с рисом, солью и перцем, добавьте половину нарезанного лука. Сформируйте тефтели.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте овощи",
+          "description": "Обжарьте лук и морковь 5 минут, добавьте томатную пасту.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Тушьте",
+          "description": "Выложите тефтели в соус, влейте воду и тушите под крышкой 25–30 минут на слабом огне.",
+          "seconds": 1800,
+          "ingredients": [
+            0,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Тушение тефтелей",
+              "seconds": 1500
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-21",
+      "name": "Куриная печень с луком",
+      "description": "Печень, обжаренная с большим количеством лука, — нежная и очень бюджетная замена мясу.",
+      "category": "Мясные блюда",
+      "photo": "photos/ct-21.webp",
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "medium",
+      "tags": [
+        "печень",
+        "лук",
+        "второе"
+      ],
+      "tips": [
+        "Удалите плёнки и желчные протоки, а саму печень промойте под холодной водой.",
+        "Не жарьте печень дольше 5–7 минут: она станет жёсткой."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Печень куриная",
+          "quantity": "500",
+          "unit": "g",
+          "note": "очистить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "200",
+          "unit": "g",
+          "note": "нарезать полукольцами",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "100",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "1",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте печень",
+          "description": "Очистите печень от плёнок, промойте и обсушите. Нарежьте небольшими кусочками.",
+          "seconds": 600,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте лук",
+          "description": "В сковороде с маслом обжарьте лук 8–10 минут до золотистого цвета.",
+          "seconds": 600,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте печень",
+          "description": "Выложите печень, посолите, поперчите и обжарьте 5–7 минут, не перемешивая слишком часто.",
+          "seconds": 420,
+          "ingredients": [
+            0,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "Жарка печени",
+              "seconds": 300
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Влейте молоко, перемешайте и тушите 3 минуты. Подавайте с люком и гарниром.",
+          "seconds": 180,
+          "ingredients": [
+            3,
+            4
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-22",
+      "name": "Минтай в сметане",
+      "description": "Рыба в нежном сметанном соусе с луком и морковью — сытное и бюджетное второе блюдо.",
+      "category": "Рыбные блюда",
+      "photo": "photos/ct-22.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "tags": [
+        "рыба",
+        "сметана",
+        "второе"
+      ],
+      "tips": [
+        "Замораживайте филе минтая на 10–15 минут перед готовкой — оно перестанет разваливаться.",
+        "Не переворачивайте куски слишком часто: они развалятся."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Филе минтая",
+          "quantity": "600",
+          "unit": "g",
+          "note": "нарезать кусками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "60",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Приготовьте овощи",
+          "description": "Растопите масло, обжарьте лук 4 минуты, затем морковь 5 минут до мягкости.",
+          "seconds": 540,
+          "ingredients": [
+            2,
+            3,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте рыбу",
+          "description": "Посолите и поперчите куски рыбы, обваляйте в муке и обжарьте по 3 минуты с каждой стороны.",
+          "seconds": 360,
+          "ingredients": [
+            0,
+            4,
+            6,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Жарка рыбы",
+              "seconds": 180
+            }
+          ]
+        },
+        {
+          "title": "Приготовьте соус",
+          "description": "Добавьте сметану и 100 мл воды, размешайте и доведите до кипения.",
+          "seconds": 300,
+          "ingredients": [
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Тушьте",
+          "description": "Переложите рыбу в соус и тушите под крышкой 12–15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "Тушение рыбы",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-23",
+      "name": "Гречка с грибами",
+      "description": "Гарнир с гречкой и обжаренными грибами — сытный, ароматный и совсем недорогой.",
+      "category": "Гарниры",
+      "photo": "photos/ct-23.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "гречка",
+        "грибы"
+      ],
+      "tips": [
+        "Промойте гречку до полной прозрачности воды — иначе вода в кастрюле будет мутной.",
+        "Грибы сначала обжарьте на сухой сковороде, чтобы выпарить влагу."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Гречневая крупа",
+          "quantity": "250",
+          "unit": "g",
+          "note": "промыть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Шампиньоны",
+          "quantity": "300",
+          "unit": "g",
+          "note": "нарезать пластинами",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "500",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте грибы",
+          "description": "Разогрейте масло и обжарьте грибы 7–8 минут до золотистого цвета.",
+          "seconds": 480,
+          "ingredients": [
+            1,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте овощи",
+          "description": "Добавьте лук и морковь, готовьте 6–7 минут.",
+          "seconds": 420,
+          "ingredients": [
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Отварите гречку",
+          "description": "Промойте крупу, залейте водой, посолите и варите 15–18 минут до готовности.",
+          "seconds": 1080,
+          "ingredients": [
+            0,
+            5,
+            6
+          ],
+          "timers": [
+            {
+              "name": "Варка гречки",
+              "seconds": 900
+            }
+          ]
+        },
+        {
+          "title": "Смешайте",
+          "description": "Соедините гречку с грибами и овощами, поперчите и перемешайте.",
+          "seconds": 120,
+          "ingredients": [
+            7
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-24",
+      "name": "Картофель с курицей в духовке",
+      "description": "Куриные бёдра с картофелем и чесноком, запечённые на одном противне, — минимум возни и полный противень еды.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-24.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 60,
+      "difficulty": "easy",
+      "tags": [
+        "курица",
+        "картофель",
+        "духовка"
+      ],
+      "tips": [
+        "Не мойте мясо — сок с жиром останутся в блюде.",
+        "Картофель нарезайте крупными кусками: мелкий пересохнет."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриные бёдра",
+          "quantity": "600",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "800",
+          "unit": "g",
+          "note": "нарезать крупными кусками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать полукольцами",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "3",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло оливковое",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Паприка сладкая",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте мясо",
+          "description": "Обсушите бёдра, солите, поперчите и смешайте с чесноком, маслом и паприкой.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Подготовьте противень",
+          "description": "Выложите картофель и лук на противень, сбрызните маслом и посолите.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Разместите курицу сверху и запекайте при 190 °C 50–55 минут, периодически поливая соком.",
+          "seconds": 3300,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": [
+            {
+              "name": "Запекание",
+              "seconds": 3000
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-25",
+      "name": "Домашняя шаурма",
+      "description": "Своя шаурма из курицы с овощами и чесночным соусом — дешевле магазинной и вкуснее.",
+      "category": "Закуски",
+      "photo": "photos/ct-25.webp",
+      "servings": 4,
+      "prepMinutes": 30,
+      "cookMinutes": 25,
+      "difficulty": "medium",
+      "tags": [
+        "шаурма",
+        "курица",
+        "лаваш"
+      ],
+      "tips": [
+        "Маринуйте курицу в чесночном соусе минимум 30 минут — мясо станет ароматнее.",
+        "Режьте овощи мелко, иначе шаурма будет разваливаться при первом же укусе."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "600",
+          "unit": "g",
+          "note": "нарезать полосками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лаваш",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "тонкий",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Помидоры",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Огурцы",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Йогурт",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Приготовьте соус",
+          "description": "Смешайте йогурт с чесноком, солью и пережмите лимонную цедру. Оставьте на столе.",
+          "seconds": 120,
+          "ingredients": [
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Обжарьте курицу",
+          "description": "Разогрейте масло и обжарьте полоски курицы 7–8 минут до золотистого цвета.",
+          "seconds": 480,
+          "ingredients": [
+            0,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Подготовьте начинку",
+          "description": "Смешайте капусту, помидоры и огурцы, посолите.",
+          "seconds": 120,
+          "ingredients": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соберите шаурму",
+          "description": "Разложите начинку и курицу на лаваше, полейте соусом и заверните плотным рулетом.",
+          "seconds": 120,
+          "ingredients": [
+            5,
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-26",
+      "name": "Макароны в сливочно-сырном соусе",
+      "description": "Паста в нежном сливочно-сырном соусе — быстрый ужин, который выглядит празднично.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-26.webp",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "паста",
+        "сыр",
+        "сливки"
+      ],
+      "tips": [
+        "Натирайте сыр на мелкой тёрке — он расплавится равномерно.",
+        "Соус не должен кипеть: сливки свернутся при бурном нагреве."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Макароны",
+          "quantity": "300",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сливки 20%",
+          "quantity": "250",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "150",
+          "unit": "g",
+          "note": "натереть на мелкой тёрке",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мускатный орех",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите макароны",
+          "description": "Отварите макароны в подсоленной воде по инструкции, за 1 минуту до готовности слейте воду.",
+          "seconds": 540,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Приготовьте соус",
+          "description": "Растопите масло с чесноком, влейте сливки и прогрейте 3 минуты, не доводя до кипения.",
+          "seconds": 240,
+          "ingredients": [
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте сыр",
+          "description": "Всыпьте сыр, посолите, добавьте мускатный орех и размешайте до гладкости.",
+          "seconds": 120,
+          "ingredients": [
+            2,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соедините",
+          "description": "Добавьте макароны в соус и перемешайте, прогревая 2–3 минуты.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            2
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-27",
+      "name": "Рис с яйцом и овощами",
+      "description": "Рис с яйцом и овощами по-китайски — быстро, сытно и без лишних продуктов.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-27.webp",
+      "servings": 3,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "рис",
+        "яйца",
+        "быстро"
+      ],
+      "tips": [
+        "Рис варите заранее и держите наготове — так блюдо готовится за 10 минут.",
+        "Добавляйте соевый соус в самом конце, чтобы он не выпарился."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "200",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горошек зелёный",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелёный лук",
+          "quantity": "20",
+          "unit": "g",
+          "note": "нарезать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соевый соус",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите рис",
+          "description": "Отварите рис до готовности и слейте воду.",
+          "seconds": 900,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Варка риса",
+              "seconds": 900
+            }
+          ]
+        },
+        {
+          "title": "Обжарьте овощи",
+          "description": "В разогретой сковороде обжарьте морковь и горошек 4–5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            2,
+            3,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте яйцо",
+          "description": "Сдвиньте овощи в сторону, влейте взбитые яйца и перемешайте с овощами.",
+          "seconds": 180,
+          "ingredients": [
+            1,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Соедините с рисом",
+          "description": "Добавьте рис, соевый соус и перец, прогрейте 3 минуты. Посыпьте зелёным луком.",
+          "seconds": 180,
+          "ingredients": [
+            0,
+            5,
+            4,
+            7
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-28",
+      "name": "Фасоль в томатном соусе",
+      "description": "Белая фасоль в густом томатном соусе с овощами — сытное и очень бюджетное блюдо.",
+      "category": "Основные блюда",
+      "photo": "photos/ct-28.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 30,
+      "difficulty": "easy",
+      "tags": [
+        "фасоль",
+        "постное",
+        "второе"
+      ],
+      "tips": [
+        "Сварите фасоль без соли — солить нужно в конце, иначе она останется жёсткой.",
+        "Дайте соусу выпариться, сняв крышку: он станет густым и обволакивающим."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Фасоль белая",
+          "quantity": "400",
+          "unit": "g",
+          "note": "отварная",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Томатная паста",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "300",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте овощи",
+          "description": "Разогрейте масло, обжарьте лук и морковь 6–7 минут, добавьте чеснок.",
+          "seconds": 420,
+          "ingredients": [
+            2,
+            3,
+            4,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте пасту",
+          "description": "Влейте томатную пасту и прогрейте 3 минуты, затем влейте воду.",
+          "seconds": 240,
+          "ingredients": [
+            1,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Тушьте фасоль",
+          "description": "Добавьте фасоль, посолите, поперчите и тушите 12–15 минут.",
+          "seconds": 900,
+          "ingredients": [
+            0,
+            6,
+            8
+          ],
+          "timers": [
+            {
+              "name": "Тушение фасоли",
+              "seconds": 720
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-29",
+      "name": "Куриные оладьи",
+      "description": "Мягкие куриные оладьи наподобие домашних куриных Nuggets — готовятся из свежего филе.",
+      "category": "Мясные блюда",
+      "photo": "photos/ct-29.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "оладьи",
+        "курица",
+        "быстро"
+      ],
+      "tips": [
+        "Измельчайте филе в блендере до состояния паштета — так оладьи будут без волокон.",
+        "Отдохните оладьи 5 минут перед жаркой: так фарш не раскроется."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Куриное филе",
+          "quantity": "450",
+          "unit": "g",
+          "note": "измельчить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "60",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мука пшеничная",
+          "quantity": "60",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "для жарки",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Приготовьте массу",
+          "description": "Измельчите филе в блендере, добавьте яйцо, молоко, муку, чеснок, соль и перец. Перемешайте до однородности.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Отдохните",
+          "description": "Оставьте массу на 5 минут, чтобы мука впитала влагу.",
+          "seconds": 300,
+          "ingredients": [
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте оладьи",
+          "description": "Сформруйте из массы 12–14 небольших лепёшек.",
+          "seconds": 180,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Жарьте",
+          "description": "Обжарьте оладьи в масле по 3–4 минуты с каждой стороны до золотистой корочки.",
+          "seconds": 480,
+          "ingredients": [
+            7
+          ],
+          "timers": [
+            {
+              "name": "Жарка оладий",
+              "seconds": 180
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-30",
+      "name": "Ленивые хачапури",
+      "description": "Ленивые хачапури из лаваша с творожно-сырной начинкой — выпекаются за 20 минут.",
+      "category": "Выпечка",
+      "photo": "photos/ct-30.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "лаваш",
+        "выпечка",
+        "сыр"
+      ],
+      "tips": [
+        "Смешайте творог с сыром заранее и дайте ему постоять 10 минут.",
+        "Дайте хачапури остыть 5 минут после духовки — начинка перестанет вытекать."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Лаваш",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "тонкий",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Творог 5%",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйцо куриное",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "20",
+          "unit": "g",
+          "note": "мелко нарезать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Смешайте начинку",
+          "description": "Разомните творог с сыром, яйцом, укропом и солью до однородной массы.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Подготовьте лаваш",
+          "description": "Разрежьте каждый лист лаваша на 4–6 прямоугольников.",
+          "seconds": 180,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Сформируйте хачапури",
+          "description": "Разложите начинку на лаваш и загните края внутрь, придавая форму лодочки.",
+          "seconds": 300,
+          "ingredients": [
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Выпекайте",
+          "description": "Выложите на противень и выпекайте при 180 °C 18–20 минут до золотистого цвета.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Выпекание",
+              "seconds": 1080
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ct-31",
+      "name": "Картофель по-деревенски",
+      "description": "Картофельные дольки с чесноком и паприкой, запечённые до хруста — без погружения в масло.",
+      "category": "Гарниры",
+      "photo": "photos/ct-31.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 40,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "картофель",
+        "запечённый"
+      ],
+      "tips": [
+        "Разрежьте картофель на дольки с кожуркой — так он не разваливается.",
+        "Перед духовкой смажьте дольки маслом с чесноком, а соль добавьте в конце."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "800",
+          "unit": "g",
+          "note": "нарезать дольками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло оливковое",
+          "quantity": "40",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "3",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Паприка сладкая",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте дольки",
+          "description": "Нарежьте картофель дольками, промойте и обсушите салфеткой.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте с маслом",
+          "description": "Смешайте дольки с маслом, чесноком и паприкой.",
+          "seconds": 120,
+          "ingredients": [
+            1,
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Выложите на противень в один слой и запекайте при 200 °C 35–40 минут, перевернув в середине.",
+          "seconds": 2400,
+          "ingredients": [
+            0,
+            4,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Запекание",
+              "seconds": 2100
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Посолите в конце, посыпьте укропом и подавайте.",
+          "seconds": null,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-32",
+      "name": "Рис с овощами",
+      "description": "Рис с морковью, луком и кабачком — универсальный гарнир, который подходит к мясу и рыбе.",
+      "category": "Гарниры",
+      "photo": "photos/ct-32.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "рис",
+        "овощи"
+      ],
+      "tips": [
+        "Обжаривайте овощи до золотистого цвета, а не до мягкости — так гарнир получится ароматнее.",
+        "Рис солите в кастрюле, а не в сковороде: соль вытягивает влагу."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Рис",
+          "quantity": "250",
+          "unit": "g",
+          "note": "промыть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Горошек зелёный",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "400",
+          "unit": "ml",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте овощи",
+          "description": "Разогрейте масло и обжарьте лук, морковь и кабачок 8–10 минут до золотистого цвета.",
+          "seconds": 600,
+          "ingredients": [
+            1,
+            2,
+            3,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте горошек и рис",
+          "description": "Всыпьте промытый рис и горошек, перемешайте.",
+          "seconds": 120,
+          "ingredients": [
+            0,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите",
+          "description": "Влейте горячую воду, посолите и варите под крышкой 18–20 минут на слабом огне.",
+          "seconds": 1200,
+          "ingredients": [
+            6,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Варка риса",
+              "seconds": 1080
+            }
+          ]
+        },
+        {
+          "title": "Дайте настояться",
+          "description": "Снимите с огня и дайте рису настояться 10 минут, затем перемешайте.",
+          "seconds": 600,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-33",
+      "name": "Картофельное пюре",
+      "description": "Пышное пюре с молоком и маслом — то самое, которое тает во рту.",
+      "category": "Гарниры",
+      "photo": "photos/ct-33.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "картофель",
+        "простое"
+      ],
+      "tips": [
+        "Отварной картофель не разваривайте: варите 18–20 минут и сразу слейте воду.",
+        "Взбивайте пюре с молоком, а не сливками — молоко не свернётся при температуре картофеля."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Картофель",
+          "quantity": "800",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Молоко",
+          "quantity": "150",
+          "unit": "ml",
+          "note": "тёплое",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло сливочное",
+          "quantity": "50",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Мускатный орех",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите картофель",
+          "description": "Положите картофель в холодную подсоленную воду и варите 18–20 минут до мягкости.",
+          "seconds": 1200,
+          "ingredients": [
+            0,
+            3
+          ],
+          "timers": [
+            {
+              "name": "Варка картофеля",
+              "seconds": 1080
+            }
+          ]
+        },
+        {
+          "title": "Разомните",
+          "description": "Слейте воду, обсушите картофель и разомните его толкушкой или блендером.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Взбейте пюре",
+          "description": "Добавляя тёплое молоко, взбивайте пюре до гладкости, затем вмешайте масло, соль и мускатный орех.",
+          "seconds": 240,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-34",
+      "name": "Запечённая капуста",
+      "description": "Куски капусты, запечённые с чесноком и маслом, — простой и очень вкусный гарнир или самостоятельное блюдо.",
+      "category": "Гарниры",
+      "photo": "photos/ct-34.webp",
+      "servings": 4,
+      "prepMinutes": 10,
+      "cookMinutes": 45,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "капуста",
+        "запечённый"
+      ],
+      "tips": [
+        "Режьте капусту на 6–8 крупных кусков: мелкие пересохнут.",
+        "Добавляйте лавровый лист в начале — он отдаст аромат при запекании."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "600",
+          "unit": "g",
+          "note": "нарезать крупными кусками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло оливковое",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "3",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лавровый лист",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте капусту",
+          "description": "Нарежьте капусту крупными кусками, обсушите и смешайте с маслом, чесноком, солью и перцем.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "timers": []
+        },
+        {
+          "title": "Запекайте",
+          "description": "Выложите на противень, добавьте лавровый лист и запекайте при 190 °C 40–45 минут до румяной корочки.",
+          "seconds": 2700,
+          "ingredients": [
+            0,
+            5
+          ],
+          "timers": [
+            {
+              "name": "Запекание капусты",
+              "seconds": 2400
+            }
+          ]
+        },
+        {
+          "title": "Подавайте",
+          "description": "Посыпьте укропом и подавайте как гарнир или на закуску.",
+          "seconds": null,
+          "ingredients": [
+            6
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-35",
+      "name": "Булгур с овощами",
+      "description": "Булгур с овощами — сытный гарнир на основе цельного зерна, готовится быстрее риса.",
+      "category": "Гарниры",
+      "photo": "photos/ct-35.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 25,
+      "difficulty": "easy",
+      "tags": [
+        "гарнир",
+        "булгур",
+        "овощи"
+      ],
+      "tips": [
+        "Булгур не требует долгого отваривания: 15 минут на слабом огне достаточно.",
+        "Прогрейте булгур с маслом перед заливкой воды — так гарнир получится ароматнее."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Булгур",
+          "quantity": "250",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец болгарский",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Кабачок",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Вода",
+          "quantity": "500",
+          "unit": "ml",
+          "note": "кипяток",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Обжарьте овощи",
+          "description": "Разогрейте масло и обжарьте лук, морковь, перец и кабачок 8–10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте булгур",
+          "description": "Всыпьте булгур, перемешайте и обжарьте 2 минуты.",
+          "seconds": 120,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Варите",
+          "description": "Влейте кипяток, посолите и варите под крышкой 15 минут на слабом огне.",
+          "seconds": 900,
+          "ingredients": [
+            6,
+            7
+          ],
+          "timers": [
+            {
+              "name": "Варка булгура",
+              "seconds": 780
+            }
+          ]
+        },
+        {
+          "title": "Дайте настояться",
+          "description": "Снимите с огня и дайте настояться 10 минут, затем перемешайте.",
+          "seconds": 600,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-36",
+      "name": "Винегрет",
+      "description": "Классический винегрет с квашеной капустой и солёными огурцами — сытный и очень дешёвый салат.",
+      "category": "Салаты",
+      "photo": "photos/ct-36.webp",
+      "servings": 4,
+      "prepMinutes": 25,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "салат",
+        "свёкла",
+        "постное"
+      ],
+      "tips": [
+        "Свёклу варите без кожуры — так она не отдаст цвет остальным продуктам.",
+        "Заправляйте винегрет маслом только в самом конце, иначе он размокнет."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Свёкла",
+          "quantity": "300",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Картофель",
+          "quantity": "300",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "150",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "100",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Огурцы солёные",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Капуста квашеная",
+          "quantity": "150",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите овощи",
+          "description": "Отварите свёклу, картофель, морковь и лук до мягкости (около 20 минут). Остудите.",
+          "seconds": 1200,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "timers": [
+            {
+              "name": "Варка овощей",
+              "seconds": 1200
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте",
+          "description": "Очистите овощи и нарежьте кубиками. Смешайте с огурцами и капустой.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        },
+        {
+          "title": "Заправьте",
+          "description": "Добавьте масло, соль и перец, перемешайте и дайте настояться 10 минут.",
+          "seconds": 600,
+          "ingredients": [
+            6,
+            7,
+            8
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-37",
+      "name": "Салат из капусты и моркови",
+      "description": "Хрустящий свежий салат с капустой и морковью — готовится за 15 минут и не требует варки.",
+      "category": "Салаты",
+      "photo": "photos/ct-37.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 5,
+      "difficulty": "easy",
+      "tags": [
+        "салат",
+        "свежий",
+        "быстро"
+      ],
+      "tips": [
+        "Натрите капусту мелко и слегка помните руками с солью — она станет мягче и пустит сок.",
+        "Добавляйте уксус в самом конце, чтобы салат остался хрустящим."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Капуста белокочанная",
+          "quantity": "400",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Морковь",
+          "quantity": "150",
+          "unit": "g",
+          "note": "натереть",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сахар",
+          "quantity": "10",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Уксус столовый",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло растительное",
+          "quantity": "20",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Натрите овощи",
+          "description": "Натрите капусту и морковь на мелкой тёрке.",
+          "seconds": 600,
+          "ingredients": [
+            0,
+            1
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте заправку",
+          "description": "Добавьте соль, сахар, уксус и масло, перемешайте и дайте настояться 5 минут.",
+          "seconds": 300,
+          "ingredients": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-38",
+      "name": "Свекольный салат с чесноком",
+      "description": "Салат из отварной свёклы с чесноком и сметаной — насыщенный по вкусу и совсем несложный.",
+      "category": "Салаты",
+      "photo": "photos/ct-38.webp",
+      "servings": 4,
+      "prepMinutes": 20,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "салат",
+        "свёкла",
+        "чеснок"
+      ],
+      "tips": [
+        "Добавьте чеснок в тёплую свёклу — так он лучше раскроется.",
+        "Можно заправить салат майонезом вместо сметаны: вкус будет более насыщенным."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Свёкла",
+          "quantity": "400",
+          "unit": "g",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "3",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сметана 15%",
+          "quantity": "100",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "15",
+          "unit": "g",
+          "note": "",
+          "optional": true,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите свёклу",
+          "description": "Отварите свёклу 25–30 минут до мягкости и дайте остыть.",
+          "seconds": 1800,
+          "ingredients": [
+            0
+          ],
+          "timers": [
+            {
+              "name": "Варка свёклы",
+              "seconds": 1500
+            }
+          ]
+        },
+        {
+          "title": "Нарежьте",
+          "description": "Очистите и натрите свёклу на крупной тёрке.",
+          "seconds": 300,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        },
+        {
+          "title": "Заправьте",
+          "description": "Добавьте чеснок, сметану, соль, перец и перемешайте. Посыпьте укропом.",
+          "seconds": 300,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-39",
+      "name": "Салат с фасолью и сухариками",
+      "description": "Салат с белой фасолью, свежими овощами и сухариками — сытный и насыщенный без майонеза.",
+      "category": "Салаты",
+      "photo": "photos/ct-39.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 15,
+      "difficulty": "easy",
+      "tags": [
+        "салат",
+        "фасоль",
+        "без майонеза"
+      ],
+      "tips": [
+        "Добавляйте сухарики только в самом конце — иначе они размокнут.",
+        "Заправьте салат оливковым маслом и лимонным соком за 5 минут до подачи."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Фасоль белая",
+          "quantity": "400",
+          "unit": "g",
+          "note": "отварная",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Помидоры",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Огурцы",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Лук репчатый",
+          "quantity": "80",
+          "unit": "g",
+          "note": "нарезать кубиками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сухарики ржаные",
+          "quantity": "80",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Чеснок",
+          "quantity": "2",
+          "unit": "clove",
+          "note": "продавить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Масло оливковое",
+          "quantity": "30",
+          "unit": "g",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "tsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Перец чёрный молотый",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Подготовьте овощи",
+          "description": "Нарежьте помидоры, огурцы и лук.",
+          "seconds": 420,
+          "ingredients": [
+            1,
+            2,
+            3
+          ],
+          "timers": []
+        },
+        {
+          "title": "Смешайте",
+          "description": "Соедините фасоль с овощами, чесноком, маслом, солью и перцем.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            5,
+            6,
+            7,
+            8
+          ],
+          "timers": []
+        },
+        {
+          "title": "Добавьте сухарики",
+          "description": "Всыпьте сухарики и перемешайте непосредственно перед подачей.",
+          "seconds": 60,
+          "ingredients": [
+            4
+          ],
+          "timers": []
+        }
+      ]
+    },
+    {
+      "id": "ct-40",
+      "name": "Рулет из лаваша с яйцом и сыром",
+      "description": "Плотный рулет из лаваша с яйцом, сыром и овощами — удобная закуска на пикник или в дорогу.",
+      "category": "Закуски",
+      "photo": "photos/ct-40.webp",
+      "servings": 4,
+      "prepMinutes": 15,
+      "cookMinutes": 20,
+      "difficulty": "easy",
+      "tags": [
+        "лаваш",
+        "закуска",
+        "рулет"
+      ],
+      "tips": [
+        "Плотно заверните рулет: шов смажьте майонезом, иначе он разойдётся при нарезке.",
+        "Дайте рулету полежать в холоде 20 минут перед подачей — так его будет удобнее резать."
+      ],
+      "notes": "",
+      "ingredients": [
+        {
+          "name": "Лаваш",
+          "quantity": "4",
+          "unit": "pcs",
+          "note": "тонкий",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Яйца куриные",
+          "quantity": "3",
+          "unit": "pcs",
+          "note": "отварить",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Сыр твёрдый",
+          "quantity": "150",
+          "unit": "g",
+          "note": "нарезать полосками",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Огурцы",
+          "quantity": "1",
+          "unit": "pcs",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Помидоры",
+          "quantity": "2",
+          "unit": "pcs",
+          "note": "нарезать соломкой",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Зелень укроп",
+          "quantity": "20",
+          "unit": "g",
+          "note": "мелко нарезать",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Майонез",
+          "quantity": "2",
+          "unit": "tbsp",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        },
+        {
+          "name": "Соль",
+          "quantity": "1",
+          "unit": "pinch",
+          "note": "",
+          "optional": false,
+          "toTaste": false
+        }
+      ],
+      "steps": [
+        {
+          "title": "Отварите яйца",
+          "description": "Отварите яйца 10 минут, остудите и нарежьте на полоски.",
+          "seconds": 660,
+          "ingredients": [
+            1
+          ],
+          "timers": [
+            {
+              "name": "Варка яиц",
+              "seconds": 600
+            }
+          ]
+        },
+        {
+          "title": "Подготовьте начинку",
+          "description": "Смешайте яйца, сыр, огурцы, помидоры, укроп, майонез и соль.",
+          "seconds": 420,
+          "ingredients": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "timers": []
+        },
+        {
+          "title": "Заверните",
+          "description": "Разложите начинку на лаваше, смажьте края майонезом и плотно заверните в рулет.",
+          "seconds": 300,
+          "ingredients": [
+            0,
+            6
+          ],
+          "timers": []
+        },
+        {
+          "title": "Дайте настояться",
+          "description": "Уберите рулет в холодильник на 20 минут, затем нарежьте на куски.",
+          "seconds": 1200,
+          "ingredients": [
+            0
+          ],
+          "timers": []
+        }
+      ]
+    }
+  ]
+}

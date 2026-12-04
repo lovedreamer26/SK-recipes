@@ -16,6 +16,9 @@ enum class ThemeMode { LIGHT, DARK, SYSTEM }
 
 enum class RecipeViewMode { CARDS, COMPACT }
 
+/** Режим показа каталогов: сетка карточек или список. */
+enum class CatalogViewMode { GRID, LIST }
+
 enum class RecipeSort(val title: String) {
     NAME("По названию"),
     CREATED("По дате добавления"),
@@ -29,6 +32,7 @@ enum class RecipeSort(val title: String) {
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val recipeViewMode: RecipeViewMode = RecipeViewMode.CARDS,
+    val catalogViewMode: CatalogViewMode = CatalogViewMode.GRID,
     val sortField: RecipeSort = RecipeSort.NAME,
     val sortAscending: Boolean = true,
     val currency: String = "RUB",
@@ -58,6 +62,8 @@ class SettingsRepository(context: Context) {
                 .getOrDefault(ThemeMode.SYSTEM),
             recipeViewMode = runCatching { RecipeViewMode.valueOf(prefs[KEY_VIEW] ?: RecipeViewMode.CARDS.name) }
                 .getOrDefault(RecipeViewMode.CARDS),
+            catalogViewMode = runCatching { CatalogViewMode.valueOf(prefs[KEY_CATALOG_VIEW] ?: CatalogViewMode.GRID.name) }
+                .getOrDefault(CatalogViewMode.GRID),
             sortField = runCatching { RecipeSort.valueOf(prefs[KEY_SORT] ?: RecipeSort.NAME.name) }
                 .getOrDefault(RecipeSort.NAME),
             sortAscending = prefs[KEY_SORT_ASC] ?: true,
@@ -76,6 +82,9 @@ class SettingsRepository(context: Context) {
     suspend fun setThemeMode(mode: ThemeMode) = store.edit { it[KEY_THEME] = mode.name }
 
     suspend fun setViewMode(mode: RecipeViewMode) = store.edit { it[KEY_VIEW] = mode.name }
+
+    suspend fun setCatalogViewMode(mode: CatalogViewMode) =
+        store.edit { it[KEY_CATALOG_VIEW] = mode.name }
 
     suspend fun setSort(field: RecipeSort, ascending: Boolean) = store.edit {
         it[KEY_SORT] = field.name
@@ -108,6 +117,7 @@ class SettingsRepository(context: Context) {
         store.edit { prefs ->
             prefs[KEY_THEME] = settings.themeMode.name
             prefs[KEY_VIEW] = settings.recipeViewMode.name
+            prefs[KEY_CATALOG_VIEW] = settings.catalogViewMode.name
             prefs[KEY_SORT] = settings.sortField.name
             prefs[KEY_SORT_ASC] = settings.sortAscending
             prefs[KEY_CURRENCY] = settings.currency
@@ -125,6 +135,7 @@ class SettingsRepository(context: Context) {
     private companion object {
         val KEY_THEME = stringPreferencesKey("theme_mode")
         val KEY_VIEW = stringPreferencesKey("view_mode")
+        val KEY_CATALOG_VIEW = stringPreferencesKey("catalog_view_mode")
         val KEY_SORT = stringPreferencesKey("sort_field")
         val KEY_SORT_ASC = booleanPreferencesKey("sort_ascending")
         val KEY_CURRENCY = stringPreferencesKey("currency")

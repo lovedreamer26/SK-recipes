@@ -60,6 +60,9 @@ data class EditorUiState(
     val steps: List<StepDraft> = emptyList(),
     val categories: List<RecipeCategoryEntity> = emptyList(),
     val products: List<ProductCandidate> = emptyList(),
+    /** Каталоги, в которые попадёт рецепт. Пустой список означает «каталог не выбран». */
+    val catalogIds: List<String> = emptyList(),
+    val catalogNames: List<String> = emptyList(),
     val isLoaded: Boolean = false,
     val isSaving: Boolean = false,
     val savedId: Long? = null,
@@ -69,7 +72,9 @@ data class EditorUiState(
 class RecipeEditorViewModel(
     private val container: AppContainer,
     private val recipeId: Long?,
-    private val draft: com.sk.app.domain.RecipeDraft? = null
+    private val draft: com.sk.app.domain.RecipeDraft? = null,
+    /** Каталог, в который рецепт попадёт сразу — например, текущий каталог. */
+    private val initialCatalogId: String? = null
 ) : ViewModel() {
 
     private val state = MutableStateFlow(EditorUiState())
@@ -149,13 +154,39 @@ class RecipeEditorViewModel(
                         steps = steps,
                         isLoaded = true
                     )
+                    applyCatalogs(container.catalogs.catalogsOfRecipe(recipeId))
                 }
             } else if (draft != null) {
                 applyDraft(draft)
+                applyDefaultCatalogs()
             } else {
+                applyDefaultCatalogs()
                 state.value = state.value.copy(isLoaded = true)
             }
         }
+    }
+
+    /** Каталоги нового рецепта: текущий каталог или «Мои блюда». */
+    private suspend fun applyDefaultCatalogs() {
+        val all = container.catalogs.allCatalogs()
+        val id = initialCatalogId
+            ?: com.sk.app.domain.CatalogRules.defaultCatalog(all)?.id
+            ?: return
+        if (all.any { it.id == id }) {
+            applyCatalogs(listOf(id))
+        }
+    }
+
+    /** Проставляет выбранные каталоги вместе с их названиями. */
+    private suspend fun applyCatalogs(ids: List<String>) {
+        val all = container.catalogs.allCatalogs()
+        val names = ids.mapNotNull { id -> all.firstOrNull { it.id == id }?.name }
+        state.value = state.value.copy(catalogIds = ids, catalogNames = names)
+    }
+
+    /** Выбор каталогов пользователем. */
+    fun setCatalogIds(ids: List<String>) {
+        viewModelScope.launch { applyCatalogs(ids) }
     }
 
     private suspend fun applyDraft(draft: com.sk.app.domain.RecipeDraft) {
@@ -341,6 +372,10 @@ class RecipeEditorViewModel(
             state.value = current.copy(error = "Добавьте хотя бы один ингредиент")
             return
         }
+        if (current.catalogIds.isEmpty()) {
+            state.value = current.copy(error = "Выберите каталог для рецепта")
+            return
+        }
         state.value = current.copy(isSaving = true, error = null)
 
         viewModelScope.launch {
@@ -360,6 +395,7 @@ class RecipeEditorViewModel(
                     actualTotalCost = null,
                     tips = current.tips,
                     notes = current.notes,
+                    catalogIds = current.catalogIds,
                     ingredients = current.ingredients.filter { it.name.isNotBlank() }.mapIndexed { index, ing ->
                         com.sk.app.data.repo.IngredientInput(
                             id = ing.id,

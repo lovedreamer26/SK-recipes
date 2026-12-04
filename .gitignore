@@ -8,6 +8,7 @@ out/
 
 # ...но готовый релизный APK публикуется вместе с исходным кодом
 !dist/SK-1.0.0-release.apk
+!dist/SK-1.1.0-release.apk
 
 # Gradle
 .gradle/
