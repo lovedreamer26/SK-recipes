@@ -172,4 +172,55 @@ class BuiltInCatalogsTest {
         assertEquals(40, second.recipesSkipped)
         assertEquals(40, recipes.count())
     }
+
+    @Test
+    fun фотографияИзСборникаДостаётсяРецепту() = runBlocking {
+        catalogs.bootstrapCatalogs()
+        recipes.seedCategoriesIfEmpty()
+
+        val content = builtIn.read("budget-soups")
+        val withPhoto = content.recipes.count { it.photo != null }
+        assertTrue("в сборнике нет ни одной фотографии", withPhoto > 0)
+        // У каждой указанной фотографии должен быть сам файл.
+        content.recipes.filter { it.photo != null }.forEach { recipe ->
+            assertNotNull("нет файла для ${recipe.id}", content.photoOf(recipe))
+        }
+
+        transfer.importCatalog(content)
+
+        val stored = recipes.observeRecipes().first().count { it.recipe.photoPath != null }
+        assertEquals(withPhoto, stored)
+    }
+
+    @Test
+    fun обновлениеСборникаДописываетФотографиюРецептуБезСнимка() = runBlocking {
+        catalogs.bootstrapCatalogs()
+        recipes.seedCategoriesIfEmpty()
+
+        val content = builtIn.read("classic-dishes")
+        transfer.importCatalog(content)
+
+        val recipeDao = db.recipeDao()
+        val all = recipes.observeRecipes().first()
+        val withPhoto = all.filter { it.recipe.photoPath != null }
+        assertTrue("в сборнике нет фотографий", withPhoto.size >= 2)
+        val target = withPhoto[0]
+        val mine = withPhoto[1]
+        val userPhoto = "photos/my_own_photo.jpg"
+
+        // Рецепт без снимка — как будто он импортирован старой версией сборника.
+        recipeDao.updateRecipe(target.recipe.copy(photoPath = null))
+        // Рецепт со своим снимком — его приложение не должно перетирать.
+        recipeDao.updateRecipe(mine.recipe.copy(photoPath = userPhoto))
+
+        val result = transfer.importCatalog(content)
+
+        assertTrue(result.isRepeatImport)
+        assertEquals(1, result.photosAttached)
+        assertNotNull(
+            "фотография из сборника не дописана",
+            recipeDao.getById(target.recipe.id)?.recipe?.photoPath
+        )
+        assertEquals(userPhoto, recipeDao.getById(mine.recipe.id)?.recipe?.photoPath)
+    }
 }

@@ -115,7 +115,12 @@ class BuiltInCatalogsViewModel(private val container: AppContainer) : ViewModel(
             val message = when {
                 result == null -> "Не удалось импортировать каталог"
                 !result.isSuccess -> result.error ?: "Не удалось импортировать каталог"
-                result.isRepeatImport -> "Каталог уже был импортирован — обновлены добавленные рецепты"
+                result.isRepeatImport -> if (result.photosAttached > 0) {
+                    "Каталог уже был импортирован — обновлены добавленные рецепты, " +
+                        "добавлено фотографий: ${result.photosAttached}"
+                } else {
+                    "Каталог уже был импортирован — обновлены добавленные рецепты"
+                }
                 else -> "Импортировано рецептов: ${result.recipesAdded}"
             }
             _state.value = _state.value.copy(

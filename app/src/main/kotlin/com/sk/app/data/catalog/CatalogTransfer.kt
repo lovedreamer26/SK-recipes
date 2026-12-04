@@ -44,6 +44,8 @@ data class CatalogImportResult(
     val productsLinked: Int = 0,
     val ambiguousProducts: Int = 0,
     val photosRestored: Int = 0,
+    /** Сколько рецептов получили фотографию из сборника при повторном импорте. */
+    val photosAttached: Int = 0,
     val isRepeatImport: Boolean = false,
     val error: String? = null
 ) {
@@ -167,6 +169,12 @@ class CatalogTransfer(
                         // Рецепт уже есть: пользовательские правки сохраняются,
                         // восстанавливается только связь с каталогом.
                         catalogs.addRecipes(id, listOf(knownRecipeId))
+                        // Фотография из сборника дописывается, только если её ещё нет:
+                        // собственный снимок пользователя не перезаписывается.
+                        val photo = archive.photo?.let { photoPaths[it] }
+                        if (photo != null && catalogs.setRecipePhotoIfEmpty(knownRecipeId, photo)) {
+                            counts.photosAttached++
+                        }
                         skipped++
                         return@forEach
                     }
@@ -192,6 +200,7 @@ class CatalogTransfer(
             productsLinked = counts.productsLinked,
             ambiguousProducts = counts.ambiguous,
             photosRestored = counts.photos,
+            photosAttached = counts.photosAttached,
             isRepeatImport = isRepeat
         )
     }
@@ -202,6 +211,7 @@ class CatalogTransfer(
         var productsLinked: Int = 0
         var ambiguous: Int = 0
         var photos: Int = 0
+        var photosAttached: Int = 0
     }
 
     /** Создаёт рецепт из архива: продукты подбираются, цены пользователя не страдают. */

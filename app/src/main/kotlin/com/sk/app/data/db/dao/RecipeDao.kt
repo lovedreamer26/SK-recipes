@@ -64,6 +64,15 @@ interface RecipeDao {
     @Query("UPDATE recipes SET actualServings = :servings, actualTotalCost = :cost, updatedAt = :timestamp WHERE id = :id")
     suspend fun setActualResult(id: Long, servings: Int?, cost: java.math.BigDecimal?, timestamp: Long)
 
+    /**
+     * Прикрепляет фотографию из сборника, только если у рецепта её ещё нет.
+     *
+     * Снимок, загруженный самим пользователем, не перезаписывается: обновление
+     * сборника дополняет рецепт, но не отбирает то, что выбрал человек.
+     */
+    @Query("UPDATE recipes SET photoPath = :photoPath WHERE id = :id AND (photoPath IS NULL OR photoPath = '')")
+    suspend fun setPhotoPathIfEmpty(id: Long, photoPath: String): Int
+
     // ------------------------------------------------------------ ингредиенты
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)

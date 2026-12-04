@@ -151,7 +151,11 @@ class BuiltInCatalogPreviewViewModel(
                     isImporting = false,
                     isImported = true,
                     notice = if (result.isRepeatImport) {
-                        "Состав каталога обновлён"
+                        if (result.photosAttached > 0) {
+                            "Состав каталога обновлён, добавлено фотографий: ${result.photosAttached}"
+                        } else {
+                            "Состав каталога обновлён"
+                        }
                     } else {
                         "Импортировано рецептов: ${result.recipesAdded}"
                     }

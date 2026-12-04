@@ -87,6 +87,18 @@ class CatalogRepository(private val db: SkDatabase) {
     suspend fun recipeIdByExternalId(externalId: String): Long? =
         dao.recipeIdByExternalId(externalId)
 
+    /**
+     * Дописывает рецепту фотографию из сборника — только если своей ещё нет.
+     *
+     * Нужен при обновлении сборника: рецепт, импортированный раньше без снимка,
+     * получает фотографию из обновлённой библиотеки. Собственный снимок
+     * пользователя при этом сохраняется.
+     *
+     * @return true, если фотография была дописана.
+     */
+    suspend fun setRecipePhotoIfEmpty(recipeId: Long, photoPath: String): Boolean =
+        recipeDao.setPhotoPathIfEmpty(recipeId, photoPath) > 0
+
     // ------------------------------------------------- первичное наполнение
 
     /**
