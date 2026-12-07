@@ -810,6 +810,10 @@ SELECT r.id FROM recipes r WHERE NOT EXISTS (...)
 | версия в APK | `dumpsys package com.sk.app` | ✅ versionName 1.3.1, versionCode 5, minSdk 26, targetSdk 35 |
 | подпись | `apksigner verify --print-certs` | ✅ сертификат CN=SK, SHA-256 `90b72d25…03db` — тот же, что у v1.0.0–v1.3.0 |
 | хэш | `Get-FileHash -Algorithm SHA256` | ✅ `5B1FEF71E981B675EA91429552D840041D74544407CB8C97982AB67233EB3336` |
+| публикация | `git push origin main` + релиз через API GitHub | ✅ `origin/main` = `32dfd26`, релиз `v1.3.1` создан и опубликован |
+| файлы релиза | загрузка вложений | ✅ `SK-1.3.1-release.apk` (21 613 529 Б) и `SK-v1.3.1-source-and-release.zip` (54 825 449 Б) |
+| файл в релизе совпадает с сборкой | скачивание `releases/download/v1.3.1/SK-1.3.1-release.apk` и сверка SHA-256 | ✅ `5B1FEF71…3336` — байт в байт как локальная сборка |
+| проверка обновлений на устройстве | «Настройки» → «О приложении» → «Проверить обновления» | ✅ «Установлена актуальная версия.» — приложение прочитало релиз v1.3.1 с GitHub; в блоке «О приложении» версия 1.3.1, сборка 5 |
 
 ---
 
