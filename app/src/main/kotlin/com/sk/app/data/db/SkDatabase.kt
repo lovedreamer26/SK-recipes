@@ -10,6 +10,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sk.app.data.db.dao.CatalogDao
 import com.sk.app.data.db.dao.CookingDao
 import com.sk.app.data.db.dao.ProductDao
+import com.sk.app.data.db.dao.ReceiptDao
 import com.sk.app.data.db.dao.RecipeDao
 import com.sk.app.data.db.dao.ShoppingDao
 import com.sk.app.data.db.entity.ActiveTimerEntity
@@ -18,6 +19,8 @@ import com.sk.app.data.db.entity.CookingSessionEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
 import com.sk.app.data.db.entity.ProductEntity
+import com.sk.app.data.db.entity.ReceiptEntity
+import com.sk.app.data.db.entity.ReceiptItemEntity
 import com.sk.app.data.db.entity.RecipeCatalogEntity
 import com.sk.app.data.db.entity.RecipeCategoryEntity
 import com.sk.app.data.db.entity.RecipeEntity
@@ -50,9 +53,11 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         UnitFactorEntity::class,
         CatalogEntity::class,
         RecipeCatalogEntity::class,
-        RecipeExternalIdEntity::class
+        RecipeExternalIdEntity::class,
+        ReceiptEntity::class,
+        ReceiptItemEntity::class
     ],
-    version = 2,
+    version = 3,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -63,6 +68,7 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun shoppingDao(): ShoppingDao
     abstract fun cookingDao(): CookingDao
     abstract fun catalogDao(): CatalogDao
+    abstract fun receiptDao(): ReceiptDao
 
     companion object {
         private const val NAME = "sk.db"
@@ -151,9 +157,55 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к разделу «Чеки».
+         *
+         * Разрушительным не является: прежние таблицы не трогаются,
+         * добавляются только таблицы чеков и их позиций.
+         */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `receipts` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`photoPath` TEXT, `store` TEXT NOT NULL, `purchasedAt` INTEGER, " +
+                        "`total` TEXT, `currency` TEXT NOT NULL, `note` TEXT NOT NULL, " +
+                        "`isRecognized` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_receipts_createdAt` ON `receipts` (`createdAt`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_receipts_store` ON `receipts` (`store`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `receipt_items` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`receiptId` INTEGER NOT NULL, `productId` INTEGER, `name` TEXT NOT NULL, " +
+                        "`quantity` TEXT NOT NULL, `unit` TEXT NOT NULL, " +
+                        "`packQuantity` TEXT NOT NULL, `packUnit` TEXT NOT NULL, " +
+                        "`price` TEXT NOT NULL, `isNewProduct` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`receiptId`) REFERENCES `receipts`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`productId`) REFERENCES `products`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE SET NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_receipt_items_receiptId` ON `receipt_items` (`receiptId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_receipt_items_productId` ON `receipt_items` (`productId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_receipt_items_name` ON `receipt_items` (`name`)"
+                )
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
     }
 }

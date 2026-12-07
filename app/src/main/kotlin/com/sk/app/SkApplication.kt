@@ -30,6 +30,17 @@ class AppContainer(context: Context) {
     val shopping = ShoppingRepository(database)
     val cooking = CookingRepository(database)
     val catalogs = CatalogRepository(database)
+    val receipts = com.sk.app.data.repo.ReceiptRepository(database)
+
+    /**
+     * Раздел «Чеки»: фото чека, распознавание через ChatGPT и запись цен.
+     *
+     * Планировщик решает, что произойдёт с каждой позицией чека, а импортёр
+     * записывает это в базу: создаёт недостающие продукты и обновляет цены.
+     */
+    val receiptPlanner = com.sk.app.data.receipts.ReceiptPlanner(products)
+    val receiptImporter = com.sk.app.data.receipts.ReceiptImporter(products)
+    val receiptPrompts = com.sk.app.data.receipts.ReceiptPromptBuilder(receipts, products)
     val catalogTransfer = com.sk.app.data.catalog.CatalogTransfer(
         db = database,
         catalogs = catalogs,

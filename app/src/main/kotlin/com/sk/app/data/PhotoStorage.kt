@@ -36,6 +36,17 @@ class PhotoStorage(context: Context) {
         null
     }
 
+    /** Сохранение фотографии чека: имя файла строится из идентификатора чека. */
+    fun saveReceiptImage(uri: Uri, receiptKey: Long): String? = try {
+        val target = File(dir, "receipt_${receiptKey}_${System.currentTimeMillis()}.jpg")
+        appContext.contentResolver.openInputStream(uri)?.use { input ->
+            target.outputStream().use { output -> input.copyTo(output) }
+        }
+        target.absolutePath
+    } catch (e: Exception) {
+        null
+    }
+
     fun delete(path: String?) {
         if (path.isNullOrBlank()) return
         val file = File(path)

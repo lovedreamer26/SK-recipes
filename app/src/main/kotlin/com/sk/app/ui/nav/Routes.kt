@@ -1,6 +1,7 @@
 package com.sk.app.ui.nav
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ReceiptLong
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Kitchen
 import androidx.compose.material.icons.filled.Settings
@@ -27,6 +28,9 @@ object Routes {
     const val PRODUCT_EDITOR = "product_editor?productId={productId}"
     const val SHOPPING = "shopping"
     const val SHOPPING_DETAIL = "shopping/{listId}"
+    const val RECEIPTS = "receipts"
+    const val RECEIPT_DETAIL = "receipt/{receiptId}"
+    const val RECEIPT_PASTE = "receipt_paste/{receiptId}"
     const val SHARE_IMPORT = "share_import"
     const val SETTINGS = "settings"
     const val COOKING = "cooking/{recipeId}"
@@ -40,6 +44,8 @@ object Routes {
         "recipe_editor?recipeId=${id ?: -1L}&draft=$draft&catalogId=${catalogId.orEmpty()}"
     fun productEditor(id: Long? = null) = "product_editor?productId=${id ?: -1L}"
     fun shoppingDetail(id: Long) = "shopping/$id"
+    fun receiptDetail(id: Long) = "receipt/$id"
+    fun receiptPaste(id: Long) = "receipt_paste/$id"
     fun cooking(id: Long) = "cooking/$id"
 }
 
@@ -52,5 +58,6 @@ enum class TopLevelDestination(
     PRODUCTS(Routes.PRODUCTS, "Продукты", Icons.Filled.Storefront),
     CREATE(Routes.CREATE, "Создать", Icons.Filled.Add),
     SHOPPING(Routes.SHOPPING, "Покупки", Icons.Filled.ShoppingCart),
+    RECEIPTS(Routes.RECEIPTS, "Чеки", Icons.AutoMirrored.Filled.ReceiptLong),
     SETTINGS(Routes.SETTINGS, "Настройки", Icons.Filled.Settings)
 }

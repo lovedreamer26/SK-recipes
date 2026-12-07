@@ -121,6 +121,13 @@ class ProductRepository(private val db: SkDatabase) {
     suspend fun insertCategory(name: String, isCustom: Boolean = true): Long =
         dao.insertProductCategory(ProductCategoryEntity(name = name.trim(), isCustom = isCustom))
 
+    /** Категория по названию без учёта регистра — для чека и импорта. */
+    suspend fun findCategoryByName(name: String): Long? {
+        val needle = name.trim().lowercase()
+        if (needle.isEmpty()) return null
+        return dao.productCategories().firstOrNull { it.name.trim().lowercase() == needle }?.id
+    }
+
     suspend fun updateCategory(category: ProductCategoryEntity) = dao.updateProductCategory(category)
 
     suspend fun deleteCategory(id: Long) = dao.deleteProductCategory(id)

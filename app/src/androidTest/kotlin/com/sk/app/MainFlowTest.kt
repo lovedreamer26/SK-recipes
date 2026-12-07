@@ -51,8 +51,8 @@ class MainFlowTest {
     }
 
     @Test
-    fun нижняяПанельСодержитПятьРазделов() {
-        listOf("Рецепты", "Продукты", "Создать", "Покупки", "Настройки").forEach { label ->
+    fun нижняяПанельСодержитШестьРазделов() {
+        listOf("Рецепты", "Продукты", "Создать", "Покупки", "Чеки", "Настройки").forEach { label ->
             composeRule.onNode(navItem(label)).assertExists()
         }
     }
@@ -106,6 +106,12 @@ class MainFlowTest {
         openSection("Продукты")
         composeRule.onAllNodesWithText("Поиск продукта").onFirst().assertExists()
         composeRule.onAllNodesWithText("Все").onFirst().assertExists()
+    }
+
+    @Test
+    fun открываетсяРазделЧеков() {
+        openSection("Чеки")
+        composeRule.onAllNodesWithText("Загрузить фото чека").onFirst().assertExists()
     }
 }
 

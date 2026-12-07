@@ -58,7 +58,8 @@ class CatalogMigrationTest {
 
     private fun openMigrated(): SkDatabase {
         val db = Room.databaseBuilder(context, SkDatabase::class.java, TEST_DB)
-            .addMigrations(SkDatabase.MIGRATION_1_2)
+            // Схема сейчас версии 3, поэтому нужна вся цепочка переходов.
+            .addMigrations(SkDatabase.MIGRATION_1_2, SkDatabase.MIGRATION_2_3)
             .build()
         // Открытие базы выполняет переход.
         db.openHelper.writableDatabase
@@ -99,7 +100,7 @@ class CatalogMigrationTest {
         db.close()
 
         val opened = Room.databaseBuilder(context, SkDatabase::class.java, TEST_DB_EMPTY)
-            .addMigrations(SkDatabase.MIGRATION_1_2)
+            .addMigrations(SkDatabase.MIGRATION_1_2, SkDatabase.MIGRATION_2_3)
             .build()
         opened.openHelper.writableDatabase
 

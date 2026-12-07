@@ -45,6 +45,9 @@ import com.sk.app.ui.products.ProductEditorScreen
 import com.sk.app.ui.products.ProductsScreen
 import com.sk.app.ui.recipes.RecipeDetailScreen
 import com.sk.app.ui.recipes.RecipeEditorScreen
+import com.sk.app.ui.receipts.ReceiptDetailScreen
+import com.sk.app.ui.receipts.ReceiptPasteScreen
+import com.sk.app.ui.receipts.ReceiptsScreen
 import com.sk.app.ui.settings.SettingsScreen
 import com.sk.app.ui.share.ShareImportScreen
 import com.sk.app.ui.shopping.ShoppingListScreen
@@ -346,6 +349,40 @@ fun SkApp() {
                     onOpenList = { navController.navigate(Routes.shoppingDetail(it)) },
                     onCreateList = { },
                     onImportShared = { navController.navigate(Routes.SHARE_IMPORT) }
+                )
+            }
+
+            composable(Routes.RECEIPTS) {
+                ReceiptsScreen(
+                    onOpenReceipt = { navController.navigate(Routes.receiptDetail(it)) }
+                )
+            }
+
+            composable(
+                route = Routes.RECEIPT_DETAIL,
+                arguments = listOf(navArgument("receiptId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("receiptId") ?: 0L
+                ReceiptDetailScreen(
+                    receiptId = id,
+                    onBack = { navController.popBackStack() },
+                    onPasteResponse = { navController.navigate(Routes.receiptPaste(id)) }
+                )
+            }
+
+            composable(
+                route = Routes.RECEIPT_PASTE,
+                arguments = listOf(navArgument("receiptId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("receiptId") ?: 0L
+                ReceiptPasteScreen(
+                    receiptId = id,
+                    onBack = { navController.popBackStack() },
+                    onImported = {
+                        navController.navigate(Routes.receiptDetail(id)) {
+                            popUpTo(Routes.RECEIPT_PASTE) { inclusive = true }
+                        }
+                    }
                 )
             }
 
