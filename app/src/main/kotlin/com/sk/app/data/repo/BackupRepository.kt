@@ -25,6 +25,12 @@ import com.sk.app.data.backup.BackupMediaTitle
 import com.sk.app.data.backup.BackupPayload
 import com.sk.app.data.backup.BackupProduct
 import com.sk.app.data.backup.BackupProductCategory
+import com.sk.app.data.backup.BackupPurchaseCatalog
+import com.sk.app.data.backup.BackupPurchaseComparison
+import com.sk.app.data.backup.BackupPurchaseGoal
+import com.sk.app.data.backup.BackupPurchaseHistory
+import com.sk.app.data.backup.BackupPurchaseItem
+import com.sk.app.data.backup.BackupPurchasePriceRecord
 import com.sk.app.data.backup.BackupRecipe
 import com.sk.app.data.backup.BackupSettings
 import com.sk.app.data.backup.BackupShoppingItem
@@ -238,6 +244,109 @@ class BackupRepository(
             )
         }
 
+        // Раздел «Покупки»: каталоги, карточки, цели, сравнения и история.
+        val purchaseDao = db.purchaseDao()
+        val purchaseCatalogEntities = purchaseDao.catalogs()
+        val purchaseCatalogTitles = purchaseCatalogEntities.associate { it.id to it.title }
+        val purchaseCatalogs = purchaseCatalogEntities.map { catalog ->
+            BackupPurchaseCatalog(
+                title = catalog.title,
+                iconKey = catalog.iconKey,
+                colorArgb = catalog.colorArgb,
+                position = catalog.position,
+                isBuiltIn = catalog.isBuiltIn
+            )
+        }
+
+        val purchaseItemEntities = purchaseDao.items()
+        val purchaseItemTitles = purchaseItemEntities.associate { it.id to it.title }
+        val purchaseItems = purchaseItemEntities.map { item ->
+            BackupPurchaseItem(
+                title = item.title,
+                shopName = item.shopName,
+                marketplace = item.marketplace,
+                url = item.url,
+                normalizedUrl = item.normalizedUrl,
+                sku = item.sku,
+                price = item.priceAmount?.toPlainString(),
+                priceCurrency = item.priceCurrency,
+                discountPrice = item.discountAmount?.toPlainString(),
+                cardPrice = item.cardAmount?.toPlainString(),
+                mainPhotoFile = item.mainPhotoPath?.let { path -> File(path).name },
+                extraPhotoFiles = item.extraPhotoPaths.map { path -> File(path).name },
+                description = item.description,
+                characteristics = item.characteristics,
+                category = item.category,
+                manufacturer = item.manufacturer,
+                sellerName = item.sellerName,
+                rating = item.rating,
+                reviewCount = item.reviewCount,
+                catalogTitle = item.catalogId?.let { id -> purchaseCatalogTitles[id] },
+                status = item.status,
+                priority = item.priority,
+                plannedDate = item.plannedDate,
+                plannedBudget = item.plannedBudget?.toPlainString(),
+                desiredPrice = item.desiredPrice?.toPlainString(),
+                quantity = item.quantity,
+                comment = item.comment,
+                isFavorite = item.isFavorite,
+                pros = item.pros,
+                cons = item.cons,
+                recommendationReason = item.recommendationReason,
+                source = item.source,
+                addedAt = item.addedAt,
+                importedAt = item.importedAt,
+                lastFetchedAt = item.lastFetchedAt,
+                priceRecords = purchaseDao.priceRecords(item.id).map { record ->
+                    BackupPurchasePriceRecord(
+                        amount = record.amount?.toPlainString(),
+                        currency = record.currency,
+                        recordedAt = record.recordedAt,
+                        kind = record.kind
+                    )
+                }
+            )
+        }
+
+        val purchaseGoalEntities = purchaseDao.goals()
+        val purchaseGoalTitles = purchaseGoalEntities.associate { it.id to it.title }
+        val purchaseGoals = purchaseGoalEntities.map { goal ->
+            BackupPurchaseGoal(
+                title = goal.title,
+                budget = goal.budget?.toPlainString(),
+                currency = goal.currency,
+                note = goal.note,
+                createdAt = goal.createdAt,
+                closedAt = goal.closedAt,
+                winnerItemTitle = goal.winnerItemId?.let { id -> purchaseItemTitles[id] }
+            )
+        }
+
+        val purchaseComparisonItems = purchaseDao.comparisonItems()
+        val purchaseComparisons = purchaseDao.comparisons().map { comparison ->
+            BackupPurchaseComparison(
+                title = comparison.title,
+                goalTitle = comparison.goalId?.let { id -> purchaseGoalTitles[id] },
+                winnerItemTitle = comparison.winnerItemId?.let { id -> purchaseItemTitles[id] },
+                createdAt = comparison.createdAt,
+                itemTitles = purchaseComparisonItems
+                    .filter { it.comparisonId == comparison.id }
+                    .mapNotNull { link -> purchaseItemTitles[link.itemId] }
+            )
+        }
+
+        val purchaseHistory = purchaseDao.history().map { record ->
+            BackupPurchaseHistory(
+                title = record.title,
+                shopName = record.shopName,
+                actualPrice = record.actualAmount?.toPlainString(),
+                currency = record.currency,
+                quantity = record.quantity,
+                purchasedAt = record.purchasedAt,
+                comment = record.comment
+            )
+        }
+
         return BackupPayload(
             categories = categories,
             productCategories = productCategories,
@@ -246,6 +355,11 @@ class BackupRepository(
             catalogs = backupCatalogs,
             shoppingLists = shoppingLists,
             mediaTitles = mediaTitles,
+            purchaseCatalogs = purchaseCatalogs,
+            purchaseItems = purchaseItems,
+            purchaseGoals = purchaseGoals,
+            purchaseComparisons = purchaseComparisons,
+            purchaseHistory = purchaseHistory,
             settings = settings
         )
     }
@@ -268,7 +382,9 @@ class BackupRepository(
             quickAddLargeSeconds = settings.quickAddLargeSeconds,
             mediaViewMode = settings.mediaViewMode.name,
             mediaSort = settings.mediaSort.name,
-            mediaSortAscending = settings.mediaSortAscending
+            mediaSortAscending = settings.mediaSortAscending,
+            purchaseViewMode = settings.purchaseViewMode.name,
+            purchaseCurrency = settings.purchaseCurrency
         )
     }
 
@@ -286,7 +402,12 @@ class BackupRepository(
                 "recipe_categories" to payload.categories.size,
                 "catalogs" to payload.catalogs.size,
                 "shopping_lists" to payload.shoppingLists.size,
-                "media_titles" to payload.mediaTitles.size
+                "media_titles" to payload.mediaTitles.size,
+                "purchase_items" to payload.purchaseItems.size,
+                "purchase_catalogs" to payload.purchaseCatalogs.size,
+                "purchase_goals" to payload.purchaseGoals.size,
+                "purchase_comparisons" to payload.purchaseComparisons.size,
+                "purchase_history" to payload.purchaseHistory.size
             ),
             files = listOf(MANIFEST_NAME, PAYLOAD_NAME)
         )
@@ -335,6 +456,19 @@ class BackupRepository(
                     }
                 }
             }
+
+            // Фотографии товаров раздела «Покупки».
+            payload.purchaseItems.forEach { item ->
+                val names = listOfNotNull(item.mainPhotoFile) + item.extraPhotoFiles
+                names.distinct().forEach { name ->
+                    val source = File(photoStorage.photoDirectory(), name)
+                    if (source.exists()) {
+                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
+                        source.inputStream().use { it.copyTo(zip) }
+                        zip.closeEntry()
+                    }
+                }
+            }
         }
         BackupResult.Success("Резервная копия создана: ${file.name}", file)
     } catch (e: Exception) {
@@ -361,7 +495,7 @@ class BackupRepository(
             is ArchiveRead.Ok -> BackupResult.Success(
                 "Архив корректен: рецептов ${parsed.payload.recipes.size}, продуктов ${parsed.payload.products.size}, " +
                     "каталогов ${parsed.payload.catalogs.size}, списков ${parsed.payload.shoppingLists.size}, " +
-                    "произведений ${parsed.payload.mediaTitles.size}"
+                    "произведений ${parsed.payload.mediaTitles.size}, товаров ${parsed.payload.purchaseItems.size}"
             )
         }
     }
@@ -658,6 +792,142 @@ class BackupRepository(
                     )
                 }
 
+                // Раздел «Покупки»: каталоги, карточки, цели, сравнения, история.
+                val purchaseDao = db.purchaseDao()
+                purchaseDao.clearComparisonItems()
+                purchaseDao.clearComparisons()
+                purchaseDao.clearGoals()
+                purchaseDao.clearHistory()
+                purchaseDao.clearPriceRecords()
+                purchaseDao.clearItems()
+                purchaseDao.clearCatalogs()
+
+                val purchaseCatalogIds = mutableMapOf<String, Long>()
+                ok.payload.purchaseCatalogs.forEach { catalog ->
+                    val id = purchaseDao.insertCatalog(
+                        com.sk.app.data.db.entity.PurchaseCatalogEntity(
+                            title = catalog.title,
+                            iconKey = catalog.iconKey,
+                            colorArgb = catalog.colorArgb,
+                            position = catalog.position,
+                            isBuiltIn = catalog.isBuiltIn,
+                            createdAt = System.currentTimeMillis()
+                        )
+                    )
+                    purchaseCatalogIds[catalog.title] = id
+                }
+
+                val purchaseItemIds = mutableMapOf<String, Long>()
+                ok.payload.purchaseItems.forEach { item ->
+                    val id = purchaseDao.insertItem(
+                        com.sk.app.data.db.entity.PurchaseItemEntity(
+                            title = item.title,
+                            shopName = item.shopName,
+                            marketplace = item.marketplace,
+                            url = item.url,
+                            normalizedUrl = item.normalizedUrl,
+                            sku = item.sku,
+                            priceAmount = item.price?.toBigDecimalOrNull(),
+                            priceCurrency = item.priceCurrency,
+                            discountAmount = item.discountPrice?.toBigDecimalOrNull(),
+                            cardAmount = item.cardPrice?.toBigDecimalOrNull(),
+                            mainPhotoPath = item.mainPhotoFile?.let { name ->
+                                photoStorage.restorePhoto(name, ok.photos[name])
+                            },
+                            extraPhotoPaths = item.extraPhotoFiles.mapNotNull { name ->
+                                photoStorage.restorePhoto(name, ok.photos[name])
+                            },
+                            description = item.description,
+                            characteristics = item.characteristics,
+                            category = item.category,
+                            manufacturer = item.manufacturer,
+                            sellerName = item.sellerName,
+                            rating = item.rating,
+                            reviewCount = item.reviewCount,
+                            importedAt = item.importedAt,
+                            lastFetchedAt = item.lastFetchedAt,
+                            catalogId = item.catalogTitle?.let { title -> purchaseCatalogIds[title] },
+                            status = item.status,
+                            priority = item.priority,
+                            plannedDate = item.plannedDate,
+                            plannedBudget = item.plannedBudget?.toBigDecimalOrNull(),
+                            desiredPrice = item.desiredPrice?.toBigDecimalOrNull(),
+                            quantity = item.quantity,
+                            comment = item.comment,
+                            addedAt = item.addedAt,
+                            isFavorite = item.isFavorite,
+                            pros = item.pros,
+                            cons = item.cons,
+                            recommendationReason = item.recommendationReason,
+                            source = item.source
+                        )
+                    )
+                    purchaseItemIds[item.title] = id
+                    item.priceRecords.forEach { record ->
+                        purchaseDao.insertPriceRecord(
+                            com.sk.app.data.db.entity.PurchasePriceRecordEntity(
+                                itemId = id,
+                                amount = record.amount?.toBigDecimalOrNull(),
+                                currency = record.currency,
+                                recordedAt = record.recordedAt,
+                                kind = record.kind
+                            )
+                        )
+                    }
+                }
+
+                val purchaseGoalIds = mutableMapOf<String, Long>()
+                ok.payload.purchaseGoals.forEach { goal ->
+                    val id = purchaseDao.insertGoal(
+                        com.sk.app.data.db.entity.PurchaseGoalEntity(
+                            title = goal.title,
+                            budget = goal.budget?.toBigDecimalOrNull(),
+                            currency = goal.currency,
+                            note = goal.note,
+                            createdAt = goal.createdAt,
+                            closedAt = goal.closedAt,
+                            winnerItemId = goal.winnerItemTitle?.let { title -> purchaseItemIds[title] }
+                        )
+                    )
+                    purchaseGoalIds[goal.title] = id
+                }
+
+                ok.payload.purchaseComparisons.forEach { comparison ->
+                    val id = purchaseDao.insertComparison(
+                        com.sk.app.data.db.entity.PurchaseComparisonEntity(
+                            title = comparison.title,
+                            goalId = comparison.goalTitle?.let { title -> purchaseGoalIds[title] },
+                            winnerItemId = comparison.winnerItemTitle?.let { title -> purchaseItemIds[title] },
+                            createdAt = comparison.createdAt
+                        )
+                    )
+                    comparison.itemTitles.forEach { title ->
+                        purchaseItemIds[title]?.let { itemId ->
+                            purchaseDao.insertComparisonItem(
+                                com.sk.app.data.db.entity.PurchaseComparisonItemEntity(
+                                    comparisonId = id,
+                                    itemId = itemId
+                                )
+                            )
+                        }
+                    }
+                }
+
+                ok.payload.purchaseHistory.forEach { record ->
+                    purchaseDao.insertHistory(
+                        com.sk.app.data.db.entity.PurchaseHistoryEntity(
+                            itemId = null,
+                            title = record.title,
+                            shopName = record.shopName,
+                            actualAmount = record.actualPrice?.toBigDecimalOrNull(),
+                            currency = record.currency,
+                            quantity = record.quantity,
+                            purchasedAt = record.purchasedAt,
+                            comment = record.comment
+                        )
+                    )
+                }
+
                 // Настройки
                 val settings = ok.payload.settings
                 com.sk.app.data.settings.SettingsRepository(context).restore(
@@ -681,7 +951,11 @@ class BackupRepository(
                         mediaSort = runCatching {
                             com.sk.app.domain.MediaSort.valueOf(settings.mediaSort)
                         }.getOrDefault(com.sk.app.domain.MediaSort.NAME),
-                        mediaSortAscending = settings.mediaSortAscending
+                        mediaSortAscending = settings.mediaSortAscending,
+                        purchaseViewMode = runCatching {
+                            com.sk.app.data.settings.PurchaseViewMode.valueOf(settings.purchaseViewMode)
+                        }.getOrDefault(com.sk.app.data.settings.PurchaseViewMode.CARDS),
+                        purchaseCurrency = settings.purchaseCurrency
                     )
                 )
             }

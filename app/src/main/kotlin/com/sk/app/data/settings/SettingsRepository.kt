@@ -32,6 +32,9 @@ enum class RecipeSort(val title: String) {
 /** Режим показа коллекции «Что посмотреть?»: сетка карточек или список. */
 enum class MediaViewMode { GRID, LIST }
 
+/** Режим показа списка покупок: карточки или компактный список. */
+enum class PurchaseViewMode { CARDS, LIST }
+
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val recipeViewMode: RecipeViewMode = RecipeViewMode.CARDS,
@@ -43,6 +46,10 @@ data class AppSettings(
     /** Сортировка коллекции «Что посмотреть?». */
     val mediaSort: com.sk.app.domain.MediaSort = com.sk.app.domain.MediaSort.NAME,
     val mediaSortAscending: Boolean = true,
+    /** Режим показа списка покупок. */
+    val purchaseViewMode: PurchaseViewMode = PurchaseViewMode.CARDS,
+    /** Валюта по умолчанию для новых карточек покупок. */
+    val purchaseCurrency: String = "RUB",
     val currency: String = "RUB",
     val customCurrency: String = "",
     val keepScreenOn: Boolean = true,
@@ -81,6 +88,10 @@ class SettingsRepository(context: Context) {
                 com.sk.app.domain.MediaSort.valueOf(prefs[KEY_MEDIA_SORT] ?: com.sk.app.domain.MediaSort.NAME.name)
             }.getOrDefault(com.sk.app.domain.MediaSort.NAME),
             mediaSortAscending = prefs[KEY_MEDIA_SORT_ASC] ?: true,
+            purchaseViewMode = runCatching {
+                PurchaseViewMode.valueOf(prefs[KEY_PURCHASE_VIEW] ?: PurchaseViewMode.CARDS.name)
+            }.getOrDefault(PurchaseViewMode.CARDS),
+            purchaseCurrency = prefs[KEY_PURCHASE_CURRENCY] ?: "RUB",
             currency = prefs[KEY_CURRENCY] ?: "RUB",
             customCurrency = prefs[KEY_CUSTOM_CURRENCY] ?: "",
             keepScreenOn = prefs[KEY_KEEP_SCREEN] ?: true,
@@ -111,6 +122,11 @@ class SettingsRepository(context: Context) {
         it[KEY_MEDIA_SORT] = field.name
         it[KEY_MEDIA_SORT_ASC] = ascending
     }
+
+    suspend fun setPurchaseViewMode(mode: PurchaseViewMode) =
+        store.edit { it[KEY_PURCHASE_VIEW] = mode.name }
+
+    suspend fun setPurchaseCurrency(code: String) = store.edit { it[KEY_PURCHASE_CURRENCY] = code }
 
     suspend fun setCurrency(code: String) = store.edit { it[KEY_CURRENCY] = code }
 
@@ -144,6 +160,8 @@ class SettingsRepository(context: Context) {
             prefs[KEY_MEDIA_VIEW] = settings.mediaViewMode.name
             prefs[KEY_MEDIA_SORT] = settings.mediaSort.name
             prefs[KEY_MEDIA_SORT_ASC] = settings.mediaSortAscending
+            prefs[KEY_PURCHASE_VIEW] = settings.purchaseViewMode.name
+            prefs[KEY_PURCHASE_CURRENCY] = settings.purchaseCurrency
             prefs[KEY_CURRENCY] = settings.currency
             prefs[KEY_CUSTOM_CURRENCY] = settings.customCurrency
             prefs[KEY_KEEP_SCREEN] = settings.keepScreenOn
@@ -165,6 +183,8 @@ class SettingsRepository(context: Context) {
         val KEY_MEDIA_VIEW = stringPreferencesKey("media_view_mode")
         val KEY_MEDIA_SORT = stringPreferencesKey("media_sort_field")
         val KEY_MEDIA_SORT_ASC = booleanPreferencesKey("media_sort_ascending")
+        val KEY_PURCHASE_VIEW = stringPreferencesKey("purchase_view_mode")
+        val KEY_PURCHASE_CURRENCY = stringPreferencesKey("purchase_currency")
         val KEY_CURRENCY = stringPreferencesKey("currency")
         val KEY_CUSTOM_CURRENCY = stringPreferencesKey("custom_currency")
         val KEY_KEEP_SCREEN = booleanPreferencesKey("keep_screen_on")

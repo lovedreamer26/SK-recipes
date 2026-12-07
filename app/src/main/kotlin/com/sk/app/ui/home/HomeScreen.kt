@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.Kitchen
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -56,6 +57,7 @@ object SectionAccents {
     val Kitchen = Color(0xFFE07B39)
     val Finance = Color(0xFF2E9E6B)
     val Leisure = Color(0xFF7A5AF8)
+    val Purchases = Color(0xFF00897B)
 }
 
 /**
@@ -179,13 +181,20 @@ private fun SectionCard(section: AppSection, onClick: () -> Unit) {
 }
 
 /** Разделы приложения. */
-fun defaultSections(kitchenRoute: String, leisureRoute: String): List<AppSection> = listOf(
+fun defaultSections(kitchenRoute: String, leisureRoute: String, purchasesRoute: String): List<AppSection> = listOf(
     AppSection(
         route = kitchenRoute,
         title = "Кухня",
         description = "Рецепты, каталоги, продукты, цены, списки покупок, таймеры и чеки",
         icon = Icons.Filled.Kitchen,
         accent = SectionAccents.Kitchen
+    ),
+    AppSection(
+        route = purchasesRoute,
+        title = "Покупки",
+        description = "Планирование покупок, импорт товаров по ссылке, сравнение и история цен",
+        icon = Icons.Filled.ShoppingCart,
+        accent = SectionAccents.Purchases
     ),
     AppSection(
         route = null,

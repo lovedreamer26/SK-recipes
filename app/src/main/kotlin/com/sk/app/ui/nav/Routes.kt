@@ -68,6 +68,24 @@ object Routes {
     const val MEDIA_EXPORT = "leisure/media_export"
     const val MEDIA_RANDOM = "leisure/media_random"
 
+    // --------------------------------------------------------------- покупки
+
+    /** Раздел «Покупки»: вход и его инструменты. */
+    const val PURCHASES = "purchases"
+
+    /** Список товаров покупок; каталог задаётся аргументом. */
+    const val PURCHASE_ITEMS = "purchases/items?catalogId={catalogId}"
+
+    /** Служебное значение: показать все товары раздела. */
+    const val ALL_PURCHASES = -2L
+    const val PURCHASE_DETAIL = "purchases/item/{itemId}"
+    const val PURCHASE_EDITOR = "purchases/editor?itemId={itemId}"
+    const val PURCHASE_CATALOGS = "purchases/catalogs"
+    const val PURCHASE_IMPORT = "purchases/import"
+    const val PURCHASE_COMPARE = "purchases/compare"
+    const val PURCHASE_CHATGPT = "purchases/chatgpt"
+    const val PURCHASE_HISTORY = "purchases/history"
+
     fun catalogDetail(id: String) = "catalog/$id"
     fun builtInCatalog(id: String) = "built_in_catalog/$id"
     fun catalogEditor(id: String? = null) = "catalog_editor?catalogId=${id ?: ""}"
@@ -82,6 +100,15 @@ object Routes {
     fun cooking(id: Long) = "cooking/$id"
     fun mediaDetail(id: Long) = "leisure/media/$id"
     fun mediaEditor(id: Long? = null) = "leisure/media_editor?titleId=${id ?: -1L}"
+
+    /** Список товаров покупок; `null` — все товары раздела. */
+    fun purchaseItems(catalogId: Long? = null) = "purchases/items?catalogId=${catalogId ?: ALL_PURCHASES}"
+
+    /** Карточка товара. */
+    fun purchaseDetail(id: Long) = "purchases/item/$id"
+
+    /** Создание или правка карточки. */
+    fun purchaseEditor(id: Long? = null) = "purchases/editor?itemId=${id ?: -1L}"
 }
 
 /**

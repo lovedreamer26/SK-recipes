@@ -11,6 +11,7 @@ import com.sk.app.data.db.dao.CatalogDao
 import com.sk.app.data.db.dao.CookingDao
 import com.sk.app.data.db.dao.MediaDao
 import com.sk.app.data.db.dao.ProductDao
+import com.sk.app.data.db.dao.PurchaseDao
 import com.sk.app.data.db.dao.ReceiptDao
 import com.sk.app.data.db.dao.RecipeDao
 import com.sk.app.data.db.dao.ShoppingDao
@@ -21,6 +22,13 @@ import com.sk.app.data.db.entity.MediaTitleEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
 import com.sk.app.data.db.entity.ProductEntity
+import com.sk.app.data.db.entity.PurchaseCatalogEntity
+import com.sk.app.data.db.entity.PurchaseComparisonEntity
+import com.sk.app.data.db.entity.PurchaseComparisonItemEntity
+import com.sk.app.data.db.entity.PurchaseGoalEntity
+import com.sk.app.data.db.entity.PurchaseHistoryEntity
+import com.sk.app.data.db.entity.PurchaseItemEntity
+import com.sk.app.data.db.entity.PurchasePriceRecordEntity
 import com.sk.app.data.db.entity.ReceiptEntity
 import com.sk.app.data.db.entity.ReceiptItemEntity
 import com.sk.app.data.db.entity.RecipeCatalogEntity
@@ -58,9 +66,16 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         RecipeExternalIdEntity::class,
         ReceiptEntity::class,
         ReceiptItemEntity::class,
-        MediaTitleEntity::class
+        MediaTitleEntity::class,
+        PurchaseCatalogEntity::class,
+        PurchaseItemEntity::class,
+        PurchasePriceRecordEntity::class,
+        PurchaseHistoryEntity::class,
+        PurchaseGoalEntity::class,
+        PurchaseComparisonEntity::class,
+        PurchaseComparisonItemEntity::class
     ],
-    version = 5,
+    version = 6,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -73,6 +88,7 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun catalogDao(): CatalogDao
     abstract fun receiptDao(): ReceiptDao
     abstract fun mediaDao(): MediaDao
+    abstract fun purchaseDao(): PurchaseDao
 
     companion object {
         private const val NAME = "sk.db"
@@ -306,9 +322,100 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к разделу «Покупки».
+         *
+         * Переход неразрушающий: прежние таблицы кухни, чеков и досуга не
+         * трогаются, добавляются только таблицы покупок.
+         */
+        val MIGRATION_5_6 = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_catalogs` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, " +
+                        "`iconKey` TEXT NOT NULL, `colorArgb` INTEGER NOT NULL, " +
+                        "`position` INTEGER NOT NULL, `isBuiltIn` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_purchase_catalogs_position` ON `purchase_catalogs` (`position`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_items` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, " +
+                        "`shopName` TEXT NOT NULL, `marketplace` TEXT NOT NULL, " +
+                        "`url` TEXT NOT NULL, `normalizedUrl` TEXT NOT NULL, `sku` TEXT, " +
+                        "`priceAmount` TEXT, `priceCurrency` TEXT NOT NULL, " +
+                        "`discountAmount` TEXT, `discountCurrency` TEXT NOT NULL, " +
+                        "`cardAmount` TEXT, `cardCurrency` TEXT NOT NULL, " +
+                        "`mainPhotoPath` TEXT, `extraPhotoPaths` TEXT NOT NULL, " +
+                        "`description` TEXT NOT NULL, `characteristics` TEXT NOT NULL, " +
+                        "`category` TEXT, `manufacturer` TEXT, `sellerName` TEXT, " +
+                        "`rating` REAL, `reviewCount` INTEGER, " +
+                        "`importedAt` INTEGER NOT NULL, `lastFetchedAt` INTEGER NOT NULL, " +
+                        "`catalogId` INTEGER, `status` TEXT NOT NULL, `priority` TEXT NOT NULL, " +
+                        "`plannedDate` INTEGER, `plannedBudget` TEXT, `desiredPrice` TEXT, " +
+                        "`quantity` INTEGER NOT NULL, `comment` TEXT NOT NULL, " +
+                        "`addedAt` INTEGER NOT NULL, `isFavorite` INTEGER NOT NULL, " +
+                        "`pros` TEXT NOT NULL, `cons` TEXT NOT NULL, " +
+                        "`recommendationReason` TEXT NOT NULL, `source` TEXT NOT NULL)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_items_catalogId` ON `purchase_items` (`catalogId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_items_status` ON `purchase_items` (`status`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_items_priority` ON `purchase_items` (`priority`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_items_shopName` ON `purchase_items` (`shopName`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_items_addedAt` ON `purchase_items` (`addedAt`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_items_normalizedUrl` ON `purchase_items` (`normalizedUrl`)")
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_price_records` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `itemId` INTEGER NOT NULL, " +
+                        "`amount` TEXT, `currency` TEXT NOT NULL, `recordedAt` INTEGER NOT NULL, " +
+                        "`kind` TEXT NOT NULL)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_price_records_itemId` ON `purchase_price_records` (`itemId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_price_records_recordedAt` ON `purchase_price_records` (`recordedAt`)")
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_history` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `itemId` INTEGER, " +
+                        "`title` TEXT NOT NULL, `shopName` TEXT NOT NULL, `actualAmount` TEXT, " +
+                        "`currency` TEXT NOT NULL, `quantity` INTEGER NOT NULL, " +
+                        "`purchasedAt` INTEGER NOT NULL, `comment` TEXT NOT NULL)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_history_purchasedAt` ON `purchase_history` (`purchasedAt`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_history_itemId` ON `purchase_history` (`itemId`)")
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_goals` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, " +
+                        "`budget` TEXT, `currency` TEXT NOT NULL, `note` TEXT NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `closedAt` INTEGER, `winnerItemId` INTEGER)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_goals_createdAt` ON `purchase_goals` (`createdAt`)")
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_comparisons` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, " +
+                        "`goalId` INTEGER, `winnerItemId` INTEGER, `createdAt` INTEGER NOT NULL)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_comparisons_goalId` ON `purchase_comparisons` (`goalId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_comparisons_createdAt` ON `purchase_comparisons` (`createdAt`)")
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `purchase_comparison_items` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `comparisonId` INTEGER NOT NULL, " +
+                        "`itemId` INTEGER NOT NULL, `pros` TEXT NOT NULL, `cons` TEXT NOT NULL)"
+                )
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_comparison_items_comparisonId` ON `purchase_comparison_items` (`comparisonId`)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_purchase_comparison_items_itemId` ON `purchase_comparison_items` (`itemId`)")
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
                 .build()
     }
 }

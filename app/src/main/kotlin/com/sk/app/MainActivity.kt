@@ -57,6 +57,15 @@ import com.sk.app.ui.nav.Routes
 import com.sk.app.ui.products.ProductDetailScreen
 import com.sk.app.ui.products.ProductEditorScreen
 import com.sk.app.ui.products.ProductsScreen
+import com.sk.app.ui.purchases.PurchaseCatalogsScreen
+import com.sk.app.ui.purchases.PurchaseChatGptScreen
+import com.sk.app.ui.purchases.PurchaseCompareScreen
+import com.sk.app.ui.purchases.PurchaseDetailScreen
+import com.sk.app.ui.purchases.PurchaseEditorScreen
+import com.sk.app.ui.purchases.PurchaseHistoryScreen
+import com.sk.app.ui.purchases.PurchaseImportScreen
+import com.sk.app.ui.purchases.PurchaseItemsScreen
+import com.sk.app.ui.purchases.PurchasesScreen
 import com.sk.app.ui.recipes.RecipeDetailScreen
 import com.sk.app.ui.recipes.RecipeEditorScreen
 import com.sk.app.ui.receipts.ReceiptDetailScreen
@@ -91,6 +100,10 @@ class MainActivity : ComponentActivity() {
      * Текст кладётся в сеанс обмена, а экран импорта подхватывает его
      * при открытии. Ничего не разбирается заранее: пользователь сам
      * решает, добавлять ли присланное.
+     *
+     * Если в тексте есть ссылка на товар маркетплейса, сообщение уходит в
+     * раздел «Покупки»: там такие ссылки импортируются. Остальные тексты
+     * попадают в общий импорт кухни.
      */
     override fun onNewIntent(intent: android.content.Intent) {
         super.onNewIntent(intent)
@@ -102,7 +115,13 @@ class MainActivity : ComponentActivity() {
         if (intent == null) return
         if (intent.action != android.content.Intent.ACTION_SEND) return
         val text = intent.getStringExtra(android.content.Intent.EXTRA_TEXT) ?: return
-        container.shareSession.setPendingText(text)
+        val url = com.sk.app.domain.PurchaseLink.extractUrl(text)
+        val marketplace = url?.let { com.sk.app.domain.PurchaseLink.detect(it) }
+        if (marketplace != null) {
+            container.purchaseShareSession.setPendingLink(text)
+        } else {
+            container.shareSession.setPendingText(text)
+        }
     }
 
     companion object {
@@ -129,6 +148,15 @@ fun SkApp() {
         container.shareSession.pending.collect { text ->
             if (!text.isNullOrBlank()) {
                 navController.navigate(Routes.SHARE_IMPORT)
+            }
+        }
+    }
+
+    // Ссылка на товар из меню «Поделиться»: открываем импорт раздела «Покупки».
+    LaunchedEffect(Unit) {
+        container.purchaseShareSession.pendingLink.collect { text ->
+            if (!text.isNullOrBlank()) {
+                navController.navigate(Routes.PURCHASE_IMPORT)
             }
         }
     }
@@ -175,11 +203,115 @@ fun SkApp() {
         ) {
             composable(Routes.HOME) {
                 HomeScreen(
-                    sections = defaultSections(Routes.KITCHEN_CATALOGS, Routes.LEISURE),
+                    sections = defaultSections(Routes.KITCHEN_CATALOGS, Routes.LEISURE, Routes.PURCHASES),
                     onOpenSection = { section ->
                         section.route?.let { navController.navigate(it) }
                     },
                     onOpenSettings = { navController.navigate(Routes.KITCHEN_SETTINGS) }
+                )
+            }
+
+            // --------------------------------------------------------- покупки
+
+            composable(Routes.PURCHASES) {
+                PurchasesScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenItems = { catalogId ->
+                        navController.navigate(Routes.purchaseItems(catalogId))
+                    },
+                    onOpenImport = { navController.navigate(Routes.PURCHASE_IMPORT) },
+                    onOpenCreate = { navController.navigate(Routes.purchaseEditor()) },
+                    onOpenCompare = { navController.navigate(Routes.PURCHASE_COMPARE) },
+                    onOpenChatGpt = { navController.navigate(Routes.PURCHASE_CHATGPT) },
+                    onOpenHistory = { navController.navigate(Routes.PURCHASE_HISTORY) },
+                    onOpenCatalogs = { navController.navigate(Routes.PURCHASE_CATALOGS) }
+                )
+            }
+
+            composable(
+                route = Routes.PURCHASE_ITEMS,
+                arguments = listOf(
+                    navArgument("catalogId") { type = NavType.LongType; defaultValue = Routes.ALL_PURCHASES }
+                )
+            ) { entry ->
+                val raw = entry.arguments?.getLong("catalogId") ?: Routes.ALL_PURCHASES
+                PurchaseItemsScreen(
+                    catalogId = when (raw) {
+                        Routes.ALL_PURCHASES -> null
+                        else -> raw
+                    },
+                    onBack = { navController.popBackStack() },
+                    onOpenItem = { navController.navigate(Routes.purchaseDetail(it)) },
+                    onAddByLink = { navController.navigate(Routes.PURCHASE_IMPORT) },
+                    onCreate = { navController.navigate(Routes.purchaseEditor()) }
+                )
+            }
+
+            composable(
+                route = Routes.PURCHASE_DETAIL,
+                arguments = listOf(navArgument("itemId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("itemId") ?: 0L
+                PurchaseDetailScreen(
+                    itemId = id,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(Routes.purchaseEditor(it)) },
+                    onAddToComparison = { navController.navigate(Routes.PURCHASE_COMPARE) }
+                )
+            }
+
+            composable(
+                route = Routes.PURCHASE_EDITOR,
+                arguments = listOf(
+                    navArgument("itemId") { type = NavType.LongType; defaultValue = -1L }
+                )
+            ) { entry ->
+                val id = entry.arguments?.getLong("itemId") ?: -1L
+                PurchaseEditorScreen(
+                    itemId = if (id > 0) id else null,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.PURCHASE_CATALOGS) {
+                PurchaseCatalogsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.PURCHASE_IMPORT) {
+                // Ссылка из меню «Поделиться» забирается один раз: повторное
+                // открытие экрана не должно импортировать её снова.
+                val shared = remember { container.purchaseShareSession.consumePendingLink() }
+                PurchaseImportScreen(
+                    initialLink = shared,
+                    onBack = { navController.popBackStack() },
+                    onImported = { itemId ->
+                        if (itemId != null && itemId > 0) {
+                            navController.navigate(Routes.purchaseDetail(itemId)) {
+                                popUpTo(Routes.PURCHASE_IMPORT) { inclusive = true }
+                            }
+                        } else {
+                            navController.popBackStack()
+                        }
+                    }
+                )
+            }
+
+            composable(Routes.PURCHASE_COMPARE) {
+                PurchaseCompareScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenItem = { navController.navigate(Routes.purchaseDetail(it)) }
+                )
+            }
+
+            composable(Routes.PURCHASE_CHATGPT) {
+                PurchaseChatGptScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.PURCHASE_HISTORY) {
+                PurchaseHistoryScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenItem = { navController.navigate(Routes.purchaseDetail(it)) }
                 )
             }
 

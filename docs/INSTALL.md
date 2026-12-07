@@ -1,4 +1,4 @@
-# Установка SK v1.4.0
+# Установка SK v1.5.0
 
 ## 1. Требования
 
@@ -17,28 +17,28 @@
 
 ### Вариант 0 — скачать с GitHub
 
-Релиз v1.4.0 опубликован в репозитории
+Релиз v1.5.0 опубликован в репозитории
 [lovedreamer26/SK-recipes](https://github.com/lovedreamer26/SK-recipes):
 
 - https://github.com/lovedreamer26/SK-recipes/releases/latest — страница релиза;
-- `SK-1.4.0-release.apk` — готовый подписанный APK (21 928 453 Б,
-  SHA-256 `36DD283E89F280BC57FBB94A5C0DF332797107267143968916F993B2EE6CAF8F`);
-- `SK-v1.4.0-source-and-release.zip` — исходный код и APK v1.4.0 одним архивом.
+- `SK-1.5.0-release.apk` — готовый подписанный APK (22 111 897 Б,
+  SHA-256 `C276B49F9E9F7006407639597C95C1588CCD14369F26701479C7DE7D35FDC337`);
+- `SK-v1.5.0-source-and-release.zip` — исходный код и APK v1.5.0 одним архивом.
 
-Готовый APK лежит и в самом репозитории: `dist/SK-1.4.0-release.apk`.
+Готовый APK лежит и в самом репозитории: `dist/SK-1.5.0-release.apk`.
 
 ### Вариант А — через adb (компьютер)
 
 ```bash
 adb devices                 # убедиться, что устройство видно
-adb install -r dist/SK-1.4.0-release.apk
+adb install -r dist/SK-1.5.0-release.apk
 ```
 
 `-r` — обновление поверх установленной версии с сохранением данных.
 
 ### Вариант Б — через файловый менеджер (телефон)
 
-1. Скопируйте `SK-1.4.0-release.apk` на устройство (USB, карта памяти, мессенджер).
+1. Скопируйте `SK-1.5.0-release.apk` на устройство (USB, карта памяти, мессенджер).
 2. Откройте файл в файловом менеджере.
 3. Android спросит: «Установка из неизвестных источников» — разрешите для того приложения,
    из которого открываете файл (обычно «Файлы» или «Диспетчер файлов»).
@@ -124,8 +124,8 @@ adb shell dumpsys package com.sk.app | head -20
 ## 9. Проверка подлинности сборки
 
 ```bash
-sha256sum dist/SK-1.4.0-release.apk
-apksigner verify --print-certs dist/SK-1.4.0-release.apk
+sha256sum dist/SK-1.5.0-release.apk
+apksigner verify --print-certs dist/SK-1.5.0-release.apk
 ```
 
 | Параметр | Значение |
@@ -134,10 +134,10 @@ apksigner verify --print-certs dist/SK-1.4.0-release.apk
 | Размер файла | 21 928 453 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
-| Идентификатор пакета | `com.sk.app`, versionName 1.4.0, versionCode 6 |
+| Идентификатор пакета | `com.sk.app`, versionName 1.5.0, versionCode 7 |
 | minSdk / targetSdk | 26 / 35 |
 
-Сертификат подписи единый для всех сборок v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.3.1 и v1.4.0: обновление
+Сертификат подписи единый для всех сборок v1.0.0, v1.1.0, v1.2.0, v1.3.0, v1.3.1, v1.4.0 и v1.5.0: обновление
 приложения поверх установленного не потребует удаления данных.
 
 В манифесте есть только одно сетевое разрешение — `INTERNET`. Оно используется

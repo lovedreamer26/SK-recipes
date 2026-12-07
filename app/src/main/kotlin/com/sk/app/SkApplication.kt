@@ -56,6 +56,33 @@ class AppContainer(context: Context) {
         products = products,
         photoStorage = photoStorage
     )
+    /**
+     * Раздел «Покупки»: планирование покупок и импорт товаров по ссылке.
+     *
+     * Данные полностью локальные: карточки, каталоги, цели, сравнения и
+     * история цен лежат в собственных таблицах, фотографии — в приватном
+     * каталоге приложения.
+     */
+    val purchases = com.sk.app.data.repo.PurchaseRepository(database.purchaseDao())
+
+    /**
+     * Движок импорта товаров.
+     *
+     * Полноценно поддержан Ozon: карточка читается браузерным движком,
+     * потому что обычный запрос к магазину возвращает проверочную страницу.
+     */
+    val imageDownloader = com.sk.app.data.import.ImageDownloader(photoStorage)
+
+    val importEngine = com.sk.app.data.import.ImportEngine(
+        registry = com.sk.app.data.import.MarketplaceRegistry(
+            com.sk.app.data.import.OzonAdapter(com.sk.app.data.import.OzonPageRenderer(appContext))
+        ),
+        duplicates = { purchases.duplicateCandidates() }
+    )
+
+    /** Ссылка, полученная из меню «Поделиться» для раздела «Покупки». */
+    val purchaseShareSession = com.sk.app.ui.purchases.PurchaseShareSession()
+
     val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage, catalogs)
 
     /**

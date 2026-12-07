@@ -61,7 +61,8 @@ class MediaMigrationTest {
                 SkDatabase.MIGRATION_1_2,
                 SkDatabase.MIGRATION_2_3,
                 SkDatabase.MIGRATION_3_4,
-                SkDatabase.MIGRATION_4_5
+                SkDatabase.MIGRATION_4_5,
+                SkDatabase.MIGRATION_5_6
             )
             .build()
         db.openHelper.writableDatabase

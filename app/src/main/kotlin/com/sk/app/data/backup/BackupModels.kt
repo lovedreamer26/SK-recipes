@@ -156,7 +156,11 @@ data class BackupSettings(
     val mediaViewMode: String = "GRID",
     /** Сортировка коллекции «Что посмотреть?». */
     val mediaSort: String = "NAME",
-    val mediaSortAscending: Boolean = true
+    val mediaSortAscending: Boolean = true,
+    /** Режим показа списка покупок. */
+    val purchaseViewMode: String = "CARDS",
+    /** Валюта по умолчанию для новых карточек покупок. */
+    val purchaseCurrency: String = "RUB"
 )
 
 /** Произведение коллекции «Что посмотреть?». */
@@ -182,6 +186,100 @@ data class BackupMediaTitle(
     val finishedAt: Long? = null
 )
 
+/** Каталог покупок. */
+@Serializable
+data class BackupPurchaseCatalog(
+    val title: String,
+    val iconKey: String = "shopping_bag",
+    val colorArgb: Long = 0,
+    val position: Int = 0,
+    val isBuiltIn: Boolean = false
+)
+
+/** Запись истории цены товара. */
+@Serializable
+data class BackupPurchasePriceRecord(
+    val amount: String? = null,
+    val currency: String = "RUB",
+    val recordedAt: Long = 0,
+    val kind: String = "normal"
+)
+
+/** Карточка товара раздела «Покупки». */
+@Serializable
+data class BackupPurchaseItem(
+    val title: String,
+    val shopName: String = "",
+    val marketplace: String = "ozon",
+    val url: String = "",
+    val normalizedUrl: String = "",
+    val sku: String? = null,
+    val price: String? = null,
+    val priceCurrency: String = "RUB",
+    val discountPrice: String? = null,
+    val cardPrice: String? = null,
+    val mainPhotoFile: String? = null,
+    val extraPhotoFiles: List<String> = emptyList(),
+    val description: String = "",
+    val characteristics: Map<String, String> = emptyMap(),
+    val category: String? = null,
+    val manufacturer: String? = null,
+    val sellerName: String? = null,
+    val rating: Double? = null,
+    val reviewCount: Int? = null,
+    val catalogTitle: String? = null,
+    val status: String = "planning",
+    val priority: String = "medium",
+    val plannedDate: Long? = null,
+    val plannedBudget: String? = null,
+    val desiredPrice: String? = null,
+    val quantity: Int = 1,
+    val comment: String = "",
+    val isFavorite: Boolean = false,
+    val pros: List<String> = emptyList(),
+    val cons: List<String> = emptyList(),
+    val recommendationReason: String = "",
+    val source: String = "manual",
+    val addedAt: Long = 0,
+    val importedAt: Long = 0,
+    val lastFetchedAt: Long = 0,
+    val priceRecords: List<BackupPurchasePriceRecord> = emptyList()
+)
+
+/** Цель покупки. */
+@Serializable
+data class BackupPurchaseGoal(
+    val title: String,
+    val budget: String? = null,
+    val currency: String = "RUB",
+    val note: String = "",
+    val createdAt: Long = 0,
+    val closedAt: Long? = null,
+    val winnerItemTitle: String? = null
+)
+
+/** Сравнение товаров. */
+@Serializable
+data class BackupPurchaseComparison(
+    val title: String,
+    val goalTitle: String? = null,
+    val winnerItemTitle: String? = null,
+    val createdAt: Long = 0,
+    val itemTitles: List<String> = emptyList()
+)
+
+/** Запись истории покупок. */
+@Serializable
+data class BackupPurchaseHistory(
+    val title: String,
+    val shopName: String = "",
+    val actualPrice: String? = null,
+    val currency: String = "RUB",
+    val quantity: Int = 1,
+    val purchasedAt: Long = 0,
+    val comment: String = ""
+)
+
 /** Полное содержимое архива. */
 @Serializable
 data class BackupPayload(
@@ -193,5 +291,15 @@ data class BackupPayload(
     val shoppingLists: List<BackupShoppingList> = emptyList(),
     /** Коллекция произведений — пусто в копиях, сделанных до раздела «Досуг». */
     val mediaTitles: List<BackupMediaTitle> = emptyList(),
+    /** Каталоги покупок — пусто в копиях, сделанных до раздела «Покупки». */
+    val purchaseCatalogs: List<BackupPurchaseCatalog> = emptyList(),
+    /** Карточки товаров покупок. */
+    val purchaseItems: List<BackupPurchaseItem> = emptyList(),
+    /** Цели покупки. */
+    val purchaseGoals: List<BackupPurchaseGoal> = emptyList(),
+    /** Сравнения товаров. */
+    val purchaseComparisons: List<BackupPurchaseComparison> = emptyList(),
+    /** История покупок. */
+    val purchaseHistory: List<BackupPurchaseHistory> = emptyList(),
     val settings: BackupSettings = BackupSettings()
 )
