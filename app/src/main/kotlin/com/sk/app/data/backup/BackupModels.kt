@@ -151,7 +151,35 @@ data class BackupSettings(
     val timerNotifications: Boolean = true,
     val quickAddSmallSeconds: Int = 30,
     val quickAddMediumSeconds: Int = 60,
-    val quickAddLargeSeconds: Int = 300
+    val quickAddLargeSeconds: Int = 300,
+    /** Режим показа коллекции «Что посмотреть?». */
+    val mediaViewMode: String = "GRID",
+    /** Сортировка коллекции «Что посмотреть?». */
+    val mediaSort: String = "NAME",
+    val mediaSortAscending: Boolean = true
+)
+
+/** Произведение коллекции «Что посмотреть?». */
+@Serializable
+data class BackupMediaTitle(
+    val title: String,
+    val originalTitle: String? = null,
+    val type: String = "other",
+    val year: Int? = null,
+    val genres: List<String> = emptyList(),
+    val description: String = "",
+    val reason: String = "",
+    val status: String = "planned",
+    val rating: Int? = null,
+    val comment: String = "",
+    val currentSeason: Int? = null,
+    val currentEpisode: Int? = null,
+    val totalEpisodes: Int? = null,
+    val posterFile: String? = null,
+    val isFavorite: Boolean = false,
+    val addedAt: Long = 0,
+    val startedAt: Long? = null,
+    val finishedAt: Long? = null
 )
 
 /** Полное содержимое архива. */
@@ -163,5 +191,7 @@ data class BackupPayload(
     val recipes: List<BackupRecipe> = emptyList(),
     val catalogs: List<BackupCatalog> = emptyList(),
     val shoppingLists: List<BackupShoppingList> = emptyList(),
+    /** Коллекция произведений — пусто в копиях, сделанных до раздела «Досуг». */
+    val mediaTitles: List<BackupMediaTitle> = emptyList(),
     val settings: BackupSettings = BackupSettings()
 )

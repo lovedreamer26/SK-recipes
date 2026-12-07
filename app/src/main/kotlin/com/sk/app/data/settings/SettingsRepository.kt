@@ -29,12 +29,20 @@ enum class RecipeSort(val title: String) {
     SERVINGS("По количеству порций")
 }
 
+/** Режим показа коллекции «Что посмотреть?»: сетка карточек или список. */
+enum class MediaViewMode { GRID, LIST }
+
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val recipeViewMode: RecipeViewMode = RecipeViewMode.CARDS,
     val catalogViewMode: CatalogViewMode = CatalogViewMode.GRID,
     val sortField: RecipeSort = RecipeSort.NAME,
     val sortAscending: Boolean = true,
+    /** Режим показа коллекции «Что посмотреть?». */
+    val mediaViewMode: MediaViewMode = MediaViewMode.GRID,
+    /** Сортировка коллекции «Что посмотреть?». */
+    val mediaSort: com.sk.app.domain.MediaSort = com.sk.app.domain.MediaSort.NAME,
+    val mediaSortAscending: Boolean = true,
     val currency: String = "RUB",
     val customCurrency: String = "",
     val keepScreenOn: Boolean = true,
@@ -67,6 +75,12 @@ class SettingsRepository(context: Context) {
             sortField = runCatching { RecipeSort.valueOf(prefs[KEY_SORT] ?: RecipeSort.NAME.name) }
                 .getOrDefault(RecipeSort.NAME),
             sortAscending = prefs[KEY_SORT_ASC] ?: true,
+            mediaViewMode = runCatching { MediaViewMode.valueOf(prefs[KEY_MEDIA_VIEW] ?: MediaViewMode.GRID.name) }
+                .getOrDefault(MediaViewMode.GRID),
+            mediaSort = runCatching {
+                com.sk.app.domain.MediaSort.valueOf(prefs[KEY_MEDIA_SORT] ?: com.sk.app.domain.MediaSort.NAME.name)
+            }.getOrDefault(com.sk.app.domain.MediaSort.NAME),
+            mediaSortAscending = prefs[KEY_MEDIA_SORT_ASC] ?: true,
             currency = prefs[KEY_CURRENCY] ?: "RUB",
             customCurrency = prefs[KEY_CUSTOM_CURRENCY] ?: "",
             keepScreenOn = prefs[KEY_KEEP_SCREEN] ?: true,
@@ -89,6 +103,13 @@ class SettingsRepository(context: Context) {
     suspend fun setSort(field: RecipeSort, ascending: Boolean) = store.edit {
         it[KEY_SORT] = field.name
         it[KEY_SORT_ASC] = ascending
+    }
+
+    suspend fun setMediaViewMode(mode: MediaViewMode) = store.edit { it[KEY_MEDIA_VIEW] = mode.name }
+
+    suspend fun setMediaSort(field: com.sk.app.domain.MediaSort, ascending: Boolean) = store.edit {
+        it[KEY_MEDIA_SORT] = field.name
+        it[KEY_MEDIA_SORT_ASC] = ascending
     }
 
     suspend fun setCurrency(code: String) = store.edit { it[KEY_CURRENCY] = code }
@@ -120,6 +141,9 @@ class SettingsRepository(context: Context) {
             prefs[KEY_CATALOG_VIEW] = settings.catalogViewMode.name
             prefs[KEY_SORT] = settings.sortField.name
             prefs[KEY_SORT_ASC] = settings.sortAscending
+            prefs[KEY_MEDIA_VIEW] = settings.mediaViewMode.name
+            prefs[KEY_MEDIA_SORT] = settings.mediaSort.name
+            prefs[KEY_MEDIA_SORT_ASC] = settings.mediaSortAscending
             prefs[KEY_CURRENCY] = settings.currency
             prefs[KEY_CUSTOM_CURRENCY] = settings.customCurrency
             prefs[KEY_KEEP_SCREEN] = settings.keepScreenOn
@@ -138,6 +162,9 @@ class SettingsRepository(context: Context) {
         val KEY_CATALOG_VIEW = stringPreferencesKey("catalog_view_mode")
         val KEY_SORT = stringPreferencesKey("sort_field")
         val KEY_SORT_ASC = booleanPreferencesKey("sort_ascending")
+        val KEY_MEDIA_VIEW = stringPreferencesKey("media_view_mode")
+        val KEY_MEDIA_SORT = stringPreferencesKey("media_sort_field")
+        val KEY_MEDIA_SORT_ASC = booleanPreferencesKey("media_sort_ascending")
         val KEY_CURRENCY = stringPreferencesKey("currency")
         val KEY_CUSTOM_CURRENCY = stringPreferencesKey("custom_currency")
         val KEY_KEEP_SCREEN = booleanPreferencesKey("keep_screen_on")

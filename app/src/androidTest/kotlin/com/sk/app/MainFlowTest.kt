@@ -41,6 +41,12 @@ class MainFlowTest {
         composeRule.waitForIdle()
     }
 
+    /** Переход в тематический раздел с главного экрана. */
+    private fun openAppSection(title: String) {
+        composeRule.onNodeWithContentDescription("Открыть раздел $title").performClick()
+        composeRule.waitForIdle()
+    }
+
     /** Прокручивает список, пока текст не появится на экране. */
     private fun scrollUntilVisible(text: String, maxSwipes: Int = 10) {
         repeat(maxSwipes) {
@@ -51,7 +57,41 @@ class MainFlowTest {
     }
 
     @Test
+    fun главныйЭкранПоказываетТематическиеРазделы() {
+        composeRule.onAllNodesWithText("Кухня").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Финансы").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Досуг").onFirst().assertExists()
+        // Раздел «Финансы» пока заготовка.
+        composeRule.onAllNodesWithText("В разработке").onFirst().assertExists()
+    }
+
+    @Test
+    fun открываетсяРазделКухни() {
+        openAppSection("Кухня")
+        composeRule.onAllNodesWithText("Создать каталог").onFirst().assertExists()
+    }
+
+    @Test
+    fun открываетсяРазделДосуга() {
+        openAppSection("Досуг")
+        composeRule.onAllNodesWithText("Что посмотреть?").onFirst().assertExists()
+    }
+
+    @Test
+    fun открываетсяКоллекцияПроизведений() {
+        openAppSection("Досуг")
+        composeRule.onNodeWithContentDescription("Открыть инструмент Что посмотреть?").performClick()
+        composeRule.waitForIdle()
+        composeRule.onAllNodesWithText("Поиск по названию").onFirst().assertExists()
+        // Вкладки статусов подписаны «Статус · количество», поэтому ищем по подстроке.
+        composeRule.onAllNodesWithText("Посмотрел", substring = true).onFirst().assertExists()
+        composeRule.onAllNodesWithText("Хочу посмотреть", substring = true).onFirst().assertExists()
+        composeRule.onAllNodesWithText("В процессе", substring = true).onFirst().assertExists()
+    }
+
+    @Test
     fun нижняяПанельСодержитШестьРазделов() {
+        openAppSection("Кухня")
         listOf("Рецепты", "Продукты", "Создать", "Покупки", "Чеки", "Настройки").forEach { label ->
             composeRule.onNode(navItem(label)).assertExists()
         }
@@ -59,6 +99,7 @@ class MainFlowTest {
 
     @Test
     fun открываетсяЭкранКаталогов() {
+        openAppSection("Кухня")
         composeRule.onNodeWithContentDescription("Режим показа").assertExists()
         composeRule.onAllNodesWithText("Создать каталог").onFirst().assertExists()
         composeRule.onAllNodesWithText("Импортировать").onFirst().assertExists()
@@ -73,6 +114,7 @@ class MainFlowTest {
 
     @Test
     fun открываетсяКаталогСоСпискомРецептов() {
+        openAppSection("Кухня")
         composeRule.waitUntil(15_000) {
             composeRule.onAllNodesWithText("Мои блюда").fetchSemanticsNodes().isNotEmpty()
         }
@@ -86,6 +128,7 @@ class MainFlowTest {
 
     @Test
     fun открываетсяРазделСоздания() {
+        openAppSection("Кухня")
         openSection("Создать")
         composeRule.onAllNodesWithText("Получить рецепт из ChatGPT").onFirst().assertExists()
         composeRule.onAllNodesWithText("Создать вручную").onFirst().assertExists()
@@ -93,6 +136,7 @@ class MainFlowTest {
 
     @Test
     fun открываетсяРазделНастроек() {
+        openAppSection("Кухня")
         openSection("Настройки")
         composeRule.onAllNodesWithText("Оформление").onFirst().assertExists()
         composeRule.onAllNodesWithText("Валюта").onFirst().assertExists()
@@ -103,6 +147,7 @@ class MainFlowTest {
 
     @Test
     fun открываетсяРазделПродуктов() {
+        openAppSection("Кухня")
         openSection("Продукты")
         composeRule.onAllNodesWithText("Поиск продукта").onFirst().assertExists()
         composeRule.onAllNodesWithText("Все").onFirst().assertExists()
@@ -110,6 +155,7 @@ class MainFlowTest {
 
     @Test
     fun открываетсяРазделЧеков() {
+        openAppSection("Кухня")
         openSection("Чеки")
         composeRule.onAllNodesWithText("Загрузить фото чека").onFirst().assertExists()
     }

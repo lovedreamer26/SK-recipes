@@ -9,6 +9,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sk.app.data.db.dao.CatalogDao
 import com.sk.app.data.db.dao.CookingDao
+import com.sk.app.data.db.dao.MediaDao
 import com.sk.app.data.db.dao.ProductDao
 import com.sk.app.data.db.dao.ReceiptDao
 import com.sk.app.data.db.dao.RecipeDao
@@ -16,6 +17,7 @@ import com.sk.app.data.db.dao.ShoppingDao
 import com.sk.app.data.db.entity.ActiveTimerEntity
 import com.sk.app.data.db.entity.CatalogEntity
 import com.sk.app.data.db.entity.CookingSessionEntity
+import com.sk.app.data.db.entity.MediaTitleEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
 import com.sk.app.data.db.entity.ProductEntity
@@ -55,9 +57,10 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         RecipeCatalogEntity::class,
         RecipeExternalIdEntity::class,
         ReceiptEntity::class,
-        ReceiptItemEntity::class
+        ReceiptItemEntity::class,
+        MediaTitleEntity::class
     ],
-    version = 4,
+    version = 5,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -69,6 +72,7 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun cookingDao(): CookingDao
     abstract fun catalogDao(): CatalogDao
     abstract fun receiptDao(): ReceiptDao
+    abstract fun mediaDao(): MediaDao
 
     companion object {
         private const val NAME = "sk.db"
@@ -266,9 +270,45 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к разделу «Досуг»: коллекция произведений «Что посмотреть?».
+         *
+         * Переход неразрушающий: прежние таблицы кухни не трогаются,
+         * добавляется одна таблица с тайтлами.
+         */
+        val MIGRATION_4_5 = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `media_titles` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`title` TEXT NOT NULL, `originalTitle` TEXT, " +
+                        "`type` TEXT NOT NULL, `year` INTEGER, " +
+                        "`genres` TEXT NOT NULL, `description` TEXT NOT NULL, " +
+                        "`reason` TEXT NOT NULL, `status` TEXT NOT NULL, " +
+                        "`rating` INTEGER, `comment` TEXT NOT NULL, " +
+                        "`currentSeason` INTEGER, `currentEpisode` INTEGER, " +
+                        "`totalEpisodes` INTEGER, `posterPath` TEXT, " +
+                        "`isFavorite` INTEGER NOT NULL, `addedAt` INTEGER NOT NULL, " +
+                        "`startedAt` INTEGER, `finishedAt` INTEGER, `updatedAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_titles_title` ON `media_titles` (`title`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_titles_status` ON `media_titles` (`status`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_titles_year` ON `media_titles` (`year`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_titles_addedAt` ON `media_titles` (`addedAt`)"
+                )
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5)
                 .build()
     }
 }

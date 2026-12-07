@@ -33,6 +33,14 @@ class AppContainer(context: Context) {
     val receipts = com.sk.app.data.repo.ReceiptRepository(database)
 
     /**
+     * Раздел «Досуг»: коллекция произведений «Что посмотреть?».
+     *
+     * Данные полностью локальные: одна таблица и постеры в приватном
+     * каталоге приложения.
+     */
+    val media = com.sk.app.data.repo.MediaRepository(database, photoStorage)
+
+    /**
      * Раздел «Чеки»: фото чека, распознавание через ChatGPT и запись цен.
      *
      * Планировщик решает, что произойдёт с каждой позицией чека, а импортёр

@@ -1,6 +1,8 @@
 package com.sk.app.data
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.net.Uri
 import java.io.File
 
@@ -13,6 +15,14 @@ class PhotoStorage(context: Context) {
     private val appContext: Context = context.applicationContext
 
     private val dir = File(appContext.filesDir, "photos").apply { mkdirs() }
+
+    private companion object {
+        /** Максимальная сторона постера после сжатия. */
+        const val MAX_POSTER_SIDE = 900
+
+        /** Качество JPEG после сжатия. */
+        const val POSTER_QUALITY = 82
+    }
 
     fun saveImage(uri: Uri, recipeKey: Long): String? = try {
         val target = File(dir, "recipe_${recipeKey}_${System.currentTimeMillis()}.jpg")
@@ -45,6 +55,113 @@ class PhotoStorage(context: Context) {
         target.absolutePath
     } catch (e: Exception) {
         null
+    }
+
+    // ------------------------------------------------------------------ постеры
+
+    /**
+     * Сохранение постера из галереи телефона.
+     *
+     * Изображение сжимается: постеры — это картинки, а не фотографии блюд,
+     * поэтому полный размер ни к чему.
+     */
+    fun savePoster(uri: Uri, titleKey: Long): String? {
+        val bytes = try {
+            appContext.contentResolver.openInputStream(uri)?.use { input -> input.readBytes() }
+        } catch (_: Exception) {
+            null
+        } ?: return null
+        return savePosterBytes(bytes, titleKey)
+    }
+
+    /** Сохранение постера из готовых байтов — загрузка по ссылке или восстановление копии. */
+    fun savePosterBytes(bytes: ByteArray, titleKey: Long): String? {
+        val compressed = compressImage(bytes) ?: return null
+        val target = File(dir, "poster_${titleKey}_${System.currentTimeMillis()}.jpg")
+        return try {
+            target.writeBytes(compressed)
+            target.absolutePath
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** Замена постера: прежний файл удаляется, новый сохраняется. */
+    fun replacePoster(oldPath: String?, uri: Uri, titleKey: Long): String? {
+        val saved = savePoster(uri, titleKey)
+        if (saved != null) delete(oldPath)
+        return saved
+    }
+
+    /** Замена постера из байтов. */
+    fun replacePoster(oldPath: String?, bytes: ByteArray, titleKey: Long): String? {
+        val saved = savePosterBytes(bytes, titleKey)
+        if (saved != null) delete(oldPath)
+        return saved
+    }
+
+    /**
+     * Сжатие изображения: не длиннее 900 пикселей по большей стороне, JPEG 82.
+     *
+     * Если сжать не удалось, возвращается исходный массив — лучше крупный
+     * постер, чем никакого.
+     */
+    private fun compressImage(bytes: ByteArray): ByteArray? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+        if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+        var sample = 1
+        val maxSide = maxOf(bounds.outWidth, bounds.outHeight)
+        while (maxSide / sample > MAX_POSTER_SIDE * 2) sample *= 2
+
+        val options = BitmapFactory.Options().apply { inSampleSize = sample }
+        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return null
+
+        val scale = MAX_POSTER_SIDE.toFloat() / maxOf(bitmap.width, bitmap.height)
+        val scaled = if (scale < 1f) {
+            Bitmap.createScaledBitmap(
+                bitmap,
+                (bitmap.width * scale).toInt().coerceAtLeast(1),
+                (bitmap.height * scale).toInt().coerceAtLeast(1),
+                true
+            )
+        } else {
+            bitmap
+        }
+
+        val output = java.io.ByteArrayOutputStream()
+        val ok = scaled.compress(Bitmap.CompressFormat.JPEG, POSTER_QUALITY, output)
+        if (scaled !== bitmap) scaled.recycle()
+        bitmap.recycle()
+        if (!ok) return null
+        return output.toByteArray()
+    }
+
+    /**
+     * Загрузка изображения по прямой ссылке.
+     *
+     * Сеть используется только здесь и только по явному действию пользователя:
+     * приложение остаётся работоспособным без интернета.
+     */
+    fun downloadImage(url: String): ByteArray? {
+        val trimmed = url.trim()
+        if (!trimmed.startsWith("http://") && !trimmed.startsWith("https://")) return null
+        var connection: java.net.HttpURLConnection? = null
+        return try {
+            connection = (java.net.URL(trimmed).openConnection() as java.net.HttpURLConnection).apply {
+                connectTimeout = 10_000
+                readTimeout = 15_000
+                instanceFollowRedirects = true
+                requestMethod = "GET"
+            }
+            if (connection.responseCode !in 200..299) return null
+            connection.inputStream.use { it.readBytes() }
+        } catch (_: Exception) {
+            null
+        } finally {
+            connection?.disconnect()
+        }
     }
 
     fun delete(path: String?) {

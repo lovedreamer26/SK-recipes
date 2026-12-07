@@ -9,31 +9,64 @@ import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.Storefront
 import androidx.compose.ui.graphics.vector.ImageVector
 
+/**
+ * Маршруты приложения.
+ *
+ * Приложение состоит из тематических разделов. У каждого раздела своё
+ * внутреннее пространство маршрутов: кухня живёт под префиксом `kitchen/`,
+ * досуг — под `leisure/`. Так новый раздел добавляется без правок чужих
+ * экранов.
+ */
 object Routes {
-    /** Раздел «Рецепты» открывается сразу экраном каталогов. */
-    const val CATALOGS = "catalogs"
+
+    /** Главный экран: выбор тематического раздела. */
+    const val HOME = "home"
+
+    // ------------------------------------------------------------------ кухня
+
+    /** Раздел «Кухня»: вход и пункты нижней панели. */
+    const val KITCHEN_CATALOGS = "kitchen/catalogs"
+    const val KITCHEN_PRODUCTS = "kitchen/products"
+    const val KITCHEN_CREATE = "kitchen/create"
+    const val KITCHEN_SHOPPING = "kitchen/shopping"
+    const val KITCHEN_RECEIPTS = "kitchen/receipts"
+    const val KITCHEN_SETTINGS = "kitchen/settings"
+
+    /** Внутренние экраны кухни. */
     const val CATALOG_DETAIL = "catalog/{catalogId}"
     const val CATALOG_EDITOR = "catalog_editor?catalogId={catalogId}"
     const val CATALOG_LIBRARY = "catalog_library"
     const val BUILT_IN_CATALOG = "built_in_catalog/{catalogId}"
     const val CATALOG_IMPORT = "catalog_import"
     const val RECIPE_DETAIL = "recipe/{recipeId}"
-    const val PRODUCTS = "products"
     const val PRODUCT_DETAIL = "product/{productId}"
-    const val CREATE = "create"
     const val CHATGPT = "chatgpt"
     const val CHATGPT_RESPONSE = "chatgpt_response"
     const val IMPORT = "import"
     const val RECIPE_EDITOR = "recipe_editor?recipeId={recipeId}&draft={draft}&catalogId={catalogId}"
     const val PRODUCT_EDITOR = "product_editor?productId={productId}"
-    const val SHOPPING = "shopping"
     const val SHOPPING_DETAIL = "shopping/{listId}"
-    const val RECEIPTS = "receipts"
     const val RECEIPT_DETAIL = "receipt/{receiptId}"
     const val RECEIPT_PASTE = "receipt_paste/{receiptId}"
     const val SHARE_IMPORT = "share_import"
-    const val SETTINGS = "settings"
     const val COOKING = "cooking/{recipeId}"
+
+    // ----------------------------------------------------------------- досуг
+
+    /** Раздел «Досуг»: список инструментов. */
+    const val LEISURE = "leisure"
+
+    /** Инструмент «Что посмотреть?». */
+    const val WATCHLIST = "leisure/watchlist"
+    const val MEDIA_DETAIL = "leisure/media/{titleId}"
+    const val MEDIA_EDITOR = "leisure/media_editor?titleId={titleId}"
+    const val MEDIA_QUICK_ADD = "leisure/media_quick_add"
+    const val MEDIA_BULK_ADD = "leisure/media_bulk_add"
+    const val MEDIA_RECOMMEND = "leisure/media_recommend"
+    const val MEDIA_IMPORT = "leisure/media_import"
+    const val MEDIA_STATS = "leisure/media_stats"
+    const val MEDIA_EXPORT = "leisure/media_export"
+    const val MEDIA_RANDOM = "leisure/media_random"
 
     fun catalogDetail(id: String) = "catalog/$id"
     fun builtInCatalog(id: String) = "built_in_catalog/$id"
@@ -47,17 +80,25 @@ object Routes {
     fun receiptDetail(id: Long) = "receipt/$id"
     fun receiptPaste(id: Long) = "receipt_paste/$id"
     fun cooking(id: Long) = "cooking/$id"
+    fun mediaDetail(id: Long) = "leisure/media/$id"
+    fun mediaEditor(id: Long? = null) = "leisure/media_editor?titleId=${id ?: -1L}"
 }
 
-enum class TopLevelDestination(
+/**
+ * Пункты нижней панели раздела «Кухня».
+ *
+ * Внутренняя навигация кухни сохранена: те же шесть разделов, что и раньше,
+ * только живут они внутри тематического раздела.
+ */
+enum class KitchenDestination(
     val route: String,
     val label: String,
     val icon: ImageVector
 ) {
-    RECIPES(Routes.CATALOGS, "Рецепты", Icons.Filled.Kitchen),
-    PRODUCTS(Routes.PRODUCTS, "Продукты", Icons.Filled.Storefront),
-    CREATE(Routes.CREATE, "Создать", Icons.Filled.Add),
-    SHOPPING(Routes.SHOPPING, "Покупки", Icons.Filled.ShoppingCart),
-    RECEIPTS(Routes.RECEIPTS, "Чеки", Icons.AutoMirrored.Filled.ReceiptLong),
-    SETTINGS(Routes.SETTINGS, "Настройки", Icons.Filled.Settings)
+    RECIPES(Routes.KITCHEN_CATALOGS, "Рецепты", Icons.Filled.Kitchen),
+    PRODUCTS(Routes.KITCHEN_PRODUCTS, "Продукты", Icons.Filled.Storefront),
+    CREATE(Routes.KITCHEN_CREATE, "Создать", Icons.Filled.Add),
+    SHOPPING(Routes.KITCHEN_SHOPPING, "Покупки", Icons.Filled.ShoppingCart),
+    RECEIPTS(Routes.KITCHEN_RECEIPTS, "Чеки", Icons.AutoMirrored.Filled.ReceiptLong),
+    SETTINGS(Routes.KITCHEN_SETTINGS, "Настройки", Icons.Filled.Settings)
 }

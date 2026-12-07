@@ -38,8 +38,22 @@ import com.sk.app.ui.create.ChatGptScreen
 import com.sk.app.ui.create.CreateScreen
 import com.sk.app.ui.create.PasteResponseScreen
 import com.sk.app.ui.create.decodeDraft
+import com.sk.app.ui.home.HomeScreen
+import com.sk.app.ui.home.defaultSections
+import com.sk.app.ui.leisure.LeisureScreen
+import com.sk.app.ui.leisure.defaultLeisureTools
+import com.sk.app.ui.leisure.watchlist.BulkAddScreen
+import com.sk.app.ui.leisure.watchlist.MediaDetailScreen
+import com.sk.app.ui.leisure.watchlist.MediaEditorScreen
+import com.sk.app.ui.leisure.watchlist.MediaExportScreen
+import com.sk.app.ui.leisure.watchlist.MediaImportScreen
+import com.sk.app.ui.leisure.watchlist.MediaStatsScreen
+import com.sk.app.ui.leisure.watchlist.QuickAddScreen
+import com.sk.app.ui.leisure.watchlist.RandomPickScreen
+import com.sk.app.ui.leisure.watchlist.RecommendScreen
+import com.sk.app.ui.leisure.watchlist.WatchlistScreen
+import com.sk.app.ui.nav.KitchenDestination
 import com.sk.app.ui.nav.Routes
-import com.sk.app.ui.nav.TopLevelDestination
 import com.sk.app.ui.products.ProductDetailScreen
 import com.sk.app.ui.products.ProductEditorScreen
 import com.sk.app.ui.products.ProductsScreen
@@ -107,7 +121,8 @@ fun SkApp() {
         initialValue = com.sk.app.data.settings.AppSettings()
     )
 
-    val topLevel = TopLevelDestination.entries.any { it.route == currentRoute }
+    // Нижняя панель принадлежит разделу «Кухня»: у разделов своя навигация.
+    val topLevel = KitchenDestination.entries.any { it.route == currentRoute }
 
     // Сообщение из мессенджера: открываем экран получения содержимого.
     LaunchedEffect(Unit) {
@@ -122,7 +137,7 @@ fun SkApp() {
         bottomBar = {
             if (topLevel) {
                 NavigationBar {
-                    TopLevelDestination.entries.forEach { destination ->
+                    KitchenDestination.entries.forEach { destination ->
                         NavigationBarItem(
                             selected = currentRoute == destination.route,
                             onClick = {
@@ -153,12 +168,112 @@ fun SkApp() {
     ) { padding ->
         NavHost(
             navController = navController,
-            startDestination = Routes.CATALOGS,
+            startDestination = Routes.HOME,
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            composable(Routes.CATALOGS) {
+            composable(Routes.HOME) {
+                HomeScreen(
+                    sections = defaultSections(Routes.KITCHEN_CATALOGS, Routes.LEISURE),
+                    onOpenSection = { section ->
+                        section.route?.let { navController.navigate(it) }
+                    },
+                    onOpenSettings = { navController.navigate(Routes.KITCHEN_SETTINGS) }
+                )
+            }
+
+            composable(Routes.LEISURE) {
+                LeisureScreen(
+                    tools = defaultLeisureTools(Routes.WATCHLIST),
+                    onOpenTool = { navController.navigate(it.route) },
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.WATCHLIST) {
+                WatchlistScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTitle = { navController.navigate(Routes.mediaDetail(it)) },
+                    onCreateTitle = { navController.navigate(Routes.mediaEditor()) },
+                    onQuickAdd = { navController.navigate(Routes.MEDIA_QUICK_ADD) },
+                    onBulkAdd = { navController.navigate(Routes.MEDIA_BULK_ADD) },
+                    onRecommend = { navController.navigate(Routes.MEDIA_RECOMMEND) },
+                    onImport = { navController.navigate(Routes.MEDIA_IMPORT) },
+                    onRandom = { navController.navigate(Routes.MEDIA_RANDOM) },
+                    onStats = { navController.navigate(Routes.MEDIA_STATS) },
+                    onExport = { navController.navigate(Routes.MEDIA_EXPORT) }
+                )
+            }
+
+            composable(
+                route = Routes.MEDIA_DETAIL,
+                arguments = listOf(navArgument("titleId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("titleId") ?: 0L
+                MediaDetailScreen(
+                    titleId = id,
+                    onBack = { navController.popBackStack() },
+                    onEdit = { navController.navigate(Routes.mediaEditor(it)) },
+                    onDeleted = { navController.popBackStack() }
+                )
+            }
+
+            composable(
+                route = Routes.MEDIA_EDITOR,
+                arguments = listOf(
+                    navArgument("titleId") { type = NavType.LongType; defaultValue = -1L }
+                )
+            ) { entry ->
+                val id = entry.arguments?.getLong("titleId") ?: -1L
+                MediaEditorScreen(
+                    titleId = if (id > 0) id else null,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.MEDIA_QUICK_ADD) {
+                QuickAddScreen(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.MEDIA_BULK_ADD) {
+                BulkAddScreen(
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.MEDIA_RECOMMEND) {
+                RecommendScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenResponse = { navController.navigate(Routes.MEDIA_IMPORT) }
+                )
+            }
+
+            composable(Routes.MEDIA_IMPORT) {
+                MediaImportScreen(
+                    onBack = { navController.popBackStack() },
+                    onImported = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.MEDIA_STATS) {
+                MediaStatsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.MEDIA_EXPORT) {
+                MediaExportScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.MEDIA_RANDOM) {
+                RandomPickScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.KITCHEN_CATALOGS) {
                 CatalogsScreen(
                     onOpenCatalog = { navController.navigate(Routes.catalogDetail(it)) },
                     onCreateCatalog = { navController.navigate(Routes.catalogEditor()) },
@@ -231,7 +346,7 @@ fun SkApp() {
                     onBack = { navController.popBackStack() },
                     onOpenCatalog = { id ->
                         navController.navigate(Routes.catalogDetail(id)) {
-                            popUpTo(Routes.CATALOGS)
+                            popUpTo(Routes.KITCHEN_CATALOGS)
                         }
                     }
                 )
@@ -251,7 +366,7 @@ fun SkApp() {
                 )
             }
 
-            composable(Routes.PRODUCTS) {
+            composable(Routes.KITCHEN_PRODUCTS) {
                 ProductsScreen(
                     onOpenProduct = { navController.navigate(Routes.productDetail(it)) },
                     onCreateProduct = { navController.navigate(Routes.productEditor()) }
@@ -279,7 +394,7 @@ fun SkApp() {
                 )
             }
 
-            composable(Routes.CREATE) {
+            composable(Routes.KITCHEN_CREATE) {
                 CreateScreen(
                     onManualCreate = { navController.navigate(Routes.recipeEditor()) },
                     onChatGpt = { navController.navigate(Routes.CHATGPT) },
@@ -344,7 +459,7 @@ fun SkApp() {
                 )
             }
 
-            composable(Routes.SHOPPING) {
+            composable(Routes.KITCHEN_SHOPPING) {
                 ShoppingListsScreen(
                     onOpenList = { navController.navigate(Routes.shoppingDetail(it)) },
                     onCreateList = { },
@@ -352,7 +467,7 @@ fun SkApp() {
                 )
             }
 
-            composable(Routes.RECEIPTS) {
+            composable(Routes.KITCHEN_RECEIPTS) {
                 ReceiptsScreen(
                     onOpenReceipt = { navController.navigate(Routes.receiptDetail(it)) }
                 )
@@ -400,7 +515,7 @@ fun SkApp() {
                         }
                     },
                     onPricesImported = {
-                        navController.navigate(Routes.PRODUCTS) {
+                        navController.navigate(Routes.KITCHEN_PRODUCTS) {
                             popUpTo(Routes.SHARE_IMPORT) { inclusive = true }
                         }
                     }
@@ -416,7 +531,7 @@ fun SkApp() {
                     ShoppingListScreen(
                         listId = id,
                         onBack = { navController.popBackStack() },
-                        onAddFromRecipe = { navController.navigate(Routes.CATALOGS) }
+                        onAddFromRecipe = { navController.navigate(Routes.KITCHEN_CATALOGS) }
                     )
                 } else {
                     ShoppingListsScreen(
@@ -426,7 +541,7 @@ fun SkApp() {
                 }
             }
 
-            composable(Routes.SETTINGS) {
+            composable(Routes.KITCHEN_SETTINGS) {
                 SettingsScreen()
             }
 

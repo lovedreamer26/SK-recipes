@@ -74,7 +74,8 @@ class ProductCatalogMigrationTest {
             .addMigrations(
                 SkDatabase.MIGRATION_1_2,
                 SkDatabase.MIGRATION_2_3,
-                SkDatabase.MIGRATION_3_4
+                SkDatabase.MIGRATION_3_4,
+                SkDatabase.MIGRATION_4_5
             )
             .build()
         db.openHelper.writableDatabase

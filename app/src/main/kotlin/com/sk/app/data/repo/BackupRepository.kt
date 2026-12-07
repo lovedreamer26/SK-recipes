@@ -21,6 +21,7 @@ import com.sk.app.data.backup.BackupCategory
 import com.sk.app.data.backup.BackupCatalog
 import com.sk.app.data.backup.BackupIngredient
 import com.sk.app.data.backup.BackupManifest
+import com.sk.app.data.backup.BackupMediaTitle
 import com.sk.app.data.backup.BackupPayload
 import com.sk.app.data.backup.BackupProduct
 import com.sk.app.data.backup.BackupProductCategory
@@ -213,6 +214,30 @@ class BackupRepository(
 
         val settings = contextSettings()
 
+        // Коллекция «Что посмотреть?» — вместе с постерами.
+        val mediaTitles = db.mediaDao().getAll().map { title ->
+            BackupMediaTitle(
+                title = title.title,
+                originalTitle = title.originalTitle,
+                type = title.type,
+                year = title.year,
+                genres = title.genres,
+                description = title.description,
+                reason = title.reason,
+                status = title.status,
+                rating = title.rating,
+                comment = title.comment,
+                currentSeason = title.currentSeason,
+                currentEpisode = title.currentEpisode,
+                totalEpisodes = title.totalEpisodes,
+                posterFile = title.posterPath?.let { path -> File(path).name },
+                isFavorite = title.isFavorite,
+                addedAt = title.addedAt,
+                startedAt = title.startedAt,
+                finishedAt = title.finishedAt
+            )
+        }
+
         return BackupPayload(
             categories = categories,
             productCategories = productCategories,
@@ -220,6 +245,7 @@ class BackupRepository(
             recipes = recipes,
             catalogs = backupCatalogs,
             shoppingLists = shoppingLists,
+            mediaTitles = mediaTitles,
             settings = settings
         )
     }
@@ -239,7 +265,10 @@ class BackupRepository(
             timerNotifications = settings.timerNotifications,
             quickAddSmallSeconds = settings.quickAddSmallSeconds,
             quickAddMediumSeconds = settings.quickAddMediumSeconds,
-            quickAddLargeSeconds = settings.quickAddLargeSeconds
+            quickAddLargeSeconds = settings.quickAddLargeSeconds,
+            mediaViewMode = settings.mediaViewMode.name,
+            mediaSort = settings.mediaSort.name,
+            mediaSortAscending = settings.mediaSortAscending
         )
     }
 
@@ -256,7 +285,8 @@ class BackupRepository(
                 "products" to payload.products.size,
                 "recipe_categories" to payload.categories.size,
                 "catalogs" to payload.catalogs.size,
-                "shopping_lists" to payload.shoppingLists.size
+                "shopping_lists" to payload.shoppingLists.size,
+                "media_titles" to payload.mediaTitles.size
             ),
             files = listOf(MANIFEST_NAME, PAYLOAD_NAME)
         )
@@ -293,6 +323,18 @@ class BackupRepository(
                     }
                 }
             }
+
+            // Постеры коллекции «Что посмотреть?».
+            payload.mediaTitles.forEach { title ->
+                title.posterFile?.let { name ->
+                    val source = File(photoStorage.photoDirectory(), name)
+                    if (source.exists()) {
+                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
+                        source.inputStream().use { it.copyTo(zip) }
+                        zip.closeEntry()
+                    }
+                }
+            }
         }
         BackupResult.Success("Резервная копия создана: ${file.name}", file)
     } catch (e: Exception) {
@@ -318,7 +360,8 @@ class BackupRepository(
             is ArchiveRead.Failure -> BackupResult.Failure(parsed.message)
             is ArchiveRead.Ok -> BackupResult.Success(
                 "Архив корректен: рецептов ${parsed.payload.recipes.size}, продуктов ${parsed.payload.products.size}, " +
-                    "каталогов ${parsed.payload.catalogs.size}, списков ${parsed.payload.shoppingLists.size}"
+                    "каталогов ${parsed.payload.catalogs.size}, списков ${parsed.payload.shoppingLists.size}, " +
+                    "произведений ${parsed.payload.mediaTitles.size}"
             )
         }
     }
@@ -364,7 +407,10 @@ class BackupRepository(
                 return ArchiveRead.Failure("В архиве отсутствуют файлы: ${missing.joinToString(", ")}.")
             }
 
-            val photos = entries.filterKeys { it.startsWith(PHOTOS_DIR) }
+            // Фотографии хранятся по имени файла — без префикса каталога.
+            val photos = entries
+                .filterKeys { it.startsWith(PHOTOS_DIR) }
+                .mapKeys { (key, _) -> key.removePrefix(PHOTOS_DIR) }
             ArchiveRead.Ok(payload, photos)
         } catch (e: Exception) {
             ArchiveRead.Failure("Не удалось прочитать архив: ${e.message ?: "повреждённый файл"}")
@@ -393,6 +439,7 @@ class BackupRepository(
                 productDao.clearAll()
                 shoppingDao.clearAll()
                 db.catalogDao().clearCatalogs()
+                db.mediaDao().clearAll()
 
                 // Категории
                 val recipeCategoryIds = mutableMapOf<String, Long>()
@@ -582,6 +629,35 @@ class BackupRepository(
                     if (items.isNotEmpty()) shoppingDao.insertItems(items)
                 }
 
+                // Коллекция «Что посмотреть?» — вместе с постерами.
+                ok.payload.mediaTitles.forEach { title ->
+                    db.mediaDao().insert(
+                        com.sk.app.data.db.entity.MediaTitleEntity(
+                            title = title.title,
+                            originalTitle = title.originalTitle,
+                            type = title.type,
+                            year = title.year,
+                            genres = title.genres,
+                            description = title.description,
+                            reason = title.reason,
+                            status = title.status,
+                            rating = title.rating,
+                            comment = title.comment,
+                            currentSeason = title.currentSeason,
+                            currentEpisode = title.currentEpisode,
+                            totalEpisodes = title.totalEpisodes,
+                            posterPath = title.posterFile?.let { name ->
+                                photoStorage.restorePhoto(name, ok.photos[name])
+                            },
+                            isFavorite = title.isFavorite,
+                            addedAt = title.addedAt,
+                            startedAt = title.startedAt,
+                            finishedAt = title.finishedAt,
+                            updatedAt = title.addedAt
+                        )
+                    )
+                }
+
                 // Настройки
                 val settings = ok.payload.settings
                 com.sk.app.data.settings.SettingsRepository(context).restore(
@@ -598,7 +674,14 @@ class BackupRepository(
                         timerNotifications = settings.timerNotifications,
                         quickAddSmallSeconds = settings.quickAddSmallSeconds,
                         quickAddMediumSeconds = settings.quickAddMediumSeconds,
-                        quickAddLargeSeconds = settings.quickAddLargeSeconds
+                        quickAddLargeSeconds = settings.quickAddLargeSeconds,
+                        mediaViewMode = runCatching {
+                            com.sk.app.data.settings.MediaViewMode.valueOf(settings.mediaViewMode)
+                        }.getOrDefault(com.sk.app.data.settings.MediaViewMode.GRID),
+                        mediaSort = runCatching {
+                            com.sk.app.domain.MediaSort.valueOf(settings.mediaSort)
+                        }.getOrDefault(com.sk.app.domain.MediaSort.NAME),
+                        mediaSortAscending = settings.mediaSortAscending
                     )
                 )
             }
