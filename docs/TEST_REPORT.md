@@ -91,6 +91,20 @@ Ozon. Приложение логотип фотографией товара н
 | Помощник ChatGPT | Шесть сценариев, поля требований, кнопка «Создать запрос» |
 | История покупок и цен | Выбор периода, сумма за период, история цен по товарам |
 
+### 0.4 Релиз v1.5.0
+
+| Проверка | Как выполнено | Результат |
+|---|---|---|
+| сборка | `assembleRelease` с ключом подписи (R8 + shrinkResources) | ✅ успешно, 22 111 897 байт |
+| версия в APK | `dumpsys package com.sk.app` | ✅ versionName 1.5.0, versionCode 7, minSdk 26, targetSdk 35 |
+| подпись | `apksigner verify --print-certs` | ✅ сертификат CN=SK, SHA-256 `90b72d25…03db` — тот же, что у v1.0.0–v1.4.0 |
+| хэш APK | `Get-FileHash -Algorithm SHA256` | ✅ `C276B49F9E9F7006407639597C95C1588CCD14369F26701479C7DE7D35FDC337` |
+| архив исходников | `git archive --format=zip --prefix=SK/` с исключением APK предыдущих версий | ✅ 55 447 742 байта, 646 записей, SHA-256 `0B16A073…8205`; внутри `SK/dist/SK-1.5.0-release.apk` |
+| публикация | `git push origin main` + релиз через API GitHub | ✅ `origin/main` = `432ba2c`, релиз `v1.5.0` (id 472914686) создан и опубликован |
+| файлы релиза | загрузка вложений через `uploads.github.com` | ✅ `SK-1.5.0-release.apk` (22 111 897 Б) и `SK-v1.5.0-source-and-release.zip` (55 447 742 Б), состояние обоих — `uploaded` |
+| состав вложения | чтение архива | ✅ 646 записей, релизный APK присутствует внутри `SK/dist/` |
+| возврат настроек устройства | `private_dns_mode`/`specifier`, запуск Hiddify, `dumpsys battery reset`, `stayon false`, `screen_off_timeout 600000`, `locksettings set-disabled false` | ✅ устройство возвращено в исходное состояние |
+
 ---
 
 # Отчёт о выполненных тестах — SK v1.4.0
