@@ -252,7 +252,11 @@ data class PlanRow(
     val isExisting: Boolean,
     val productName: String,
     val priceChanged: Boolean,
-    val aliasAdded: Boolean
+    val aliasAdded: Boolean,
+    /** Упаковка продукта меняется на упаковку из чека. */
+    val packChanged: Boolean = false,
+    /** Новая упаковка продукта: «1 кг», «5 л». */
+    val newPackText: String = ""
 )
 
 /** План импорта в виде строк предпросмотра. */
@@ -267,7 +271,10 @@ fun ReceiptPlan.rows(): List<PlanRow> = entries.map { entry ->
             isExisting = true,
             productName = entry.productName,
             priceChanged = entry.priceChanged,
-            aliasAdded = entry.aliasAdded
+            aliasAdded = entry.aliasAdded,
+            packChanged = entry.packChanged,
+            newPackText = "${entry.newPackQuantity.stripTrailingZeros().toPlainString()} " +
+                com.sk.app.domain.Units.title(entry.newPackUnit)
         )
 
         is PlanEntry.New -> PlanRow(

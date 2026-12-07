@@ -1,13 +1,11 @@
 package com.sk.app.data.receipts
 
-import com.sk.app.data.db.entity.ProductEntity
 import com.sk.app.data.repo.ProductInput
 import com.sk.app.data.repo.ProductRepository
 import com.sk.app.domain.ReceiptJson
-import com.sk.app.domain.Units
 import com.sk.app.domain.UnitFamily
+import com.sk.app.domain.Units
 import java.math.BigDecimal
-import java.math.RoundingMode
 
 /**
  * Что произойдёт с каждой позицией чека.
@@ -31,6 +29,11 @@ sealed interface PlanEntry {
         override val productName: String,
         /** Новая цена упаковки с учётом упаковки продукта. */
         val newPrice: BigDecimal,
+        /** Размер упаковки продукта после импорта. */
+        val newPackQuantity: BigDecimal,
+        val newPackUnit: String,
+        /** Упаковка продукта меняется: она была задана по умолчанию. */
+        val packChanged: Boolean,
         /** Цена отличается от прежней. */
         val priceChanged: Boolean,
         /** Название из чека будет сохранено как синоним продукта. */
@@ -87,7 +90,16 @@ class ReceiptPlanner(private val products: ProductRepository) {
         val existing = findProduct(item, candidates)
         if (existing != null) {
             val detail = products.getProduct(existing.id)?.product
-            val price = detail?.let { priceForProduct(item, it) } ?: item.price
+            val pricing = com.sk.app.domain.ReceiptPricing.plan(
+                item = item,
+                pack = detail?.let {
+                    com.sk.app.domain.ReceiptPricing.Pack(
+                        quantity = it.packQuantity,
+                        unit = it.packUnit,
+                        price = it.packPrice
+                    )
+                }
+            )
             // Название из чека сохраняется синонимом, только если оно действительно
             // другое и такого синонима ещё нет: иначе в базе появятся дубли.
             val aliasNeeded = detail != null &&
@@ -101,8 +113,11 @@ class ReceiptPlanner(private val products: ProductRepository) {
                 item = item,
                 productId = existing.id,
                 productName = detail?.name ?: existing.name,
-                newPrice = price,
-                priceChanged = detail?.packPrice?.compareTo(price) != 0,
+                newPrice = pricing.price,
+                newPackQuantity = pricing.packQuantity,
+                newPackUnit = pricing.packUnit,
+                packChanged = pricing.packChanged,
+                priceChanged = detail?.packPrice?.compareTo(pricing.price) != 0,
                 aliasAdded = aliasNeeded
             )
         }
@@ -169,36 +184,6 @@ class ReceiptPlanner(private val products: ProductRepository) {
         if (product.isBlank() || normalizedItem.isBlank()) return false
         return normalizedItem.startsWith("$product ") || product.startsWith("$normalizedItem ")
     }
-
-    /**
-     * Цена упаковки продукта, выведенная из цены чека.
-     *
-     * Цена в чеке относится к упаковке из чека. Если упаковка продукта
-     * измеряется той же величиной (например, в граммах), цена пересчитывается
-     * через цену за базовую единицу. Иначе берётся цена чека как есть.
-     */
-    private fun priceForProduct(item: ReceiptJson.Item, product: ProductEntity): BigDecimal {
-        val receiptUnit = Units.byCode(item.packUnit) ?: return item.price
-        val productUnit = Units.byCode(product.packUnit) ?: return item.price
-        if (receiptUnit.family != productUnit.family) return item.price
-
-        val receiptBase = Units.convert(
-            item.packQuantity,
-            item.packUnit,
-            Units.baseUnitOf(receiptUnit.family)
-        ) ?: return item.price
-        if (receiptBase.signum() <= 0) return item.price
-
-        val productBase = Units.convert(
-            product.packQuantity,
-            product.packUnit,
-            Units.baseUnitOf(productUnit.family)
-        ) ?: return item.price
-        if (productBase.signum() <= 0) return item.price
-
-        val pricePerBase = item.price.divide(receiptBase, 6, RoundingMode.HALF_UP)
-        return pricePerBase.multiply(productBase).setScale(2, RoundingMode.HALF_UP)
-    }
 }
 
 /**
@@ -239,6 +224,11 @@ class ReceiptImporter(private val products: ProductRepository) {
         for (entry in plan.entries) {
             when (entry) {
                 is PlanEntry.Existing -> {
+                    // Упаковка по умолчанию заменяется на упаковку из чека:
+                    // «1 г» — это мера, а не то, что продают в магазине.
+                    if (entry.packChanged) {
+                        products.updatePack(entry.productId, entry.newPackQuantity, entry.newPackUnit)
+                    }
                     products.updatePrice(entry.productId, entry.newPrice, plan.receipt.currency)
                     updated++
                     if (entry.priceChanged) pricesChanged++

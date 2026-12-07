@@ -25,6 +25,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -214,12 +215,15 @@ class ShareImportTest {
         )
 
         val packet = builder.recipe(recipeId)!!
-        importer.import(sendAndReceive(packet))
+        val result = importer.import(sendAndReceive(packet))
 
+        // Каталог продуктов наполняется чеками и вручную: чужой рецепт
+        // продуктов не создаёт и цен не выдумывает.
         val created = products.allProducts().firstOrNull { it.product.name == "Яйца" }
-        assertNotNull("продукт из чужого рецепта не создан", created)
-        // Цена не выдумывается: её получатель вводит сам.
-        assertEquals(null, created!!.product.packPrice)
+        assertNull("продукт из чужого рецепта не должен создаваться", created)
+        val stored = recipes.getRecipe(result.recipeIds.first())!!
+        assertEquals("Яйца", stored.ingredients.first().name)
+        assertNull("ингредиент остаётся без продукта", stored.ingredients.first().productId)
     }
 
     @Test

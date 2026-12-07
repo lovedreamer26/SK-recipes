@@ -4,7 +4,6 @@ import androidx.room.withTransaction
 import com.sk.app.BuildConfig
 import com.sk.app.data.PhotoStorage
 import com.sk.app.data.db.SkDatabase
-import com.sk.app.data.db.entity.ProductEntity
 import com.sk.app.data.repo.CatalogRepository
 import com.sk.app.data.repo.IngredientInput
 import com.sk.app.data.repo.ProductRepository
@@ -23,8 +22,8 @@ sealed interface IngredientMatch {
     /** Найден единственный подходящий продукт — ингредиент привязан к нему. */
     data class Linked(val productId: Long) : IngredientMatch
 
-    /** Продукт создан: в базе его не было. */
-    data class Created(val productId: Long) : IngredientMatch
+    /** Продукта нет: ингредиент остаётся без связи с каталогом продуктов. */
+    data object None : IngredientMatch
 
     /** Совпадений несколько: автоматическое объединение не выполняется. */
     data object Ambiguous : IngredientMatch
@@ -40,7 +39,6 @@ data class CatalogImportResult(
     val recipesAdded: Int = 0,
     val recipesUpdated: Int = 0,
     val recipesSkipped: Int = 0,
-    val productsCreated: Int = 0,
     val productsLinked: Int = 0,
     val ambiguousProducts: Int = 0,
     val photosRestored: Int = 0,
@@ -196,7 +194,6 @@ class CatalogTransfer(
             recipesAdded = added,
             recipesUpdated = 0,
             recipesSkipped = skipped,
-            productsCreated = counts.productsCreated,
             productsLinked = counts.productsLinked,
             ambiguousProducts = counts.ambiguous,
             photosRestored = counts.photos,
@@ -207,7 +204,6 @@ class CatalogTransfer(
 
     /** Счётчики импорта — собираются по ходу дела. */
     private class ImportCounts {
-        var productsCreated: Int = 0
         var productsLinked: Int = 0
         var ambiguous: Int = 0
         var photos: Int = 0
@@ -231,10 +227,7 @@ class CatalogTransfer(
                     counts.productsLinked++
                     match.productId
                 }
-                is IngredientMatch.Created -> {
-                    counts.productsCreated++
-                    match.productId
-                }
+                IngredientMatch.None -> null
                 IngredientMatch.Ambiguous -> {
                     counts.ambiguous++
                     null
@@ -303,10 +296,13 @@ class CatalogTransfer(
      * Применяется только однозначное совпадение по нормализованному названию
      * или известному синониму: разные продукты не объединяются, а цены и
      * параметры упаковок существующих продуктов не перезаписываются.
+     *
+     * Продукта, которого нет, **не создаётся**: каталог продуктов наполняется
+     * чеками и самим пользователем, а не содержимым сборников.
      */
     suspend fun matchProduct(ingredientName: String, unit: String): IngredientMatch {
         val candidates = products.loadCandidates()
-        if (candidates.isEmpty()) return createProduct(ingredientName, unit)
+        if (candidates.isEmpty()) return IngredientMatch.None
 
         val needle = ProductMatcher.normalize(ingredientName)
         if (needle.isBlank()) return IngredientMatch.Ambiguous
@@ -321,7 +317,7 @@ class CatalogTransfer(
             if (!unitsCompatible(unit, product.packUnit)) return IngredientMatch.Incompatible
             return IngredientMatch.Linked(product.id)
         }
-        return createProduct(ingredientName, unit)
+        return IngredientMatch.None
     }
 
     /** Единицы измерения должны принадлежать одному семейству. */
@@ -330,21 +326,6 @@ class CatalogTransfer(
         val to = Units.byCode(productUnit) ?: return false
         if (from.family == com.sk.app.domain.UnitFamily.TASTE) return false
         return from.family == to.family
-    }
-
-    /** Создаёт отсутствующий продукт: без вымышленной цены. */
-    private suspend fun createProduct(name: String, unit: String): IngredientMatch {
-        val code = if (Units.isValid(unit)) unit else "g"
-        val packUnit = Units.byCode(code)?.code ?: "g"
-        val id = db.productDao().insertProduct(
-            ProductEntity(
-                name = name.trim(),
-                packQuantity = BigDecimal.ONE,
-                packUnit = packUnit,
-                packPrice = null
-            )
-        )
-        return IngredientMatch.Created(id)
     }
 
     // ------------------------------------------------------------------ экспорт

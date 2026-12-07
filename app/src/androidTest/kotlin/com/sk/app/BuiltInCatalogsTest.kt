@@ -159,6 +159,20 @@ class BuiltInCatalogsTest {
     }
 
     @Test
+    fun импортСборникаНеСоздаётПродукты() = runBlocking {
+        catalogs.bootstrapCatalogs()
+        recipes.seedCategoriesIfEmpty()
+
+        val content = builtIn.read("budget-soups")
+        transfer.importCatalog(content)
+
+        // Каталог продуктов наполняется чеками и самим пользователем:
+        // содержимое сборников его не засоряет.
+        assertEquals(0, db.productDao().count())
+        assertEquals(0, db.productDao().productCategories().size)
+    }
+
+    @Test
     fun повторныйИмпортСборникаНеСоздаётДублей() = runBlocking {
         catalogs.bootstrapCatalogs()
         recipes.seedCategoriesIfEmpty()

@@ -100,10 +100,11 @@ class SkApplication : Application() {
         super.onCreate()
         container = AppContainer(this)
         Notifications.createChannel(this)
-        // Предустановленные категории появляются при первом запуске.
+        // Предустановленные категории рецептов появляются при первом запуске.
+        // Категории продуктов не задаются: они появляются из чеков и из
+        // настроек — по мере реального использования приложения.
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             container.recipes.seedCategoriesIfEmpty()
-            container.products.seedCategoriesIfEmpty()
             // Системные каталоги «Избранное» и «Мои блюда» и перенос прежней
             // библиотеки в каталоги. Операция идемпотентна: повторный запуск
             // не создаёт ни новых каталогов, ни дублей рецептов.

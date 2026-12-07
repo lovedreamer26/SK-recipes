@@ -223,6 +223,25 @@ class ProductEditorViewModel(
 
     fun setName(value: String) = update { copy(name = value) }
     fun setCategory(value: Long?) = update { copy(categoryId = value) }
+
+    /**
+     * Новая категория продукта.
+     *
+     * Категории не заданы заранее — список пуст, пока пользователь их не
+     * заведёт. Поэтому категорию можно создать прямо здесь.
+     */
+    fun createCategory(name: String, onCreated: () -> Unit) {
+        val trimmed = name.trim()
+        if (trimmed.isEmpty()) {
+            update { copy(error = "Введите название категории") }
+            return
+        }
+        viewModelScope.launch {
+            val id = container.products.insertCategory(trimmed)
+            update { copy(categoryId = id, error = null) }
+            onCreated()
+        }
+    }
     fun setManufacturer(value: String) = update { copy(manufacturer = value) }
     fun setStore(value: String) = update { copy(store = value) }
     fun setPackQuantity(value: String) = update { copy(packQuantity = value.replace(',', '.')) }

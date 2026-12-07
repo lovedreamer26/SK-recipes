@@ -11,6 +11,7 @@ out/
 !dist/SK-1.1.0-release.apk
 !dist/SK-1.2.0-release.apk
 !dist/SK-1.3.0-release.apk
+!dist/SK-1.3.1-release.apk
 
 # Gradle
 .gradle/

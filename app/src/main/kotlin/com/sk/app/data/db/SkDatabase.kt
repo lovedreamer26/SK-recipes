@@ -57,7 +57,7 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         ReceiptEntity::class,
         ReceiptItemEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -203,9 +203,72 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к пустому каталогу продуктов.
+         *
+         * Категории продуктов больше не заданы заранее: они появляются из чеков
+         * и создаются самим пользователем. Продукты, родившиеся из ингредиентов
+         * рецептов (без цены, категории, магазина и других правок), удаляются:
+         * каталог наполняется чеками и вручную. Ингредиенты рецептов при этом
+         * остаются на месте — просто без связи с продуктом.
+         *
+         * Ссылки снимаются вручную: во время перехода внешние ключи ещё не
+         * включены, поэтому SQLite не выполнит `ON DELETE SET NULL` сам.
+         */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Категории, заданные приложением: продукты теряют ссылку на них.
+                db.execSQL(
+                    "UPDATE `products` SET `categoryId` = NULL WHERE `categoryId` IN " +
+                        "(SELECT `id` FROM `product_categories` WHERE `isCustom` = 0)"
+                )
+                db.execSQL("DELETE FROM `product_categories` WHERE `isCustom` = 0")
+
+                // Продукты, родившиеся из ингредиентов рецептов. Список
+                // собирается отдельно: условие отбора ссылается на ингредиенты,
+                // и после снятия ссылок оно перестало бы выполняться.
+                db.execSQL(
+                    "CREATE TEMPORARY TABLE IF NOT EXISTS `sk_removed_products` " +
+                        "(`id` INTEGER PRIMARY KEY)"
+                )
+                db.execSQL("DELETE FROM `sk_removed_products`")
+                db.execSQL(
+                    "INSERT INTO `sk_removed_products` (`id`) SELECT `id` FROM `products` WHERE " +
+                        "`packPrice` IS NULL AND `categoryId` IS NULL " +
+                        "AND (`manufacturer` IS NULL OR `manufacturer` = '') " +
+                        "AND (`store` IS NULL OR `store` = '') " +
+                        "AND `notes` = '' AND `packQuantity` = '1' " +
+                        "AND EXISTS (SELECT 1 FROM `recipe_ingredients` i " +
+                        "WHERE i.`productId` = `products`.`id`) " +
+                        "AND NOT EXISTS (SELECT 1 FROM `receipt_items` r " +
+                        "WHERE r.`productId` = `products`.`id`)"
+                )
+                db.execSQL(
+                    "DELETE FROM `product_aliases` WHERE `productId` IN " +
+                        "(SELECT `id` FROM `sk_removed_products`)"
+                )
+                db.execSQL(
+                    "UPDATE `recipe_ingredients` SET `productId` = NULL WHERE `productId` IN " +
+                        "(SELECT `id` FROM `sk_removed_products`)"
+                )
+                db.execSQL(
+                    "UPDATE `shopping_list_items` SET `productId` = NULL WHERE `productId` IN " +
+                        "(SELECT `id` FROM `sk_removed_products`)"
+                )
+                db.execSQL(
+                    "UPDATE `receipt_items` SET `productId` = NULL WHERE `productId` IN " +
+                        "(SELECT `id` FROM `sk_removed_products`)"
+                )
+                db.execSQL(
+                    "DELETE FROM `products` WHERE `id` IN (SELECT `id` FROM `sk_removed_products`)"
+                )
+                db.execSQL("DROP TABLE `sk_removed_products`")
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
     }
 }

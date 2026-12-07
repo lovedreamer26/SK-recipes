@@ -187,6 +187,33 @@ class ReceiptImportTest {
     }
 
     @Test
+    fun упаковкаПоУмолчаниюЗаменяетсяУпаковкойЧека() = runBlocking {
+        // Продукт из ингредиента рецепта: упаковка «1 г», цены нет.
+        products.saveProduct(
+            ProductInput(
+                name = "Молоко",
+                packQuantity = BigDecimal.ONE,
+                packUnit = "ml",
+                packPrice = null
+            )
+        )
+
+        val plan = planner.plan(parsed())
+        val milkEntry = plan.entries.first { it.item.name == "Молоко 3,2% 900 мл" }
+        assertTrue(milkEntry is PlanEntry.Existing)
+        assertTrue((milkEntry as PlanEntry.Existing).packChanged)
+        // Цена чека — как в чеке, без пересчёта в «1 мл».
+        assertEquals(0, milkEntry.newPrice.compareTo(BigDecimal("179.80")))
+
+        importer.apply(plan)
+
+        val milk = products.allProducts().first { it.product.name == "Молоко" }.product
+        assertEquals(0, milk.packPrice!!.compareTo(BigDecimal("179.80")))
+        assertEquals(0, milk.packQuantity.compareTo(BigDecimal("900")))
+        assertEquals("ml", milk.packUnit)
+    }
+
+    @Test
     fun ценаПересчитываетсяПодУпаковкуПродукта() = runBlocking {
         // В базе молоко в литровой упаковке, в чеке — 900 мл за 179,80.
         products.saveProduct(

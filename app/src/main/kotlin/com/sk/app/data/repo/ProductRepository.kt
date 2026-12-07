@@ -118,8 +118,13 @@ class ProductRepository(private val db: SkDatabase) {
 
     // ------------------------------------------------------------ категории
 
-    suspend fun insertCategory(name: String, isCustom: Boolean = true): Long =
-        dao.insertProductCategory(ProductCategoryEntity(name = name.trim(), isCustom = isCustom))
+    suspend fun insertCategory(name: String, isCustom: Boolean = true): Long {
+        val trimmed = name.trim()
+        // Категория с таким названием уже есть — возвращаем её: вставка
+        // с заменой удалила бы прежнюю категорию вместе с её продуктами.
+        findCategoryByName(trimmed)?.let { return it }
+        return dao.insertProductCategory(ProductCategoryEntity(name = trimmed, isCustom = isCustom))
+    }
 
     /** Категория по названию без учёта регистра — для чека и импорта. */
     suspend fun findCategoryByName(name: String): Long? {
@@ -131,11 +136,6 @@ class ProductRepository(private val db: SkDatabase) {
     suspend fun updateCategory(category: ProductCategoryEntity) = dao.updateProductCategory(category)
 
     suspend fun deleteCategory(id: Long) = dao.deleteProductCategory(id)
-
-    suspend fun seedCategoriesIfEmpty() {
-        if (dao.productCategories().isNotEmpty()) return
-        DEFAULT_PRODUCT_CATEGORIES.forEach { dao.insertProductCategory(ProductCategoryEntity(name = it, isCustom = false)) }
-    }
 
     // ------------------------------------------------------- подбор продукта
 
@@ -160,12 +160,4 @@ class ProductRepository(private val db: SkDatabase) {
     }
 
     suspend fun removeUnitFactor(code: String) = dao.deleteUnitFactor(code)
-
-    companion object {
-        val DEFAULT_PRODUCT_CATEGORIES = listOf(
-            "Мясо и птица", "Рыба и морепродукты", "Овощи", "Фрукты", "Молочные продукты",
-            "Яйца", "Крупы", "Макаронные изделия", "Мука и выпечка", "Масла", "Специи",
-            "Соусы", "Напитки", "Другое"
-        )
-    }
 }

@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
@@ -143,7 +145,8 @@ fun ProductsScreen(
                     item {
                         EmptyState(
                             title = "Каталог пуст",
-                            message = "Добавьте продукты с их фактическими магазинными ценами — они используются во всех рецептах.",
+                            message = "Здесь появятся продукты из чеков и те, что вы заведёте сами. " +
+                                "Цены из чеков используются во всех рецептах.",
                             icon = Icons.Filled.Add
                         )
                     }
@@ -423,11 +426,22 @@ fun ProductEditorScreen(
     }
 
     if (showCategoryPicker) {
+        var newCategory by remember { mutableStateOf("") }
         AlertDialog(
             onDismissRequest = { showCategoryPicker = false },
             title = { Text("Категория продукта") },
             text = {
-                Column {
+                Column(
+                    modifier = Modifier.verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    if (state.categories.isEmpty()) {
+                        Text(
+                            "Категорий пока нет. Заведите первую — например, «Овощи».",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
                     state.categories.forEach { category ->
                         TextButton(
                             onClick = {
@@ -437,9 +451,26 @@ fun ProductEditorScreen(
                             modifier = Modifier.fillMaxWidth()
                         ) { Text(category.name, modifier = Modifier.fillMaxWidth()) }
                     }
+                    OutlinedTextField(
+                        value = newCategory,
+                        onValueChange = { newCategory = it },
+                        label = { Text("Новая категория") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
                 }
             },
-            confirmButton = { TextButton(onClick = { showCategoryPicker = false }) { Text("Закрыть") } }
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.createCategory(newCategory) { showCategoryPicker = false }
+                    },
+                    enabled = newCategory.isNotBlank()
+                ) { Text("Добавить") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showCategoryPicker = false }) { Text("Закрыть") }
+            }
         )
     }
 

@@ -247,6 +247,7 @@ fun ReceiptPasteScreen(
                         Text(
                             text = if (row.isExisting) {
                                 "Обновит цену у «${row.productName}»" +
+                                    if (row.packChanged) ", упаковка станет ${row.newPackText}" else "" +
                                     if (row.aliasAdded) " и сохранит название из чека как синоним" else ""
                             } else {
                                 "Создаст новый продукт «${row.productName}»"

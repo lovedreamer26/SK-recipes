@@ -165,7 +165,6 @@ class ShareImporter(
             val unit = if (Units.isValid(item.unit)) item.unit else "g"
             val productId = when (val match = transfer.matchProduct(item.name, unit)) {
                 is com.sk.app.data.catalog.IngredientMatch.Linked -> match.productId
-                is com.sk.app.data.catalog.IngredientMatch.Created -> match.productId
                 else -> null
             }
             ingredientInputs += IngredientInput(
