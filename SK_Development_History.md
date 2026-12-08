@@ -10,12 +10,12 @@
 | Параметр | Значение |
 |---|---|
 | Проект | SK — семейная кулинарная библиотека |
-| Версия | 1.7.0 (versionCode 9) |
+| Версия | 1.7.1 (versionCode 10) |
 | Платформа | Android, minSdk 26, targetSdk 35, compileSdk 35 |
 | Язык интерфейса | русский |
 | Пакет | `com.sk.app` (debug — `com.sk.app.debug`) |
 | Начало разработки | 2026-12-03 |
-| Текущий релиз | v1.7.0 — «Что посмотреть?» 2.0: медиатрекер с базой TMDB |
+| Текущий релиз | v1.7.1 — инструкция по ключу TMDB в настройках раздела |
 | Исходный код | каталог `SK/` (Gradle Kotlin DSL, один модуль `:app`) |
 
 ---
@@ -528,6 +528,18 @@ SHA-256 `FCDB4D4A79D1F3F60887B2735804804FC3C2C2E3791B7AB9A1328050CE8D8247`).
 | Домен | `domain/MediaWork.kt`, `domain/MediaList.kt`, `domain/MediaTmdbMatcher.kt`, `domain/MediaMatchCodec.kt` |
 | Данные | `data/db/entity/MediaExtraEntities.kt`, `data/db/dao/MediaListDao.kt`, `MediaEpisodeDao.kt`, `MediaFranchiseDao.kt`, `TmdbCacheDao.kt` |
 | Интерфейс | `ui/leisure/watch/WatchApp.kt`, `WatchHomeScreen.kt`, `WatchSearchScreen.kt`, `WatchCollectionScreen.kt`, `WatchListsScreen.kt`, `WatchDetailScreen.kt`, `WatchSettingsScreen.kt`, `WatchImage.kt`, `WatchViewModel.kt` |
+
+### Версия 1.7.1 — инструкция по ключу TMDB в настройках раздела
+
+По просьбе владельца экран «Настройки «Что посмотреть?»» дополнен понятной
+подсказкой, как получить ключ TMDB: три шага прямо в приложении, кнопка
+«Открыть сайт TMDB» (ведёт на страницу выдачи ключа) и ссылка на регистрацию
+для тех, у кого ещё нет аккаунта. Ссылка на регистрацию выделена цветом и
+подчёркиванием — её видно сразу. Отдельный помощник открытия внешних адресов
+вынесен в `ui/common/ExternalLinks.kt`.
+
+Изменения только в интерфейсе: база, формат ответа ChatGPT, резервная копия и
+идентификатор пакета `com.sk.app` не тронуты, миграция не требуется.
 
 ## 3. Ключевые технические решения
 
