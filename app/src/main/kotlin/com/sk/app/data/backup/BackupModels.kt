@@ -183,7 +183,77 @@ data class BackupMediaTitle(
     val isFavorite: Boolean = false,
     val addedAt: Long = 0,
     val startedAt: Long? = null,
-    val finishedAt: Long? = null
+    val finishedAt: Long? = null,
+    /** Идентификатор TMDB. */
+    val tmdbId: Int? = null,
+    /** Тип произведения в TMDB. */
+    val tmdbType: String? = null,
+    /** Путь фонового изображения в TMDB. */
+    val backdropPath: String? = null,
+    /** Путь постера в TMDB: нужен, чтобы скачать картинку заново. */
+    val tmdbPosterPath: String? = null,
+    val voteAverage: Double? = null,
+    val voteCount: Int? = null,
+    val runtime: Int? = null,
+    val originalLanguage: String? = null,
+    val tmdbStatus: String? = null,
+    val collectionId: Int? = null,
+    val collectionName: String? = null,
+    val lastSyncedAt: Long? = null,
+    /** Кандидаты неоднозначного совпадения — сохраняются как есть. */
+    val matchCandidates: String? = null
+)
+
+/** Пользовательская подборка. */
+@Serializable
+data class BackupMediaList(
+    val id: String,
+    val name: String,
+    val description: String = "",
+    val coverFile: String? = null,
+    val createdAt: Long = 0,
+    val updatedAt: Long = 0,
+    val sortOrder: Int = 0,
+    val isFavorite: Boolean = false
+)
+
+/** Произведение в подборке. */
+@Serializable
+data class BackupMediaListItem(
+    val listId: String,
+    val titleIndex: Int,
+    val sortOrder: Int = 0,
+    val addedAt: Long = 0
+)
+
+/** Отметка о просмотренном эпизоде. */
+@Serializable
+data class BackupMediaEpisode(
+    val titleIndex: Int,
+    val seasonNumber: Int,
+    val episodeNumber: Int,
+    val watchedAt: Long = 0
+)
+
+/** Кинофраншиза. */
+@Serializable
+data class BackupMediaFranchise(
+    val id: Int,
+    val name: String,
+    val overview: String = "",
+    val posterPath: String? = null,
+    val backdropPath: String? = null,
+    val addedAt: Long = 0,
+    val updatedAt: Long = 0,
+    val sortOrder: Int = 0
+)
+
+/** Произведение в кинофраншизе. */
+@Serializable
+data class BackupMediaFranchiseItem(
+    val franchiseId: Int,
+    val titleIndex: Int,
+    val sortOrder: Int = 0
 )
 
 /** Каталог покупок. */
@@ -301,6 +371,16 @@ data class BackupPayload(
     val shoppingLists: List<BackupShoppingList> = emptyList(),
     /** Коллекция произведений — пусто в копиях, сделанных до раздела «Досуг». */
     val mediaTitles: List<BackupMediaTitle> = emptyList(),
+    /** Подборки — пусто в копиях, сделанных до версии 1.7. */
+    val mediaLists: List<BackupMediaList> = emptyList(),
+    /** Состав подборок. */
+    val mediaListItems: List<BackupMediaListItem> = emptyList(),
+    /** Отметки о просмотренных эпизодах. */
+    val mediaEpisodes: List<BackupMediaEpisode> = emptyList(),
+    /** Кинофраншизы. */
+    val mediaFranchises: List<BackupMediaFranchise> = emptyList(),
+    /** Состав кинофраншиз. */
+    val mediaFranchiseItems: List<BackupMediaFranchiseItem> = emptyList(),
     /** Каталоги покупок — пусто в копиях, сделанных до раздела «Покупки». */
     val purchaseCatalogs: List<BackupPurchaseCatalog> = emptyList(),
     /** Карточки товаров покупок. */

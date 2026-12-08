@@ -58,6 +58,7 @@ import kotlinx.coroutines.launch
 
 /** Параметры подбора на экране. */
 data class RecommendUiState(
+    val scenario: MediaPrompt.Scenario = MediaPrompt.Scenario.DEFAULT,
     val types: Set<MediaType> = emptySet(),
     val genres: String = "",
     val excludedGenres: String = "",
@@ -67,6 +68,8 @@ data class RecommendUiState(
     val useHistory: Boolean = true,
     val usePlanned: Boolean = false,
     val useWatching: Boolean = false,
+    val useFavorites: Boolean = false,
+    val excludeWatched: Boolean = true,
     val titles: List<MediaTitle> = emptyList()
 )
 
@@ -117,10 +120,40 @@ class RecommendViewModel(private val container: AppContainer) : ViewModel() {
         _state.value = _state.value.copy(useWatching = value)
     }
 
+    fun setUseFavorites(value: Boolean) {
+        _state.value = _state.value.copy(useFavorites = value)
+    }
+
+    fun setExcludeWatched(value: Boolean) {
+        _state.value = _state.value.copy(excludeWatched = value)
+    }
+
+    /**
+     * Выбор сценария.
+     *
+     * Сценарий задаёт основу подбора; отдельные настройки можно поправить
+     * вручную после выбора.
+     */
+    fun setScenario(value: MediaPrompt.Scenario) {
+        _state.value = _state.value.copy(
+            scenario = value,
+            types = value.types.toSet(),
+            genres = value.genres.joinToString(", "),
+            count = value.count,
+            period = value.period,
+            wishes = value.wishes,
+            useHistory = value.useHistory,
+            usePlanned = value.usePlanned,
+            useWatching = value.useWatching,
+            useFavorites = value.useFavorites
+        )
+    }
+
     /** Промт первого этапа: читаемые рекомендации. */
     fun buildPrompt(): String {
         val current = _state.value
         val request = MediaPrompt.Request(
+            scenario = current.scenario,
             types = current.types.toList(),
             genres = splitList(current.genres),
             excludedGenres = splitList(current.excludedGenres),
@@ -129,7 +162,9 @@ class RecommendViewModel(private val container: AppContainer) : ViewModel() {
             wishes = current.wishes,
             useHistory = current.useHistory,
             usePlanned = current.usePlanned,
-            useWatching = current.useWatching
+            useWatching = current.useWatching,
+            useFavorites = current.useFavorites,
+            excludeWatched = current.excludeWatched
         )
         return MediaPrompt.buildPrompt(request, context())
     }
@@ -140,11 +175,25 @@ class RecommendViewModel(private val container: AppContainer) : ViewModel() {
     /** Данные коллекции для промта. */
     private fun context(): MediaPrompt.Context {
         val titles = _state.value.titles
+        val watched = titles.filter { it.status == MediaStatus.WATCHED }
+        val genres = titles
+            .flatMap { it.genres }
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .groupingBy { it.lowercase() }
+            .eachCount()
+            .entries
+            .sortedByDescending { it.value }
+            .take(6)
+            .map { it.key }
         return MediaPrompt.Context(
             existingTitles = titles.map { it.title },
-            watched = titles.filter { it.status == MediaStatus.WATCHED }.map { describe(it) },
+            watched = watched.map { describe(it) },
             planned = titles.filter { it.status == MediaStatus.PLANNED }.map { it.title },
-            watching = titles.filter { it.status == MediaStatus.WATCHING }.map { it.title }
+            watching = titles.filter { it.status == MediaStatus.WATCHING }.map { it.title },
+            favorites = titles.filter { it.isFavorite }.map { it.title },
+            topGenres = genres,
+            watchedTitles = watched.map { it.title }
         )
     }
 
@@ -204,6 +253,23 @@ fun RecommendScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            SectionCard(title = "Сценарий") {
+                Text(
+                    text = state.scenario.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(MediaPrompt.Scenario.entries.toList()) { scenario ->
+                        FilterChip(
+                            selected = state.scenario == scenario,
+                            onClick = { viewModel.setScenario(scenario) },
+                            label = { Text(scenario.title) }
+                        )
+                    }
+                }
+            }
+
             SectionCard(title = "Тип произведений") {
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     items(MediaType.entries.toList()) { type ->
@@ -262,6 +328,8 @@ fun RecommendScreen(
                 ToggleRow("Историю просмотров, оценки и комментарии", state.useHistory, viewModel::setUseHistory)
                 ToggleRow("Запланированные произведения", state.usePlanned, viewModel::setUsePlanned)
                 ToggleRow("Текущие просмотры", state.useWatching, viewModel::setUseWatching)
+                ToggleRow("Избранное", state.useFavorites, viewModel::setUseFavorites)
+                ToggleRow("Не предлагать уже просмотренное", state.excludeWatched, viewModel::setExcludeWatched)
             }
 
             Button(

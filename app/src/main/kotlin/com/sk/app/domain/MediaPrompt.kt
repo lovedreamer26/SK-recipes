@@ -6,6 +6,10 @@ package com.sk.app.domain
  * Работа идёт в два этапа, как и в разделе кухни:
  * сначала ChatGPT показывает рекомендации обычным читаемым текстом,
  * затем — по команде пользователя — выдаёт технический JSON для импорта.
+ *
+ * Сценарий задаёт характер подбора: что именно искать и какие данные о
+ * коллекции видит модель. Формат ответа остаётся прежним, поэтому промты
+ * и раньше подготовленные ответы остаются совместимыми.
  */
 object MediaPrompt {
 
@@ -15,8 +19,95 @@ object MediaPrompt {
     /** Версия схемы ответа. */
     const val SCHEMA_VERSION = 1
 
+    /**
+     * Сценарии подбора.
+     *
+     * Каждый сценарий — готовая настройка: типы, жанры, количество и то,
+     * какие сведения о коллекции видит модель.
+     */
+    enum class Scenario(
+        val title: String,
+        val description: String,
+        val types: List<MediaType> = emptyList(),
+        val genres: List<String> = emptyList(),
+        val count: Int = 10,
+        val period: String = "",
+        val wishes: String = "",
+        val useHistory: Boolean = true,
+        val usePlanned: Boolean = false,
+        val useWatching: Boolean = false,
+        val useFavorites: Boolean = false
+    ) {
+        SIMILAR(
+            title = "Похожее на любимое",
+            description = "По оценкам и комментариям к просмотренному",
+            count = 10,
+            useHistory = true
+        ),
+        SAME_GENRES(
+            title = "В том же духе",
+            description = "По любимым жанрам и типам произведений",
+            count = 10,
+            useHistory = true,
+            useFavorites = true
+        ),
+        NEW_RELEASE(
+            title = "Новое и свежее",
+            description = "Свежие премьеры и недавние хиты",
+            count = 12,
+            period = "последние два года",
+            wishes = "Предпочитай недавние премьеры и новинки, о которых стоит поговорить."
+        ),
+        MOOD(
+            title = "Под настроение",
+            description = "По вашему пожеланию: жанр, темп, настроение",
+            count = 8,
+            wishes = "Подбери под настроение, которое описал пользователь."
+        ),
+        LIGHT(
+            title = "Лёгкое и на один вечер",
+            description = "Короткое и не тяжёлое",
+            count = 8,
+            wishes = "Короткие фильмы или сериалы, которые можно посмотреть за один вечер."
+        ),
+        FAMILY(
+            title = "Всей семьёй",
+            description = "То, что смотрят вместе",
+            types = listOf(MediaType.MOVIE, MediaType.CARTOON, MediaType.ANIMATED_SERIES),
+            count = 8,
+            wishes = "Подбери то, что можно смотреть всей семьёй."
+        ),
+        FOR_FRIENDS(
+            title = "Посмотреть с друзьями",
+            description = "По вкусу тех, кого вы отметили в избранном",
+            count = 8,
+            useFavorites = true,
+            useHistory = true
+        ),
+        LONG_TAIL(
+            title = "Забытое и отложенное",
+            description = "По отложенным и брошенным произведениям",
+            count = 8,
+            usePlanned = true,
+            useWatching = true
+        ),
+        CONTINUATION(
+            title = "Продолжения и похожие",
+            description = "Продолжения текущих просмотров и похожие на них",
+            count = 8,
+            useWatching = true,
+            usePlanned = true
+        );
+
+        companion object {
+            /** Сценарий по умолчанию. */
+            val DEFAULT = SIMILAR
+        }
+    }
+
     /** Параметры подбора. Все поля необязательны. */
     data class Request(
+        val scenario: Scenario = Scenario.DEFAULT,
         val types: List<MediaType> = emptyList(),
         val genres: List<String> = emptyList(),
         val excludedGenres: List<String> = emptyList(),
@@ -25,8 +116,28 @@ object MediaPrompt {
         val wishes: String = "",
         val useHistory: Boolean = true,
         val usePlanned: Boolean = false,
-        val useWatching: Boolean = false
-    )
+        val useWatching: Boolean = false,
+        /** Учитывать избранное — как признак вкуса. */
+        val useFavorites: Boolean = false,
+        /** Не предлагать то, что уже просмотрено. */
+        val excludeWatched: Boolean = true
+    ) {
+        companion object {
+            /** Запрос по сценарию: сценарий задаёт основу. */
+            fun of(scenario: Scenario): Request = Request(
+                scenario = scenario,
+                types = scenario.types,
+                genres = scenario.genres,
+                count = scenario.count,
+                period = scenario.period,
+                wishes = scenario.wishes,
+                useHistory = scenario.useHistory,
+                usePlanned = scenario.usePlanned,
+                useWatching = scenario.useWatching,
+                useFavorites = scenario.useFavorites
+            )
+        }
+    }
 
     /** Данные коллекции, которые видны модели. */
     data class Context(
@@ -37,7 +148,13 @@ object MediaPrompt {
         /** Запланированные. */
         val planned: List<String> = emptyList(),
         /** Текущие просмотры. */
-        val watching: List<String> = emptyList()
+        val watching: List<String> = emptyList(),
+        /** Избранное — как признак вкуса. */
+        val favorites: List<String> = emptyList(),
+        /** Любимые жанры по просмотренному и избранному. */
+        val topGenres: List<String> = emptyList(),
+        /** Названия просмотренных — их не предлагать повторно. */
+        val watchedTitles: List<String> = emptyList()
     )
 
     /** Инструкция первого этапа: читаемый список рекомендаций. */
@@ -82,7 +199,7 @@ object MediaPrompt {
         appendLine("""      "year": 2014,""")
         appendLine("""      "genres": ["фантастика", "драма"],""")
         appendLine("""      "description": "Астронавты отправляются сквозь червоточину времени.",""")
-        appendLine("""      "reason": "Похоже на то, что вам понравилось в «Гравитации»."""")
+        appendLine("""      "reason": "Похоже на то, что вам понравилось в «Гравитации».""")
         appendLine("""    }""")
         appendLine("""  ]""")
         appendLine("""}""")
@@ -98,6 +215,7 @@ object MediaPrompt {
         appendLine(INSTRUCTIONS)
         appendLine()
         appendLine(MARKER)
+        appendLine("- Сценарий: ${request.scenario.title} — ${request.scenario.description}")
         appendLine("- Нужно рекомендаций: ${request.count.coerceIn(1, 50)}")
         if (request.types.isNotEmpty()) {
             appendLine("- Тип произведений: ${request.types.joinToString(", ") { it.title.lowercase() }}")
@@ -126,7 +244,10 @@ object MediaPrompt {
         if (request.useWatching) {
             appendLine("- Текущие просмотры — не предлагай продолжения того, что уже смотрится.")
         }
-        if (!request.useHistory && !request.usePlanned && !request.useWatching) {
+        if (request.useFavorites) {
+            appendLine("- Избранное — по нему виден вкус пользователя.")
+        }
+        if (!request.useHistory && !request.usePlanned && !request.useWatching && !request.useFavorites) {
             appendLine("- Ничего: об истории пользователя не известно, подбирай по пожеланиям.")
         }
 
@@ -134,6 +255,15 @@ object MediaPrompt {
             appendLine()
             appendLine("ИСТОРИЯ ПРОСМОТРОВ (с оценками и комментариями)")
             context.watched.forEach { appendLine("- $it") }
+        }
+        if (context.favorites.isNotEmpty() && request.useFavorites) {
+            appendLine()
+            appendLine("ИЗБРАННОЕ")
+            context.favorites.forEach { appendLine("- $it") }
+        }
+        if (context.topGenres.isNotEmpty()) {
+            appendLine()
+            appendLine("ЛЮБИМЫЕ ЖАНРЫ: ${context.topGenres.joinToString(", ")}")
         }
         if (context.planned.isNotEmpty() && request.usePlanned) {
             appendLine()
@@ -149,6 +279,11 @@ object MediaPrompt {
             appendLine()
             appendLine("УЖЕ ЕСТЬ В КОЛЛЕКЦИИ — НЕ ПРЕДЛАГАЙ ЭТИ")
             context.existingTitles.forEach { appendLine("- $it") }
+        }
+        if (request.excludeWatched && context.watchedTitles.isNotEmpty()) {
+            appendLine()
+            appendLine("УЖЕ ПОСМОТРЕНО — НЕ ПРЕДЛАГАЙ ЭТИ СНОВА")
+            context.watchedTitles.forEach { appendLine("- $it") }
         }
     }
 

@@ -38,4 +38,16 @@ interface MediaDao {
 
     @Query("SELECT COUNT(*) FROM `media_titles`")
     suspend fun count(): Int
+
+    /** Карточка, уже связанная с произведением TMDB. */
+    @Query("SELECT * FROM `media_titles` WHERE `tmdbId` = :tmdbId AND `tmdbType` = :tmdbType LIMIT 1")
+    suspend fun findByTmdb(tmdbId: Int, tmdbType: String): MediaTitleEntity?
+
+    /** Карточки с указанными статусами — для витрин главного экрана. */
+    @Query("SELECT * FROM `media_titles` WHERE `status` IN (:statuses) ORDER BY `updatedAt` DESC LIMIT :limit")
+    suspend fun recentByStatuses(statuses: List<String>, limit: Int): List<MediaTitleEntity>
+
+    /** Карточки с указанными статусами — потоком. */
+    @Query("SELECT * FROM `media_titles` WHERE `status` IN (:statuses) ORDER BY `updatedAt` DESC")
+    fun observeByStatuses(statuses: List<String>): Flow<List<MediaTitleEntity>>
 }

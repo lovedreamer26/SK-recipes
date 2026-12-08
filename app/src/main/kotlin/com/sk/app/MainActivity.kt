@@ -40,10 +40,7 @@ import com.sk.app.ui.create.PasteResponseScreen
 import com.sk.app.ui.create.decodeDraft
 import com.sk.app.ui.home.HomeScreen
 import com.sk.app.ui.home.defaultSections
-import com.sk.app.ui.leisure.LeisureScreen
-import com.sk.app.ui.leisure.defaultLeisureTools
 import com.sk.app.ui.leisure.watchlist.BulkAddScreen
-import com.sk.app.ui.leisure.watchlist.MediaDetailScreen
 import com.sk.app.ui.leisure.watchlist.MediaEditorScreen
 import com.sk.app.ui.leisure.watchlist.MediaExportScreen
 import com.sk.app.ui.leisure.watchlist.MediaImportScreen
@@ -51,7 +48,10 @@ import com.sk.app.ui.leisure.watchlist.MediaStatsScreen
 import com.sk.app.ui.leisure.watchlist.QuickAddScreen
 import com.sk.app.ui.leisure.watchlist.RandomPickScreen
 import com.sk.app.ui.leisure.watchlist.RecommendScreen
-import com.sk.app.ui.leisure.watchlist.WatchlistScreen
+import com.sk.app.ui.leisure.watch.WatchApp
+import com.sk.app.ui.leisure.watch.WatchDetailScreen
+import com.sk.app.ui.leisure.watch.WatchSettingsScreen
+import com.sk.app.domain.TmdbType
 import com.sk.app.ui.nav.KitchenDestination
 import com.sk.app.ui.nav.Routes
 import com.sk.app.ui.products.ProductDetailScreen
@@ -316,39 +316,69 @@ fun SkApp() {
             }
 
             composable(Routes.LEISURE) {
-                LeisureScreen(
-                    tools = defaultLeisureTools(Routes.WATCHLIST),
-                    onOpenTool = { navController.navigate(it.route) },
-                    onBack = { navController.popBackStack() }
-                )
-            }
-
-            composable(Routes.WATCHLIST) {
-                WatchlistScreen(
+                WatchApp(
                     onBack = { navController.popBackStack() },
-                    onOpenTitle = { navController.navigate(Routes.mediaDetail(it)) },
-                    onCreateTitle = { navController.navigate(Routes.mediaEditor()) },
-                    onQuickAdd = { navController.navigate(Routes.MEDIA_QUICK_ADD) },
-                    onBulkAdd = { navController.navigate(Routes.MEDIA_BULK_ADD) },
-                    onRecommend = { navController.navigate(Routes.MEDIA_RECOMMEND) },
-                    onImport = { navController.navigate(Routes.MEDIA_IMPORT) },
-                    onRandom = { navController.navigate(Routes.MEDIA_RANDOM) },
-                    onStats = { navController.navigate(Routes.MEDIA_STATS) },
-                    onExport = { navController.navigate(Routes.MEDIA_EXPORT) }
+                    onOpenTitle = { navController.navigate(Routes.watchTitle(it)) },
+                    onOpenWork = { id, type -> navController.navigate(Routes.watchWork(id, type.code)) },
+                    onOpenTool = { tool ->
+                        val route = when (tool) {
+                            "quick" -> Routes.MEDIA_QUICK_ADD
+                            "bulk" -> Routes.MEDIA_BULK_ADD
+                            "recommend" -> Routes.MEDIA_RECOMMEND
+                            "import" -> Routes.MEDIA_IMPORT
+                            "random" -> Routes.MEDIA_RANDOM
+                            "stats" -> Routes.MEDIA_STATS
+                            "export" -> Routes.MEDIA_EXPORT
+                            else -> Routes.MEDIA_QUICK_ADD
+                        }
+                        navController.navigate(route)
+                    },
+                    onOpenSettings = { navController.navigate(Routes.WATCH_SETTINGS) }
                 )
             }
 
             composable(
-                route = Routes.MEDIA_DETAIL,
+                route = Routes.WATCH_TITLE,
                 arguments = listOf(navArgument("titleId") { type = NavType.LongType })
             ) { entry ->
                 val id = entry.arguments?.getLong("titleId") ?: 0L
-                MediaDetailScreen(
+                WatchDetailScreen(
                     titleId = id,
+                    tmdbId = null,
+                    tmdbType = null,
                     onBack = { navController.popBackStack() },
-                    onEdit = { navController.navigate(Routes.mediaEditor(it)) },
-                    onDeleted = { navController.popBackStack() }
+                    onOpenTitle = { navController.navigate(Routes.watchTitle(it)) },
+                    onOpenWork = { workId, type ->
+                        navController.navigate(Routes.watchWork(workId, type.code))
+                    },
+                    onOpenLists = { navController.popBackStack() }
                 )
+            }
+
+            composable(
+                route = Routes.WATCH_WORK,
+                arguments = listOf(
+                    navArgument("tmdbId") { type = NavType.IntType },
+                    navArgument("tmdbType") { type = NavType.StringType }
+                )
+            ) { entry ->
+                val id = entry.arguments?.getInt("tmdbId") ?: 0
+                val type = entry.arguments?.getString("tmdbType").orEmpty()
+                WatchDetailScreen(
+                    titleId = null,
+                    tmdbId = id,
+                    tmdbType = TmdbType.byCode(type),
+                    onBack = { navController.popBackStack() },
+                    onOpenTitle = { navController.navigate(Routes.watchTitle(it)) },
+                    onOpenWork = { workId, workType ->
+                        navController.navigate(Routes.watchWork(workId, workType.code))
+                    },
+                    onOpenLists = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.WATCH_SETTINGS) {
+                WatchSettingsScreen(onBack = { navController.popBackStack() })
             }
 
             composable(

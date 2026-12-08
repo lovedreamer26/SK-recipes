@@ -174,16 +174,23 @@ class MediaImportViewModel(private val container: AppContainer) : ViewModel() {
             var created = 0
             var merged = 0
             var skipped = 0
+            var filled = 0
+            var ambiguous = 0
             selected.forEach { item ->
                 when {
                     item.duplicate != null && item.resolution == DuplicateResolution.SKIP -> skipped++
                     item.duplicate != null && item.resolution == DuplicateResolution.MERGE -> {
-                        container.media.mergeInto(item.duplicate.existing, item.draft)
+                        val id = container.media.mergeInto(item.duplicate.existing, item.draft)
                         merged++
+                        when (container.mediaEnricher.enrich(id, item.draft)) {
+                            com.sk.app.data.repo.MediaEnrichOutcome.FILLED -> filled++
+                            com.sk.app.data.repo.MediaEnrichOutcome.AMBIGUOUS -> ambiguous++
+                            else -> Unit
+                        }
                     }
 
                     else -> {
-                        container.media.save(
+                        val id = container.media.save(
                             com.sk.app.data.repo.MediaTitleInput(
                                 title = item.draft.title,
                                 originalTitle = item.draft.originalTitle,
@@ -197,6 +204,12 @@ class MediaImportViewModel(private val container: AppContainer) : ViewModel() {
                             )
                         )
                         created++
+                        // Сразу ищем произведение в базе TMDB и заполняем карточку.
+                        when (container.mediaEnricher.enrich(id, item.draft)) {
+                            com.sk.app.data.repo.MediaEnrichOutcome.FILLED -> filled++
+                            com.sk.app.data.repo.MediaEnrichOutcome.AMBIGUOUS -> ambiguous++
+                            else -> Unit
+                        }
                     }
                 }
             }
@@ -204,6 +217,8 @@ class MediaImportViewModel(private val container: AppContainer) : ViewModel() {
             if (created > 0) parts += "добавлено $created"
             if (merged > 0) parts += "дополнено $merged"
             if (skipped > 0) parts += "пропущено $skipped"
+            if (filled > 0) parts += "уточнено по TMDB $filled"
+            if (ambiguous > 0) parts += "нужен выбор для $ambiguous"
             _state.value = _state.value.copy(
                 isWorking = false,
                 message = parts.joinToString(", ").ifEmpty { "Импортировано" },

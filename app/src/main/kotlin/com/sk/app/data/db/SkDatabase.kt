@@ -10,14 +10,23 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sk.app.data.db.dao.CatalogDao
 import com.sk.app.data.db.dao.CookingDao
 import com.sk.app.data.db.dao.MediaDao
+import com.sk.app.data.db.dao.MediaEpisodeDao
+import com.sk.app.data.db.dao.MediaFranchiseDao
+import com.sk.app.data.db.dao.MediaListDao
 import com.sk.app.data.db.dao.ProductDao
 import com.sk.app.data.db.dao.PurchaseDao
 import com.sk.app.data.db.dao.ReceiptDao
 import com.sk.app.data.db.dao.RecipeDao
 import com.sk.app.data.db.dao.ShoppingDao
+import com.sk.app.data.db.dao.TmdbCacheDao
 import com.sk.app.data.db.entity.ActiveTimerEntity
 import com.sk.app.data.db.entity.CatalogEntity
 import com.sk.app.data.db.entity.CookingSessionEntity
+import com.sk.app.data.db.entity.MediaEpisodeEntity
+import com.sk.app.data.db.entity.MediaFranchiseEntity
+import com.sk.app.data.db.entity.MediaFranchiseItemEntity
+import com.sk.app.data.db.entity.MediaListEntity
+import com.sk.app.data.db.entity.MediaListItemEntity
 import com.sk.app.data.db.entity.MediaTitleEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
@@ -42,6 +51,7 @@ import com.sk.app.data.db.entity.RecipeTimerEntity
 import com.sk.app.data.db.entity.ShoppingListEntity
 import com.sk.app.data.db.entity.ShoppingListItemEntity
 import com.sk.app.data.db.entity.ShoppingListRecipeEntity
+import com.sk.app.data.db.entity.TmdbCacheEntity
 import com.sk.app.data.db.entity.UnitFactorEntity
 
 @Database(
@@ -73,9 +83,15 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         PurchaseHistoryEntity::class,
         PurchaseGoalEntity::class,
         PurchaseComparisonEntity::class,
-        PurchaseComparisonItemEntity::class
+        PurchaseComparisonItemEntity::class,
+        MediaListEntity::class,
+        MediaListItemEntity::class,
+        MediaEpisodeEntity::class,
+        MediaFranchiseEntity::class,
+        MediaFranchiseItemEntity::class,
+        TmdbCacheEntity::class
     ],
-    version = 7,
+    version = 8,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -88,6 +104,10 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun catalogDao(): CatalogDao
     abstract fun receiptDao(): ReceiptDao
     abstract fun mediaDao(): MediaDao
+    abstract fun mediaListDao(): MediaListDao
+    abstract fun mediaEpisodeDao(): MediaEpisodeDao
+    abstract fun mediaFranchiseDao(): MediaFranchiseDao
+    abstract fun tmdbCacheDao(): TmdbCacheDao
     abstract fun purchaseDao(): PurchaseDao
 
     companion object {
@@ -436,6 +456,102 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к «Что посмотреть?» 2.0: связь с TMDB и новые таблицы.
+         *
+         * Переход неразрушающий: прежние таблицы кухни, чеков, досуга и покупок
+         * не трогаются, прежние карточки произведений остаются читаемыми как есть.
+         * В `media_titles` добавляются только необязательные поля TMDB, а рядом
+         * появляются таблицы подборок, отметок об эпизодах, кинофраншиз и кэша.
+         */
+        val MIGRATION_7_8 = object : Migration(7, 8) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `tmdbId` INTEGER")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `tmdbType` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `backdropPath` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `tmdbPosterPath` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `voteAverage` REAL")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `voteCount` INTEGER")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `runtime` INTEGER")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `originalLanguage` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `tmdbStatus` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `collectionId` INTEGER")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `collectionName` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `lastSyncedAt` INTEGER")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `matchCandidates` TEXT")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_titles_tmdbId` ON `media_titles` (`tmdbId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `media_lists` (" +
+                        "`id` TEXT NOT NULL, `name` TEXT NOT NULL, `description` TEXT NOT NULL, " +
+                        "`coverPath` TEXT, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, `isFavorite` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_lists_sortOrder` ON `media_lists` (`sortOrder`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `media_list_items` (" +
+                        "`listId` TEXT NOT NULL, `titleId` INTEGER NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, `addedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`listId`, `titleId`), " +
+                        "FOREIGN KEY(`listId`) REFERENCES `media_lists`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`titleId`) REFERENCES `media_titles`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_list_items_titleId` ON `media_list_items` (`titleId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `media_episodes` (" +
+                        "`titleId` INTEGER NOT NULL, `seasonNumber` INTEGER NOT NULL, " +
+                        "`episodeNumber` INTEGER NOT NULL, `watchedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`titleId`, `seasonNumber`, `episodeNumber`), " +
+                        "FOREIGN KEY(`titleId`) REFERENCES `media_titles`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_episodes_titleId` ON `media_episodes` (`titleId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `media_franchises` (" +
+                        "`id` INTEGER NOT NULL, `name` TEXT NOT NULL, `overview` TEXT NOT NULL, " +
+                        "`posterPath` TEXT, `backdropPath` TEXT, " +
+                        "`addedAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, PRIMARY KEY(`id`))"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_franchises_sortOrder` ON `media_franchises` (`sortOrder`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `media_franchise_items` (" +
+                        "`franchiseId` INTEGER NOT NULL, `titleId` INTEGER NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, PRIMARY KEY(`franchiseId`, `titleId`), " +
+                        "FOREIGN KEY(`franchiseId`) REFERENCES `media_franchises`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`titleId`) REFERENCES `media_titles`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_franchise_items_titleId` ON `media_franchise_items` (`titleId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `tmdb_cache` (" +
+                        "`cacheKey` TEXT NOT NULL, `kind` TEXT NOT NULL, `payload` TEXT NOT NULL, " +
+                        "`fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`cacheKey`))"
+                )
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
                 .addMigrations(
@@ -444,7 +560,8 @@ abstract class SkDatabase : RoomDatabase() {
                     MIGRATION_3_4,
                     MIGRATION_4_5,
                     MIGRATION_5_6,
-                    MIGRATION_6_7
+                    MIGRATION_6_7,
+                    MIGRATION_7_8
                 )
                 .build()
     }

@@ -13,6 +13,7 @@ import com.sk.app.cooking.Notifications
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Контейнер зависимостей — приложение однопроцессное, внедрение через него. */
@@ -39,6 +40,41 @@ class AppContainer(context: Context) {
      * каталоге приложения.
      */
     val media = com.sk.app.data.repo.MediaRepository(database, photoStorage)
+
+    /**
+     * Раздел «Что посмотреть?» 2.0: подборки и кинофраншизы.
+     *
+     * Подборки — личные наборы с обложкой, описанием и своим порядком карточек.
+     * Франшизы — коллекции TMDB, собранные из частей одного цикла.
+     */
+    val mediaLists = com.sk.app.data.repo.MediaListRepository(database)
+    val mediaFranchises = com.sk.app.data.repo.MediaFranchiseRepository(database)
+
+    /**
+     * База TMDB: поиск, карточки, сезоны, похожие и франшизы.
+     *
+     * Ключ принадлежит пользователю и хранится отдельно от остальных настроек:
+     * он не попадает ни в резервную копию, ни в экспорт коллекции. Пока ключа
+     * нет, приложение работает офлайн — на локальной коллекции.
+     */
+    val tmdbSettings = com.sk.app.data.tmdb.TmdbSettingsStore(context)
+    val tmdbClient = com.sk.app.data.tmdb.TmdbClient(
+        keyProvider = { tmdbSettings.settings.first().apiKey },
+        languageProvider = { tmdbSettings.settings.first().language }
+    )
+    val tmdb = com.sk.app.data.repo.TmdbRepository(database, tmdbClient, tmdbSettings)
+
+    /** Постеры и фоны TMDB: скачиваются один раз и хранятся локально. */
+    val tmdbImages = com.sk.app.data.tmdb.TmdbImageStore(context)
+
+    /**
+     * Обогащение карточек данными TMDB.
+     *
+     * После импорта рекомендаций каждое произведение ищется в базе: при
+     * однозначном совпадении карточка заполняется, при неоднозначном —
+     * пользователь выбирает, при отсутствии — остаётся локальной.
+     */
+    val mediaEnricher = com.sk.app.data.repo.MediaTmdbEnricher(media, tmdb)
 
     /**
      * Раздел «Чеки»: фото чека, распознавание через ChatGPT и запись цен.

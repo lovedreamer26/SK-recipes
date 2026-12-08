@@ -1,14 +1,20 @@
 package com.sk.app.data.repo
 
 import com.sk.app.data.db.SkDatabase
+import com.sk.app.data.db.entity.MediaEpisodeEntity
 import com.sk.app.data.db.entity.MediaTitleEntity
 import com.sk.app.data.PhotoStorage
+import com.sk.app.data.tmdb.TmdbClient
 import com.sk.app.domain.MediaDraft
+import com.sk.app.domain.MediaMatchCandidate
+import com.sk.app.domain.MediaMatchCodec
 import com.sk.app.domain.MediaStats
 import com.sk.app.domain.MediaStatsCalculator
 import com.sk.app.domain.MediaStatus
 import com.sk.app.domain.MediaTitle
 import com.sk.app.domain.MediaType
+import com.sk.app.domain.MediaWork
+import com.sk.app.domain.TmdbType
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -31,7 +37,19 @@ data class MediaTitleInput(
     val posterPath: String? = null,
     val isFavorite: Boolean = false,
     val startedAt: Long? = null,
-    val finishedAt: Long? = null
+    val finishedAt: Long? = null,
+    val tmdbId: Int? = null,
+    val tmdbType: TmdbType? = null,
+    val backdropPath: String? = null,
+    val tmdbPosterPath: String? = null,
+    val voteAverage: Double? = null,
+    val voteCount: Int? = null,
+    val runtime: Int? = null,
+    val originalLanguage: String? = null,
+    val tmdbStatus: String? = null,
+    val collectionId: Int? = null,
+    val collectionName: String? = null,
+    val matchCandidates: List<MediaMatchCandidate> = emptyList()
 )
 
 /** Итог импорта рекомендаций. */
@@ -44,7 +62,9 @@ data class MediaImportOutcome(
 /**
  * Коллекция произведений «Что посмотреть?».
  *
- * Хранение локальное: одна таблица, без внешних сервисов и без сети.
+ * Хранение локальное: база Room без внешних сервисов. Связь с TMDB — по
+ * идентификатору, который хранится рядом с карточкой; личные оценки,
+ * комментарии и статусы при сверке с TMDB не перезаписываются.
  */
 class MediaRepository(
     private val db: SkDatabase,
@@ -52,6 +72,7 @@ class MediaRepository(
 ) {
 
     private val dao = db.mediaDao()
+    private val episodeDao = db.mediaEpisodeDao()
 
     /** Все тайтлы — поток обновляется при каждом изменении. */
     fun observeTitles(): Flow<List<MediaTitle>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
@@ -64,6 +85,14 @@ class MediaRepository(
 
     /** Один тайтл потоком: карточка обновляется сама после правки. */
     fun observe(id: Long): Flow<MediaTitle?> = dao.observeById(id).map { it?.toDomain() }
+
+    /** Тайтлы с указанными статусами — для витрин главного экрана. */
+    suspend fun byStatuses(statuses: List<MediaStatus>, limit: Int = 50): List<MediaTitle> =
+        dao.recentByStatuses(statuses.map { it.code }, limit).map { it.toDomain() }
+
+    /** Тайтлы с указанными статусами — потоком. */
+    fun observeByStatuses(statuses: List<MediaStatus>): Flow<List<MediaTitle>> =
+        dao.observeByStatuses(statuses.map { it.code }).map { list -> list.map { it.toDomain() } }
 
     /** Создание или изменение карточки. */
     suspend fun save(input: MediaTitleInput, now: Long = System.currentTimeMillis()): Long {
@@ -90,7 +119,20 @@ class MediaRepository(
             addedAt = existing?.addedAt ?: now,
             startedAt = input.startedAt,
             finishedAt = input.finishedAt,
-            updatedAt = now
+            updatedAt = now,
+            tmdbId = input.tmdbId,
+            tmdbType = input.tmdbType?.code,
+            backdropPath = input.backdropPath,
+            tmdbPosterPath = input.tmdbPosterPath,
+            voteAverage = input.voteAverage,
+            voteCount = input.voteCount,
+            runtime = input.runtime,
+            originalLanguage = input.originalLanguage,
+            tmdbStatus = input.tmdbStatus,
+            collectionId = input.collectionId,
+            collectionName = input.collectionName,
+            lastSyncedAt = if (input.tmdbId != null) now else existing?.lastSyncedAt,
+            matchCandidates = MediaMatchCodec.encode(input.matchCandidates)
         )
         return if (existing == null) {
             dao.insert(entity)
@@ -111,7 +153,7 @@ class MediaRepository(
         val startedAt = when (status) {
             MediaStatus.WATCHED -> current.startedAt ?: now
             MediaStatus.WATCHING -> current.startedAt ?: now
-            MediaStatus.PLANNED -> null
+            MediaStatus.PLANNED, MediaStatus.DEFERRED, MediaStatus.DROPPED -> null
         }
         val finishedAt = when (status) {
             MediaStatus.WATCHED -> now
@@ -172,7 +214,18 @@ class MediaRepository(
             posterPath = existing.posterPath,
             isFavorite = existing.isFavorite,
             startedAt = existing.startedAt,
-            finishedAt = existing.finishedAt
+            finishedAt = existing.finishedAt,
+            tmdbId = existing.tmdbId,
+            tmdbType = existing.tmdbType,
+            backdropPath = existing.backdropPath,
+            voteAverage = existing.voteAverage,
+            voteCount = existing.voteCount,
+            runtime = existing.runtime,
+            originalLanguage = existing.originalLanguage,
+            tmdbStatus = existing.tmdbStatus,
+            collectionId = existing.collectionId,
+            collectionName = existing.collectionName,
+            matchCandidates = existing.matchCandidates
         ),
         now = now
     )
@@ -210,7 +263,203 @@ class MediaRepository(
         }
         return MediaImportOutcome(created = created, errors = errors)
     }
+
+    /**
+     * Создание карточки по данным TMDB.
+     *
+     * Если карточка с таким идентификатором TMDB уже есть — она обновляется,
+     * а новая не создаётся: дубликатов не появляется.
+     */
+    suspend fun createFromWork(
+        work: MediaWork,
+        status: MediaStatus = MediaStatus.PLANNED,
+        now: Long = System.currentTimeMillis()
+    ): Long {
+        val existing = dao.findByTmdb(work.tmdbId, work.tmdbType.code)
+        if (existing != null) {
+            linkToWork(existing.id, work, now = now)
+            return existing.id
+        }
+        val id = save(work.toInput(status = status), now = now)
+        val poster = fetchPoster(work, id)
+        if (poster != null) {
+            val current = dao.getById(id) ?: return id
+            dao.update(current.copy(posterPath = poster, updatedAt = now))
+        }
+        return id
+    }
+
+    /**
+     * Сверка карточки с TMDB.
+     *
+     * Личные оценка, комментарий, статус, избранное и отметки о просмотре
+     * не перезаписываются: обновляются только данные из базы.
+     */
+    suspend fun linkToWork(id: Long, work: MediaWork, now: Long = System.currentTimeMillis()): Long {
+        val current = dao.getById(id) ?: return id
+        val poster = if (current.posterPath.isNullOrBlank()) fetchPoster(work, id) else null
+        dao.update(
+            current.copy(
+                title = work.title.ifBlank { current.title },
+                originalTitle = work.originalTitle ?: current.originalTitle,
+                type = if (current.type == MediaType.OTHER.code) work.mediaType.code else current.type,
+                year = work.year ?: current.year,
+                genres = if (current.genres.isEmpty()) work.genres else current.genres,
+                description = current.description.ifBlank { work.overview },
+                posterPath = poster ?: current.posterPath,
+                tmdbPosterPath = work.posterPath ?: current.tmdbPosterPath,
+                backdropPath = work.backdropPath ?: current.backdropPath,
+                tmdbId = work.tmdbId,
+                tmdbType = work.tmdbType.code,
+                voteAverage = work.voteAverage ?: current.voteAverage,
+                voteCount = work.voteCount ?: current.voteCount,
+                runtime = work.runtime ?: current.runtime,
+                originalLanguage = work.originalLanguage ?: current.originalLanguage,
+                tmdbStatus = work.tmdbStatus ?: current.tmdbStatus,
+                collectionId = work.collectionId ?: current.collectionId,
+                collectionName = work.collectionName ?: current.collectionName,
+                totalEpisodes = current.totalEpisodes ?: work.totalEpisodes,
+                lastSyncedAt = now,
+                matchCandidates = null,
+                updatedAt = now
+            )
+        )
+        return id
+    }
+
+    /**
+     * Скачивание постера TMDB в приватный каталог.
+     *
+     * Картинка хранится рядом с карточкой: постер виден без сети и попадает
+     * в резервную копию.
+     */
+    private suspend fun fetchPoster(work: MediaWork, titleId: Long): String? {
+        val url = TmdbClient.posterUrl(work.posterPath, "w342") ?: return null
+        val bytes = photoStorage.downloadImage(url) ?: return null
+        return photoStorage.savePosterBytes(bytes, titleId)
+    }
+
+    /** Карточка, уже связанная с произведением TMDB. */
+    suspend fun findByTmdb(tmdbId: Int, tmdbType: TmdbType): MediaTitle? =
+        dao.findByTmdb(tmdbId, tmdbType.code)?.toDomain()
+
+    /**
+     * Сохранение кандидатов неоднозначного совпадения.
+     *
+     * Кандидаты показываются в карточке: пользователь сам выбирает, какое
+     * именно произведение имелось в виду.
+     */
+    suspend fun setMatchCandidates(
+        id: Long,
+        candidates: List<MediaMatchCandidate>,
+        now: Long = System.currentTimeMillis()
+    ) {
+        val current = dao.getById(id) ?: return
+        dao.update(current.copy(matchCandidates = MediaMatchCodec.encode(candidates), updatedAt = now))
+    }
+
+    /** Привязка карточки к конкретному произведению TMDB по выбору пользователя. */
+    suspend fun applyMatchCandidate(id: Long, candidate: MediaMatchCandidate, now: Long = System.currentTimeMillis()) {
+        val work = MediaWork(
+            tmdbId = candidate.tmdbId,
+            tmdbType = candidate.tmdbType,
+            title = candidate.title,
+            originalTitle = candidate.originalTitle,
+            year = candidate.year,
+            posterPath = candidate.posterPath
+        )
+        linkToWork(id, work, now = now)
+    }
+
+    // ------------------------------------------------------------- эпизоды
+
+    /** Отметки о просмотренных эпизодах — потоком. */
+    fun observeWatchedEpisodes(titleId: Long): Flow<List<MediaEpisodeEntity>> =
+        episodeDao.observeForTitle(titleId)
+
+    /** Отметки о просмотренных эпизодах. */
+    suspend fun watchedEpisodes(titleId: Long): List<MediaEpisodeEntity> =
+        episodeDao.getForTitle(titleId)
+
+    /** Отметка одного эпизода. */
+    suspend fun setEpisodeWatched(
+        titleId: Long,
+        seasonNumber: Int,
+        episodeNumber: Int,
+        watched: Boolean,
+        now: Long = System.currentTimeMillis()
+    ) {
+        if (watched) {
+            episodeDao.insert(MediaEpisodeEntity(titleId, seasonNumber, episodeNumber, now))
+        } else {
+            episodeDao.deleteOne(titleId, seasonNumber, episodeNumber)
+        }
+        val total = episodeDao.countForTitle(titleId)
+        val entity = dao.getById(titleId) ?: return
+        val progress = if (total > 0) {
+            entity.copy(
+                currentSeason = entity.currentSeason,
+                currentEpisode = entity.currentEpisode,
+                totalEpisodes = entity.totalEpisodes ?: total,
+                updatedAt = now
+            )
+        } else {
+            entity.copy(updatedAt = now)
+        }
+        dao.update(progress)
+    }
+
+    /** Отметка всего сезона. */
+    suspend fun setSeasonWatched(
+        titleId: Long,
+        seasonNumber: Int,
+        episodeCount: Int,
+        watched: Boolean,
+        now: Long = System.currentTimeMillis()
+    ) {
+        if (watched) {
+            val items = (1..episodeCount.coerceAtLeast(0)).map {
+                MediaEpisodeEntity(titleId, seasonNumber, it, now)
+            }
+            if (items.isNotEmpty()) episodeDao.insertAll(items)
+        } else {
+            episodeDao.deleteSeason(titleId, seasonNumber)
+        }
+        val total = episodeDao.countForTitle(titleId)
+        val entity = dao.getById(titleId) ?: return
+        dao.update(entity.copy(totalEpisodes = entity.totalEpisodes ?: total, updatedAt = now))
+    }
+
+    /** Снятие всех отметок сериала. */
+    suspend fun clearEpisodes(titleId: Long, now: Long = System.currentTimeMillis()) {
+        episodeDao.deleteForTitle(titleId)
+        val entity = dao.getById(titleId) ?: return
+        dao.update(entity.copy(currentSeason = null, currentEpisode = null, updatedAt = now))
+    }
 }
+
+/** Данные TMDB в форму ввода карточки. */
+fun MediaWork.toInput(status: MediaStatus = MediaStatus.PLANNED): MediaTitleInput = MediaTitleInput(
+    title = title,
+    originalTitle = originalTitle,
+    type = mediaType,
+    year = year,
+    genres = genres,
+    description = overview,
+    status = status,
+    posterPath = null,
+    tmdbId = tmdbId,
+    tmdbType = tmdbType,
+    backdropPath = backdropPath,
+    tmdbPosterPath = posterPath,
+    voteAverage = voteAverage,
+    voteCount = voteCount,
+    runtime = runtime,
+    originalLanguage = originalLanguage,
+    tmdbStatus = tmdbStatus,
+    collectionId = collectionId,
+    collectionName = collectionName
+)
 
 /** Перевод сущности в доменную модель. */
 fun MediaTitleEntity.toDomain(): MediaTitle = MediaTitle(
@@ -232,5 +481,18 @@ fun MediaTitleEntity.toDomain(): MediaTitle = MediaTitle(
     addedAt = addedAt,
     startedAt = startedAt,
     finishedAt = finishedAt,
-    updatedAt = updatedAt
+    updatedAt = updatedAt,
+    tmdbId = tmdbId,
+    tmdbType = tmdbType?.let { TmdbType.byCode(it) },
+    backdropPath = backdropPath,
+    tmdbPosterPath = tmdbPosterPath,
+    voteAverage = voteAverage,
+    voteCount = voteCount,
+    runtime = runtime,
+    originalLanguage = originalLanguage,
+    tmdbStatus = tmdbStatus,
+    collectionId = collectionId,
+    collectionName = collectionName,
+    lastSyncedAt = lastSyncedAt,
+    matchCandidates = MediaMatchCodec.decode(matchCandidates)
 )

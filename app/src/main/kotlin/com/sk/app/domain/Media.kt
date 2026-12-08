@@ -29,7 +29,9 @@ enum class MediaType(val code: String, val title: String) {
 enum class MediaStatus(val code: String, val title: String) {
     WATCHED("watched", "Посмотрел"),
     PLANNED("planned", "Хочу посмотреть"),
-    WATCHING("watching", "В процессе");
+    WATCHING("watching", "В процессе"),
+    DEFERRED("deferred", "Отложено"),
+    DROPPED("dropped", "Брошено");
 
     companion object {
         fun byCode(code: String?): MediaStatus =
@@ -68,8 +70,44 @@ data class MediaTitle(
     val addedAt: Long = 0,
     val startedAt: Long? = null,
     val finishedAt: Long? = null,
-    val updatedAt: Long = 0
+    val updatedAt: Long = 0,
+    /** Идентификатор TMDB, если карточка связана с базой. */
+    val tmdbId: Int? = null,
+    /** Тип произведения в TMDB. */
+    val tmdbType: TmdbType? = null,
+    /** Фоновое изображение. */
+    val backdropPath: String? = null,
+    /** Путь постера в базе TMDB: нужен, чтобы скачать картинку заново. */
+    val tmdbPosterPath: String? = null,
+    /** Внешний рейтинг TMDB. */
+    val voteAverage: Double? = null,
+    /** Число оценок TMDB. */
+    val voteCount: Int? = null,
+    /** Продолжительность, минут. */
+    val runtime: Int? = null,
+    /** Оригинальный язык. */
+    val originalLanguage: String? = null,
+    /** Статус произведения по данным TMDB. */
+    val tmdbStatus: String? = null,
+    /** Кинофраншиза: идентификатор коллекции TMDB. */
+    val collectionId: Int? = null,
+    /** Кинофраншиза: название коллекции TMDB. */
+    val collectionName: String? = null,
+    /** Когда карточка последний раз сверялась с TMDB. */
+    val lastSyncedAt: Long? = null,
+    /** Кандидаты TMDB при неоднозначном совпадении. */
+    val matchCandidates: List<MediaMatchCandidate> = emptyList()
 ) {
+    /** Связана ли карточка с базой TMDB. */
+    val hasTmdb: Boolean get() = tmdbId != null
+
+    /** Подпись внешнего рейтинга. */
+    val externalRatingLabel: String?
+        get() {
+            val average = voteAverage ?: return null
+            val base = String.format(Locale.ROOT, "%.1f", average)
+            return if (voteCount != null && voteCount > 0) "$base · $voteCount оценок" else base
+        }
     /** Короткая подпись прогресса: «сезон 2, серия 4». */
     val progressLabel: String
         get() {
@@ -268,7 +306,13 @@ data class MediaStats(
     val watchedAnime: Int = 0,
     val averageRating: Double? = null,
     val topGenres: List<Pair<String, Int>> = emptyList(),
-    val completedByMonth: List<Pair<String, Int>> = emptyList()
+    val completedByMonth: List<Pair<String, Int>> = emptyList(),
+    /** Отложенные произведения. */
+    val deferred: Int = 0,
+    /** Брошенные произведения. */
+    val dropped: Int = 0,
+    /** Произведения, связанные с базой TMDB. */
+    val linked: Int = 0
 )
 
 /** Расчёт статистики по локальной базе. */
@@ -313,7 +357,10 @@ object MediaStatsCalculator {
             watchedAnime = watched.count { it.type == MediaType.ANIME },
             averageRating = average,
             topGenres = genres,
-            completedByMonth = months
+            completedByMonth = months,
+            deferred = titles.count { it.status == MediaStatus.DEFERRED },
+            dropped = titles.count { it.status == MediaStatus.DROPPED },
+            linked = titles.count { it.hasTmdb }
         )
     }
 

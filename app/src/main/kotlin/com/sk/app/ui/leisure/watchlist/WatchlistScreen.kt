@@ -313,6 +313,8 @@ private fun emptyTitle(status: MediaStatus): String = when (status) {
     MediaStatus.WATCHED -> "Здесь пока пусто"
     MediaStatus.PLANNED -> "Пока не запланировано"
     MediaStatus.WATCHING -> "Сейчас ничего не смотрите"
+    MediaStatus.DEFERRED -> "Отложенных нет"
+    MediaStatus.DROPPED -> "Брошенных нет"
 }
 
 @Composable
@@ -320,6 +322,8 @@ private fun emptyMessage(status: MediaStatus): String = when (status) {
     MediaStatus.WATCHED -> "Добавьте то, что уже посмотрели, — с оценкой и комментарием."
     MediaStatus.PLANNED -> "Добавьте фильмы и сериалы, которые хотите посмотреть. Можно списком."
     MediaStatus.WATCHING -> "Перенесите сюда то, что смотрите сейчас, и отмечайте серии."
+    MediaStatus.DEFERRED -> "Отложите то, к чему вернётесь позже."
+    MediaStatus.DROPPED -> "Отметьте то, что не стали досматривать."
 }
 
 /** Диалог фильтров: тип, жанр, годы, оценка, избранное. */

@@ -207,8 +207,8 @@ fun defaultSections(kitchenRoute: String, leisureRoute: String, purchasesRoute: 
     ),
     AppSection(
         route = leisureRoute,
-        title = "Досуг",
-        description = "Личная коллекция фильмов, сериалов и аниме",
+        title = "Что посмотреть?",
+        description = "Медиатека с базой TMDB: витрины, поиск, сезоны и подборки",
         icon = Icons.Filled.Movie,
         accent = SectionAccents.Leisure
     )

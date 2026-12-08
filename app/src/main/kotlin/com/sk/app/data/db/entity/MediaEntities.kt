@@ -16,7 +16,8 @@ import androidx.room.PrimaryKey
         Index("title"),
         Index("status"),
         Index("year"),
-        Index("addedAt")
+        Index("addedAt"),
+        Index("tmdbId")
     ]
 )
 data class MediaTitleEntity(
@@ -32,7 +33,7 @@ data class MediaTitleEntity(
     val description: String = "",
     /** Почему произведение рекомендовано — из ответа ChatGPT. */
     val reason: String = "",
-    /** watched | planned | watching */
+    /** watched | planned | watching | deferred | dropped */
     val status: String = "planned",
     /** Личная оценка от 1 до 10. */
     val rating: Int? = null,
@@ -45,5 +46,31 @@ data class MediaTitleEntity(
     val addedAt: Long = 0,
     val startedAt: Long? = null,
     val finishedAt: Long? = null,
-    val updatedAt: Long = 0
+    val updatedAt: Long = 0,
+    /** Идентификатор TMDB: при его наличии карточка связана с базой. */
+    val tmdbId: Int? = null,
+    /** movie | tv — тип произведения в TMDB. */
+    val tmdbType: String? = null,
+    /** Фоновое изображение. */
+    val backdropPath: String? = null,
+    /** Путь постера в базе TMDB: нужен, чтобы скачать картинку заново. */
+    val tmdbPosterPath: String? = null,
+    /** Внешний рейтинг TMDB. */
+    val voteAverage: Double? = null,
+    /** Число оценок TMDB. */
+    val voteCount: Int? = null,
+    /** Продолжительность, минут. */
+    val runtime: Int? = null,
+    /** Оригинальный язык. */
+    val originalLanguage: String? = null,
+    /** Статус произведения по данным TMDB («Завершён», «В эфире»). */
+    val tmdbStatus: String? = null,
+    /** Кинофраншиза: идентификатор коллекции TMDB. */
+    val collectionId: Int? = null,
+    /** Кинофраншиза: название коллекции TMDB. */
+    val collectionName: String? = null,
+    /** Когда карточка последний раз сверялась с TMDB. */
+    val lastSyncedAt: Long? = null,
+    /** Кандидаты TMDB, если при импорте совпадение оказалось неоднозначным. */
+    val matchCandidates: String? = null
 )

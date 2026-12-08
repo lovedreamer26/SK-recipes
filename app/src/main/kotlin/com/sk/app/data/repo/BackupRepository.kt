@@ -21,6 +21,11 @@ import com.sk.app.data.backup.BackupCategory
 import com.sk.app.data.backup.BackupCatalog
 import com.sk.app.data.backup.BackupIngredient
 import com.sk.app.data.backup.BackupManifest
+import com.sk.app.data.backup.BackupMediaEpisode
+import com.sk.app.data.backup.BackupMediaFranchise
+import com.sk.app.data.backup.BackupMediaFranchiseItem
+import com.sk.app.data.backup.BackupMediaList
+import com.sk.app.data.backup.BackupMediaListItem
 import com.sk.app.data.backup.BackupMediaTitle
 import com.sk.app.data.backup.BackupPayload
 import com.sk.app.data.backup.BackupProduct
@@ -221,7 +226,8 @@ class BackupRepository(
         val settings = contextSettings()
 
         // Коллекция «Что посмотреть?» — вместе с постерами.
-        val mediaTitles = db.mediaDao().getAll().map { title ->
+        val mediaEntities = db.mediaDao().getAll()
+        val mediaTitles = mediaEntities.map { title ->
             BackupMediaTitle(
                 title = title.title,
                 originalTitle = title.originalTitle,
@@ -240,7 +246,76 @@ class BackupRepository(
                 isFavorite = title.isFavorite,
                 addedAt = title.addedAt,
                 startedAt = title.startedAt,
-                finishedAt = title.finishedAt
+                finishedAt = title.finishedAt,
+                tmdbId = title.tmdbId,
+                tmdbType = title.tmdbType,
+                backdropPath = title.backdropPath,
+                tmdbPosterPath = title.tmdbPosterPath,
+                voteAverage = title.voteAverage,
+                voteCount = title.voteCount,
+                runtime = title.runtime,
+                originalLanguage = title.originalLanguage,
+                tmdbStatus = title.tmdbStatus,
+                collectionId = title.collectionId,
+                collectionName = title.collectionName,
+                lastSyncedAt = title.lastSyncedAt,
+                matchCandidates = title.matchCandidates
+            )
+        }
+
+        // Подборки, отметки серий и кинофраншизы. Состав хранится по номеру
+        // карточки в списке: идентификаторы при восстановлении меняются.
+        val mediaTitleIndexes = mediaEntities.withIndex().associate { (index, item) -> item.id to index }
+        val listDao = db.mediaListDao()
+        val mediaLists = listDao.lists().map { list ->
+            BackupMediaList(
+                id = list.id,
+                name = list.name,
+                description = list.description,
+                coverFile = list.coverPath?.let { path -> File(path).name },
+                createdAt = list.createdAt,
+                updatedAt = list.updatedAt,
+                sortOrder = list.sortOrder,
+                isFavorite = list.isFavorite
+            )
+        }
+        val mediaListItems = listDao.allItems().mapNotNull { item ->
+            val index = mediaTitleIndexes[item.titleId] ?: return@mapNotNull null
+            BackupMediaListItem(
+                listId = item.listId,
+                titleIndex = index,
+                sortOrder = item.sortOrder,
+                addedAt = item.addedAt
+            )
+        }
+        val mediaEpisodes = db.mediaEpisodeDao().all().mapNotNull { episode ->
+            val index = mediaTitleIndexes[episode.titleId] ?: return@mapNotNull null
+            BackupMediaEpisode(
+                titleIndex = index,
+                seasonNumber = episode.seasonNumber,
+                episodeNumber = episode.episodeNumber,
+                watchedAt = episode.watchedAt
+            )
+        }
+        val franchiseDao = db.mediaFranchiseDao()
+        val mediaFranchises = franchiseDao.franchises().map { franchise ->
+            BackupMediaFranchise(
+                id = franchise.id,
+                name = franchise.name,
+                overview = franchise.overview,
+                posterPath = franchise.posterPath,
+                backdropPath = franchise.backdropPath,
+                addedAt = franchise.addedAt,
+                updatedAt = franchise.updatedAt,
+                sortOrder = franchise.sortOrder
+            )
+        }
+        val mediaFranchiseItems = franchiseDao.allItems().mapNotNull { item ->
+            val index = mediaTitleIndexes[item.titleId] ?: return@mapNotNull null
+            BackupMediaFranchiseItem(
+                franchiseId = item.franchiseId,
+                titleIndex = index,
+                sortOrder = item.sortOrder
             )
         }
 
@@ -364,6 +439,11 @@ class BackupRepository(
             catalogs = backupCatalogs,
             shoppingLists = shoppingLists,
             mediaTitles = mediaTitles,
+            mediaLists = mediaLists,
+            mediaListItems = mediaListItems,
+            mediaEpisodes = mediaEpisodes,
+            mediaFranchises = mediaFranchises,
+            mediaFranchiseItems = mediaFranchiseItems,
             purchaseCatalogs = purchaseCatalogs,
             purchaseItems = purchaseItems,
             purchaseGoals = purchaseGoals,
@@ -583,6 +663,13 @@ class BackupRepository(
                 shoppingDao.clearAll()
                 db.catalogDao().clearCatalogs()
                 db.mediaDao().clearAll()
+                // Состав подборок, отметок серий и франшиз очищается вместе
+                // с карточками: ссылки на них больше не действуют.
+                db.mediaListDao().deleteAllItems()
+                db.mediaListDao().deleteAll()
+                db.mediaEpisodeDao().deleteAll()
+                db.mediaFranchiseDao().deleteAllItems()
+                db.mediaFranchiseDao().deleteAll()
 
                 // Категории
                 val recipeCategoryIds = mutableMapOf<String, Long>()
@@ -773,8 +860,9 @@ class BackupRepository(
                 }
 
                 // Коллекция «Что посмотреть?» — вместе с постерами.
+                val restoredTitleIds = mutableListOf<Long>()
                 ok.payload.mediaTitles.forEach { title ->
-                    db.mediaDao().insert(
+                    val id = db.mediaDao().insert(
                         com.sk.app.data.db.entity.MediaTitleEntity(
                             title = title.title,
                             originalTitle = title.originalTitle,
@@ -796,7 +884,89 @@ class BackupRepository(
                             addedAt = title.addedAt,
                             startedAt = title.startedAt,
                             finishedAt = title.finishedAt,
-                            updatedAt = title.addedAt
+                            updatedAt = title.addedAt,
+                            tmdbId = title.tmdbId,
+                            tmdbType = title.tmdbType,
+                            backdropPath = title.backdropPath,
+                            tmdbPosterPath = title.tmdbPosterPath,
+                            voteAverage = title.voteAverage,
+                            voteCount = title.voteCount,
+                            runtime = title.runtime,
+                            originalLanguage = title.originalLanguage,
+                            tmdbStatus = title.tmdbStatus,
+                            collectionId = title.collectionId,
+                            collectionName = title.collectionName,
+                            lastSyncedAt = title.lastSyncedAt,
+                            matchCandidates = title.matchCandidates
+                        )
+                    )
+                    restoredTitleIds.add(id)
+                }
+
+                // Подборки, отметки серий и кинофраншизы: состав восстанавливается
+                // по номеру карточки в списке.
+                val listDao = db.mediaListDao()
+                ok.payload.mediaLists.forEach { list ->
+                    listDao.upsert(
+                        com.sk.app.data.db.entity.MediaListEntity(
+                            id = list.id,
+                            name = list.name,
+                            description = list.description,
+                            coverPath = list.coverFile?.let { name ->
+                                photoStorage.restorePhoto(name, ok.photos[name])
+                            },
+                            createdAt = list.createdAt,
+                            updatedAt = list.updatedAt,
+                            sortOrder = list.sortOrder,
+                            isFavorite = list.isFavorite
+                        )
+                    )
+                }
+                ok.payload.mediaListItems.forEach { item ->
+                    val titleId = restoredTitleIds.getOrNull(item.titleIndex) ?: return@forEach
+                    listDao.upsertItem(
+                        com.sk.app.data.db.entity.MediaListItemEntity(
+                            listId = item.listId,
+                            titleId = titleId,
+                            sortOrder = item.sortOrder,
+                            addedAt = item.addedAt
+                        )
+                    )
+                }
+                val episodeDao = db.mediaEpisodeDao()
+                ok.payload.mediaEpisodes.forEach { episode ->
+                    val titleId = restoredTitleIds.getOrNull(episode.titleIndex) ?: return@forEach
+                    episodeDao.insert(
+                        com.sk.app.data.db.entity.MediaEpisodeEntity(
+                            titleId = titleId,
+                            seasonNumber = episode.seasonNumber,
+                            episodeNumber = episode.episodeNumber,
+                            watchedAt = episode.watchedAt
+                        )
+                    )
+                }
+                val franchiseDao = db.mediaFranchiseDao()
+                ok.payload.mediaFranchises.forEach { franchise ->
+                    franchiseDao.upsert(
+                        com.sk.app.data.db.entity.MediaFranchiseEntity(
+                            id = franchise.id,
+                            name = franchise.name,
+                            overview = franchise.overview,
+                            posterPath = franchise.posterPath,
+                            backdropPath = franchise.backdropPath,
+                            addedAt = franchise.addedAt,
+                            updatedAt = franchise.updatedAt,
+                            sortOrder = franchise.sortOrder
+                        )
+                    )
+                }
+                ok.payload.mediaFranchiseItems.forEach { item ->
+                    val titleId = restoredTitleIds.getOrNull(item.titleIndex) ?: return@forEach
+                    franchiseDao.upsertItem(
+                        com.sk.app.data.db.entity.MediaFranchiseItemEntity(
+                            franchiseId = item.franchiseId,
+                            titleId = titleId,
+                            sortOrder = item.sortOrder
                         )
                     )
                 }

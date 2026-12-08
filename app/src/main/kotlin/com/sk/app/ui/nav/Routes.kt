@@ -68,6 +68,11 @@ object Routes {
     const val MEDIA_EXPORT = "leisure/media_export"
     const val MEDIA_RANDOM = "leisure/media_random"
 
+    /** «Что посмотреть?» 2.0: карточка и настройки раздела. */
+    const val WATCH_TITLE = "leisure/watch/title/{titleId}"
+    const val WATCH_WORK = "leisure/watch/work/{tmdbId}/{tmdbType}"
+    const val WATCH_SETTINGS = "leisure/watch_settings"
+
     // --------------------------------------------------------------- покупки
 
     /** Раздел «Покупки»: вход и его инструменты. */
@@ -100,6 +105,12 @@ object Routes {
     fun cooking(id: Long) = "cooking/$id"
     fun mediaDetail(id: Long) = "leisure/media/$id"
     fun mediaEditor(id: Long? = null) = "leisure/media_editor?titleId=${id ?: -1L}"
+
+    /** Карточка произведения из коллекции. */
+    fun watchTitle(id: Long) = "leisure/watch/title/$id"
+
+    /** Карточка произведения из базы TMDB. */
+    fun watchWork(tmdbId: Int, tmdbType: String) = "leisure/watch/work/$tmdbId/$tmdbType"
 
     /** Список товаров покупок; `null` — все товары раздела. */
     fun purchaseItems(catalogId: Long? = null) = "purchases/items?catalogId=${catalogId ?: ALL_PURCHASES}"
