@@ -215,6 +215,7 @@ Android спросит разрешение на установку из неи�
 | [docs/RECEIPT_FORMAT.md](docs/RECEIPT_FORMAT.md) | Формат чека `sk-receipt`: промт распознавания, схема ответа, подбор продукта и пересчёт цены |
 | [docs/PURCHASE_FORMAT.md](docs/PURCHASE_FORMAT.md) | Формат раздела «Покупки»: схема `sk-purchase`, карточка товара из магазина, резервная копия |
 | [docs/INSTALL.md](docs/INSTALL.md) | Установка и первые шаги |
+| [docs/REPORT_1_7_0.md](docs/REPORT_1_7_0.md) | Итоговый отчёт по «Досуг 2.0»: функции, решения ShowCase и Showly, лицензии, тесты, миграция, ограничения |
 | [docs/BUILD.md](docs/BUILD.md) | Сборка, подпись, окружение |
 | [docs/TEST_REPORT.md](docs/TEST_REPORT.md) | Что протестировано и с каким результатом |
 | [docs/ACCEPTANCE_MATRIX.md](docs/ACCEPTANCE_MATRIX.md) | Матрица приёмки: сценарии v1.0.0, интеграции с ChatGPT и каталогов |
