@@ -54,6 +54,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.PurchaseComparison
 import com.sk.app.domain.PurchaseGoal
 import com.sk.app.domain.PurchaseItem
+import com.sk.app.domain.isUsedCondition
 import com.sk.app.ui.common.skViewModel
 import java.math.BigDecimal
 
@@ -398,18 +399,42 @@ private fun ComparisonTable(
                 label = "Цена",
                 cells = columns.map { item ->
                     val amount = item.price.amount
+                    val used = item.isUsedCondition
                     val isMin = amount != null &&
                         minima[item.price.currency]?.let { min -> min.compareTo(amount) == 0 } == true
                     TableCellData(
-                        text = item.price.formatPrice(),
-                        highlight = isMin,
+                        text = item.price.formatPrice() + if (used) " · б/у" else "",
+                        // Подержанный товар не подсвечивается как лучший:
+                        // дешёвая цена не делает его лучше нового.
+                        highlight = isMin && !used,
                         onClick = { onOpenItem(item.id) }
+                    )
+                }
+            )
+            TableRow(
+                label = "Площадка",
+                cells = columns.map { item ->
+                    TableCellData(
+                        text = com.sk.app.domain.Marketplace.fromId(item.marketplace)?.title
+                            ?: item.marketplace.ifBlank { "—" }
                     )
                 }
             )
             TableRow(
                 label = "Магазин",
                 cells = columns.map { TableCellData(text = it.shopName.ifBlank { "—" }) }
+            )
+            TableRow(
+                label = "Состояние",
+                cells = columns.map { item ->
+                    TableCellData(text = item.condition?.takeIf { it.isNotBlank() } ?: "—")
+                }
+            )
+            TableRow(
+                label = "Гарантия",
+                cells = columns.map { item ->
+                    TableCellData(text = item.warranty?.takeIf { it.isNotBlank() } ?: "—")
+                }
             )
             TableRow(
                 label = "Рейтинг",
@@ -425,12 +450,28 @@ private fun ComparisonTable(
                 label = "Артикул",
                 cells = columns.map { TableCellData(text = it.sku ?: "—") }
             )
+            TableRow(
+                label = "Комментарий",
+                cells = columns.map { item ->
+                    TableCellData(text = item.comment.takeIf { it.isNotBlank() } ?: "—")
+                }
+            )
             characteristicKeys.forEach { key ->
                 TableRow(
                     label = key,
                     cells = columns.map { item ->
                         TableCellData(text = item.characteristics[key] ?: "—")
                     }
+                )
+            }
+
+            if (columns.any { it.isUsedCondition }) {
+                Text(
+                    text = "Минимальная цена подсвечивается только у новых товаров: " +
+                        "подержанный вариант не становится лучше только из-за цены.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 6.dp)
                 )
             }
 

@@ -552,8 +552,14 @@ class PurchaseChatGptViewModel(
                 title = it.title,
                 url = it.url,
                 shop = it.shopName,
+                marketplace = com.sk.app.domain.Marketplace.fromId(it.marketplace)?.title.orEmpty(),
                 price = it.price.amount?.toPlainString().orEmpty(),
                 priceDate = it.lastFetchedAt.toDateText(),
+                condition = it.condition.orEmpty(),
+                warranty = it.warranty.orEmpty(),
+                seller = listOfNotNull(it.sellerName?.takeIf { name -> name.isNotBlank() },
+                    it.sellerType?.takeIf { type -> type.isNotBlank() })
+                    .joinToString(", "),
                 characteristics = it.characteristics,
                 comment = it.comment
             )

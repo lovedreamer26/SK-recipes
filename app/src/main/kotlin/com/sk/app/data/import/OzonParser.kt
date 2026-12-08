@@ -62,7 +62,7 @@ object OzonParser {
         liteImages: List<String> = emptyList(),
         sourceUrl: String = ""
     ): ImportedProduct {
-        val metas = extractMetas(html)
+        val metas = HtmlMetas.extract(html)
         val pageTitle = TITLE_TAG.find(html)?.groupValues?.get(1)?.let(::decodeEntities)?.trim().orEmpty()
         val h1 = H1_TAG.find(html)?.groupValues?.get(1)?.let(::stripTags)?.let(::decodeEntities)?.trim().orEmpty()
 
@@ -238,21 +238,6 @@ object OzonParser {
     }
 
     // ---------------------------------------------------------------- служебное
-
-    private fun extractMetas(html: String): Map<String, String> {
-        val map = mutableMapOf<String, String>()
-        for (tag in META_TAG.findAll(html).map { it.value }) {
-            val key = attr(tag, "property") ?: attr(tag, "name") ?: continue
-            val value = attr(tag, "content") ?: continue
-            map.putIfAbsent(key.lowercase(), value)
-        }
-        return map
-    }
-
-    private fun attr(tag: String, name: String): String? {
-        val pattern = Regex("""\b$name\s*=\s*"([^"]*)"""", RegexOption.IGNORE_CASE)
-        return pattern.find(tag)?.groupValues?.get(1)
-    }
 
     private fun findProduct(element: JsonElement): JsonObject? {
         if (element is JsonObject) {

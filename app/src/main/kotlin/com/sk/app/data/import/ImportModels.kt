@@ -30,6 +30,25 @@ data class ImportedProduct(
     val sellerName: String? = null,
     val rating: Double? = null,
     val reviewCount: Int? = null,
+    // --- площадко-специфичные поля (ТЗ п. 3 и п. 4) ---
+    /** Гарантия производителя (DNS). */
+    val warranty: String? = null,
+    /** Модель товара (DNS). */
+    val model: String? = null,
+    /** Наличие на момент импорта или состояние объявления (DNS, Авито). */
+    val listingStatus: String? = null,
+    /** Регион, для которого указана цена (DNS). */
+    val priceRegion: String? = null,
+    /** Состояние товара: новое или бывшее в употреблении (Авито). */
+    val condition: String? = null,
+    /** Город продавца (Авито). */
+    val city: String? = null,
+    /** Тип продавца: частное лицо или компания (Авито). */
+    val sellerType: String? = null,
+    /** Дата публикации объявления (Авито). */
+    val publishedAt: Long? = null,
+    /** Возможность доставки (Авито). */
+    val delivery: String? = null,
     /** Откуда взяты данные: json-ld, open-graph, html и т.п. */
     val source: String = ""
 ) {
@@ -61,6 +80,14 @@ sealed interface ImportStatus {
     /** Площадка не поддерживается движком импорта. */
     data class Unsupported(val shop: String) : ImportStatus
 
+    /**
+     * Площадка временно ограничивает количество запросов.
+     *
+     * Ограничение — часть правил площадки: обходить его нельзя, поэтому
+     * приложение сообщает о паузе и предлагает повторить позже.
+     */
+    data class RateLimited(val message: String) : ImportStatus
+
     /** Ошибка интернет-соединения. */
     data class NetworkError(val message: String) : ImportStatus
 
@@ -88,13 +115,20 @@ data class ImportResult(
         fun partial(product: ImportedProduct, missing: List<String>): ImportResult =
             ImportResult(ImportStatus.Partial(product, missing), product)
 
-        fun unavailable(message: String): ImportResult = ImportResult(ImportStatus.Unavailable(message))
+        fun unavailable(message: String): ImportResult =
+            ImportResult(ImportStatus.Unavailable(message), message = message)
 
-        fun unsupported(shop: String): ImportResult = ImportResult(ImportStatus.Unsupported(shop))
+        fun unsupported(shop: String): ImportResult =
+            ImportResult(ImportStatus.Unsupported(shop), message = "Магазин не поддерживается: $shop")
 
-        fun network(message: String): ImportResult = ImportResult(ImportStatus.NetworkError(message))
+        fun rateLimited(message: String): ImportResult =
+            ImportResult(ImportStatus.RateLimited(message), message = message)
 
-        fun data(message: String): ImportResult = ImportResult(ImportStatus.DataError(message))
+        fun network(message: String): ImportResult =
+            ImportResult(ImportStatus.NetworkError(message), message = message)
+
+        fun data(message: String): ImportResult =
+            ImportResult(ImportStatus.DataError(message), message = message)
     }
 }
 

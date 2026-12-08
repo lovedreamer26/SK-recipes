@@ -45,19 +45,21 @@ enum class PurchasePriority(val code: String, val title: String) {
 /**
  * Площадка-источник карточки.
  *
- * Полноценно поддержан только Ozon: остальные заведены, чтобы архитектура
- * движка импорта была готова, но адаптеров для них пока нет.
+ * Полноценно поддержаны Ozon, DNS и Авито: у каждой свой адаптер импорта, но
+ * интерфейс раздела «Покупки» общий. Остальные заведены заранее — адаптеров
+ * для них пока нет.
  */
 enum class Marketplace(val id: String, val title: String) {
     OZON("ozon", "Ozon"),
     WILDBERRIES("wildberries", "Wildberries"),
     YANDEX_MARKET("yandex_market", "Яндекс Маркет"),
     DNS("dns", "DNS"),
+    AVITO("avito", "Авито"),
     MVIDEO("mvideo", "М.Видео"),
     ALIEXPRESS("aliexpress", "AliExpress");
 
     /** Есть ли рабочий адаптер импорта. */
-    val isSupported: Boolean get() = this == OZON
+    val isSupported: Boolean get() = this == OZON || this == DNS || this == AVITO
 
     companion object {
         fun fromId(id: String?): Marketplace? =
@@ -133,6 +135,25 @@ data class PurchaseItem(
     val sellerName: String? = null,
     val rating: Double? = null,
     val reviewCount: Int? = null,
+    // --- площадко-специфичные поля (ТЗ п. 3 и п. 4) ---
+    /** Гарантия производителя (DNS). */
+    val warranty: String? = null,
+    /** Модель товара (DNS). */
+    val model: String? = null,
+    /** Наличие на момент импорта или состояние объявления (DNS, Авито). */
+    val listingStatus: String? = null,
+    /** Регион, для которого указана цена (DNS). */
+    val priceRegion: String? = null,
+    /** Состояние товара: новое или бывшее в употреблении (Авито). */
+    val condition: String? = null,
+    /** Город продавца (Авито). */
+    val city: String? = null,
+    /** Тип продавца: частное лицо или компания (Авито). */
+    val sellerType: String? = null,
+    /** Дата публикации объявления (Авито). */
+    val publishedAt: Long? = null,
+    /** Возможность доставки (Авито). */
+    val delivery: String? = null,
     val importedAt: Long = 0,
     val lastFetchedAt: Long = 0,
     // --- личные поля ---
@@ -162,6 +183,24 @@ data class PurchaseItem(
             get() = if (price.isKnown) price else if (discountPrice.isKnown) discountPrice else cardPrice
     }
 }
+
+/**
+ * Товар явно помечен как новый.
+ *
+ * У Авито состояние бывает «Новое», «Б/у», «Отличное», «Хорошее» и другое:
+ * новым считается только «Новое», остальное — бывший в употреблении товар.
+ */
+val PurchaseItem.isNewCondition: Boolean
+    get() = condition?.trim()?.lowercase()?.startsWith("новое") == true
+
+/**
+ * Товар бывший в употреблении.
+ *
+ * Важно при сравнении: подержанный товар не становится лучше только из-за
+ * более низкой цены.
+ */
+val PurchaseItem.isUsedCondition: Boolean
+    get() = condition != null && !isNewCondition
 
 /** Цель покупки: несколько альтернатив под одну задачу. */
 data class PurchaseGoal(

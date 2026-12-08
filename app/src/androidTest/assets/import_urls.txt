@@ -1,0 +1,70 @@
+# Реальные карточки товаров и объявления для проверки импорта на устройстве.
+# Формат: <площадка>|<адрес>
+#
+# DNS: видеокарты, процессоры, мониторы, ноутбуки, периферия, бытовая техника.
+dns|https://www.dns-shop.ru/product/a356cf29eaa7d9cb/videokarta-msi-geforce-rtx-5070-gaming-trio-oc-rtx-5070-12g-gaming-trio-oc/
+dns|https://www.dns-shop.ru/product/7743a058fd7dd9cb/videokarta-msi-geforce-rtx-5070-shadow-2x-oc-rtx-5070-12g-shadow-2x-oc/
+dns|https://www.dns-shop.ru/product/ab0254bf410dd9cb/videokarta-asus-geforce-rtx-5070-dual-oc-edition-dual-rtx5070-o12g/
+dns|https://www.dns-shop.ru/product/df8cef184febd9cb/videokarta-nvidia-rtx-pro-6000-blackwell-workstation-edition-oem-900-5g144-2200-000/
+dns|https://www.dns-shop.ru/product/537d04e3e959ed20/processor-amd-ryzen-7-7700-box/
+dns|https://www.dns-shop.ru/product/84046f37e49fed20/processor-amd-ryzen-7-7800x3d-box/
+dns|https://www.dns-shop.ru/product/6b196d1ad6cbed20/processor-amd-ryzen-5-5600-box/
+dns|https://www.dns-shop.ru/product/2779e1d6afeced20/processor-amd-ryzen-5-5500-oem/
+dns|https://www.dns-shop.ru/product/5d2ade0821b6d0a4/238-monitor-aoc-24g11ze-cernyj/
+dns|https://www.dns-shop.ru/product/2b8b8e7e90db3332/monitor-aoc-27-27g2ubk-144hz-1920x1080-ips-4-ms-gtg-1-mprt-250-cdm-178178-freesync-premium-tilt-has-pivot-swivel-d-sub-hdmi-2x-1/
+dns|https://www.dns-shop.ru/product/9d5849ced7e13333/monitor-aoc-238-q24p2q-75hz-2560x1440-ips-4-ms-gtg-250-cdm-178178-tilt-has-pivot-swivel-vesa-d-sub-hdmi-displayport-12-4x/
+dns|https://www.dns-shop.ru/product/6fcf64f0a44c3332/monitor-aoc-238-24g2u5bk-75hz-1920x1080-ips-4-ms-gtg-1-mprt-250-cdm-178178-freesync-tilt-has-pivot-swivel-d-sub-hdmi-2x-14-di/
+dns|https://www.dns-shop.ru/product/50469222f96dd9cb/156-noutbuk-tecno-megabook-k15sra-seryj/
+dns|https://www.dns-shop.ru/product/08407d1439d75f82/156-noutbuk-ardor-gaming-neo-n15-i5nd411-cernyj/
+dns|https://www.dns-shop.ru/product/26263188ab42ed20/156-noutbuk-hiper-workbook-cernyj/
+dns|https://www.dns-shop.ru/product/5348912df7a2d9cb/156-noutbuk-machenike-s15-quazar-cernyj/
+dns|https://www.dns-shop.ru/product/40df00aa5f51d9cb/156-noutbuk-machenike-l15-star-seryj/
+dns|https://www.dns-shop.ru/product/c7b852689bbf3332/nabor-periferii-dexp-rampage-cernyj/
+dns|https://www.dns-shop.ru/product/bff6ca1a40730c2a/nabor-periferii-dexp-rampage-x-cernyj/
+dns|https://www.dns-shop.ru/product/c6805e8a3cbc3332/stiralnaa-masina-haier-hw80-b14979s-serebristyj/
+dns|https://www.dns-shop.ru/product/814d3f22d4c9ed20/stiralnaa-masina-candy-smart-pro-cso34106tb12-07-belyj/
+dns|https://www.dns-shop.ru/product/b726018e64923330/stiralnaa-masina-dexp-wm-f610dmaww-belyj/
+dns|https://www.dns-shop.ru/product/001671116945c824/stiralnaa-masina-belosnezka-xr801s/
+#
+# Авито: новые и подержанные товары, частные продавцы и компании, разные города,
+# несколько фотографий, недоступное объявление.
+avito|https://www.avito.ru/moskva/noutbuki/transformery_planshety_x360_2in1_hp_lenovo_dell_7867023524
+avito|https://www.avito.ru/moskva/noutbuki/apple_macbook_air_13_2020_m1_8gb_256_8536055464
+avito|https://www.avito.ru/moskva/noutbuki/noutbuk_hp_pavilion_aero_13-be0027ur_491j9ea_8490651464
+avito|https://www.avito.ru/moskva/noutbuki/macbook_pro_14_m6_321tb_silver_8412084643
+avito|https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_rtx_5060_-_8_gb_novaya_garantiya_1_god_8639620563
+avito|https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_palit_gtx_1660_ti_dual_6gb_skupka_8459905782
+avito|https://www.avito.ru/moskva/tovary_dlya_kompyutera/rtx_5070_msi_gaming_x_12gb_7823980113
+avito|https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_palit_geforce_rtx_5070_8533228000
+avito|https://www.avito.ru/moskva/tovary_dlya_kompyutera/videokarta_gtx_1080_8653732186
+avito|https://www.avito.ru/moskva/bytovaya_tehnika/stiralnaya_mashina_s_sushkoy_weissgauff_8540889430
+avito|https://www.avito.ru/moskva/bytovaya_tehnika/vstraivaemyy_holodilnik_bu_8609281566
+avito|https://www.avito.ru/moskva/bytovaya_tehnika/planetarnyy_mikser_blackton_bt_pm101_belyy_8537331295
+avito|https://www.avito.ru/nizhniy_novgorod/noutbuki/noutbuki_kak_novye_16gb_ssd_512_gb_7889865264
+avito|https://www.avito.ru/nizhniy_novgorod/noutbuki/igrovye_noutbuki_s_zakrytoy_it_kompanii_8122586902
+avito|https://www.avito.ru/voronezh/noutbuki/moschnye_noutbuki_bystrye_ultrabuki_8357198001
+avito|https://www.avito.ru/vologda/noutbuki/noutbuki_s_zakrytogo_predpriyatiya_v_ideale_7730422745
+avito|https://www.avito.ru/miass/noutbuki/macbook_pro_15_2017_i716gb500gbradeon_pro_560_8424628725
+avito|https://www.avito.ru/tyumen/noutbuki/noutbuk_lenovo_novyy2026komplektintel_11_8191462172
+avito|https://www.avito.ru/irkutsk/noutbuki/igrovye_i_ofisnye_noutbuki_b.u_s_garantiey_4697813089
+avito|https://www.avito.ru/rostov-na-donu/noutbuki/igrovoy_acercore-i5gtxssdhdd8gbfullhd_8535875750
+avito|https://www.avito.ru/krasnodar/bytovaya_tehnika/stiralnaya_mashina_bu_s_garantiey_i_dostavkoy_8522265579
+avito|https://www.avito.ru/voronezh/bytovaya_tehnika/stiralnaya_mashina_bu._garantiya._dostavka_7955489291
+avito|https://www.avito.ru/sankt-peterburg/bytovaya_tehnika/arktos_potolochnyy_diffuzor_4_apn_450h4503ksd_8244142373
+avito|https://www.avito.ru/lipetsk/bytovaya_tehnika/prodat_staryy_holodilnik_8640216120
+avito|https://www.avito.ru/birobidzhan/bytovaya_tehnika/osushitel_vozduha_8465673847
+avito|https://www.avito.ru/kaliningrad/bytovaya_tehnika/holodilnik_bu_8423138178
+avito|https://www.avito.ru/kursk/bytovaya_tehnika/eletkrooreshnitsa_belochka_8423085833
+avito|https://www.avito.ru/tambov/bytovaya_tehnika/konditsionery_s_ustanovkoy_8078451980
+avito|https://www.avito.ru/chelyabinsk/bytovaya_tehnika/stiralnaya_mashina_bu_7285440098
+avito|https://www.avito.ru/omsk/noutbuki/igrovye_moschnye_noutbuki_s_zakrytyh_ofisov_8055694453
+# Объявление, которого нет: проверка состояния «объявление удалено».
+avito|https://www.avito.ru/moskva/noutbuki/net-takogo-obyavleniya_1000000001
+#
+# Ozon: проверка, что работавший раньше импорт не сломан.
+ozon|https://www.ozon.ru/product/samsung-smartfon-galaxy-s25-12-128-gb-nano-sim-siniy-2680427203/
+ozon|https://www.ozon.ru/product/sistemnyy-blok-amd-ryzen-5-7500f-ram-32-gb-ssd-1000-gb-nvidia-geforce-rtx-4060-8-gb-windows-10-2530734986/
+ozon|https://www.ozon.ru/product/stiralnaya-mashina-stiralnaya-mashina-belyy-6528695117/
+ozon|https://www.ozon.ru/product/kurtka-zima-1656338130/?from_sku=1675031176&oos_search=false
+ozon|https://ozon.ru/t/yCocHtq
+ozon|Смотри тут https://www.ozon.ru/product/flag-pod-zakaz-100h150-sm-s-vashey-kartinkoy-poliefirnyy-shelk-1972705661/ цена интересная

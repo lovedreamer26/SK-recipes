@@ -75,7 +75,7 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         PurchaseComparisonEntity::class,
         PurchaseComparisonItemEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -413,9 +413,39 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к поддержке DNS и Авито.
+         *
+         * Переход неразрушающий: прежние таблицы кухни, чеков, досуга и покупок
+         * не трогаются. В таблицу товаров добавляются только площадко-специфичные
+         * поля — гарантия, модель, состояние, город, продавец, дата публикации,
+         * доставка и наличие. Все поля необязательные, поэтому прежние карточки
+         * остаются читаемыми без изменений.
+         */
+        val MIGRATION_6_7 = object : Migration(6, 7) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `warranty` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `model` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `listingStatus` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `priceRegion` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `condition` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `city` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `sellerType` TEXT")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `publishedAt` INTEGER")
+                db.execSQL("ALTER TABLE `purchase_items` ADD COLUMN `delivery` TEXT")
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4, MIGRATION_4_5, MIGRATION_5_6)
+                .addMigrations(
+                    MIGRATION_1_2,
+                    MIGRATION_2_3,
+                    MIGRATION_3_4,
+                    MIGRATION_4_5,
+                    MIGRATION_5_6,
+                    MIGRATION_6_7
+                )
                 .build()
     }
 }

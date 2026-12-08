@@ -68,14 +68,20 @@ class AppContainer(context: Context) {
     /**
      * Движок импорта товаров.
      *
-     * Полноценно поддержан Ozon: карточка читается браузерным движком,
-     * потому что обычный запрос к магазину возвращает проверочную страницу.
+     * Поддержаны Ozon, DNS и Авито: карточка каждой из них читается
+     * браузерным движком, потому что обычный запрос к магазину возвращает
+     * проверочную страницу или отказ. У каждой площадки свой адаптер, но
+     * интерфейс раздела «Покупки» общий.
      */
     val imageDownloader = com.sk.app.data.import.ImageDownloader(photoStorage)
 
     val importEngine = com.sk.app.data.import.ImportEngine(
         registry = com.sk.app.data.import.MarketplaceRegistry(
-            com.sk.app.data.import.OzonAdapter(com.sk.app.data.import.OzonPageRenderer(appContext))
+            listOf(
+                com.sk.app.data.import.OzonAdapter(com.sk.app.data.import.OzonPageRenderer(appContext)),
+                com.sk.app.data.import.DnsAdapter(com.sk.app.data.import.DnsPageRenderer(appContext)),
+                com.sk.app.data.import.AvitoAdapter(com.sk.app.data.import.AvitoPageRenderer(appContext))
+            )
         ),
         duplicates = { purchases.duplicateCandidates() }
     )

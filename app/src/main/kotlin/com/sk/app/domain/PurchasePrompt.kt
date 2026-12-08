@@ -36,8 +36,16 @@ object PurchasePrompt {
         val title: String,
         val url: String = "",
         val shop: String = "",
+        /** Площадка: Ozon, DNS или Авито. */
+        val marketplace: String = "",
         val price: String = "",
         val priceDate: String = "",
+        /** Состояние товара: новое или бывшее в употреблении. */
+        val condition: String = "",
+        /** Гарантия производителя. */
+        val warranty: String = "",
+        /** Продавец: имя или тип. */
+        val seller: String = "",
         val characteristics: Map<String, String> = emptyMap(),
         val comment: String = ""
     )
@@ -72,10 +80,14 @@ object PurchasePrompt {
             appendLine("Сохранённые в SK карточки:")
             items.forEach { item ->
                 appendLine("- ${item.title}")
+                if (item.marketplace.isNotBlank()) appendLine("  Площадка: ${item.marketplace}")
                 if (item.shop.isNotBlank()) appendLine("  Магазин: ${item.shop}")
                 if (item.price.isNotBlank()) {
                     appendLine("  Цена: ${item.price}${if (item.priceDate.isNotBlank()) " (получена ${item.priceDate})" else ""}")
                 }
+                if (item.condition.isNotBlank()) appendLine("  Состояние: ${item.condition}")
+                if (item.warranty.isNotBlank()) appendLine("  Гарантия: ${item.warranty}")
+                if (item.seller.isNotBlank()) appendLine("  Продавец: ${item.seller}")
                 if (item.url.isNotBlank()) appendLine("  Ссылка: ${item.url}")
                 if (item.characteristics.isNotEmpty()) {
                     appendLine("  Характеристики: ${item.characteristics.entries.joinToString(", ") { "${it.key} — ${it.value}" }}")

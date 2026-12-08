@@ -62,6 +62,10 @@ class ImportEngine(
             return ImportResult.network("Нет соединения: не удалось найти адрес магазина.")
         } catch (error: SocketTimeoutException) {
             return ImportResult.network("Магазин не отвечает. Попробуйте позже.")
+        } catch (error: RateLimitException) {
+            return ImportResult.rateLimited(
+                error.message ?: "Площадка временно ограничивает количество запросов."
+            )
         } catch (error: ImportException) {
             return ImportResult.data(error.message ?: "Не удалось получить данные о товаре.")
         } catch (error: IOException) {

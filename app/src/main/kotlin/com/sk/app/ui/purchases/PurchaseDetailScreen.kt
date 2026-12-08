@@ -130,6 +130,7 @@ fun PurchaseDetailScreen(
         ) {
             item { Header(current) }
             item { ShopPrices(current) }
+            item { MarketplaceDetails(current) }
             item {
                 PersonalFields(
                     item = current,
@@ -248,12 +249,18 @@ private fun Header(item: PurchaseItem) {
             verticalArrangement = Arrangement.spacedBy(4.dp)
         ) {
             Text(text = item.title, style = MaterialTheme.typography.titleMedium)
-            if (item.shopName.isNotBlank()) {
-                Text(
-                    text = item.shopName,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                MarketplaceBadge(marketplace = item.marketplace)
+                if (item.shopName.isNotBlank()) {
+                    Text(
+                        text = item.shopName,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             if (item.rating != null) {
                 Text(
@@ -264,7 +271,11 @@ private fun Header(item: PurchaseItem) {
             }
             if (!item.sku.isNullOrBlank()) {
                 Text(
-                    text = "Артикул: ${item.sku}",
+                    text = if (item.marketplace == com.sk.app.domain.Marketplace.AVITO.id) {
+                        "ID объявления: ${item.sku}"
+                    } else {
+                        "Артикул: ${item.sku}"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -307,6 +318,46 @@ private fun PriceRow(label: String, price: com.sk.app.domain.PurchasePrice) {
     ) {
         Text(text = label, style = MaterialTheme.typography.bodyMedium)
         Text(text = price.formatPrice(), style = MaterialTheme.typography.titleSmall)
+    }
+}
+
+/**
+ * Площадко-специфичные данные карточки.
+ *
+ * У DNS это гарантия, производитель, модель и регион цены, у Авито —
+ * состояние, город, продавец, дата публикации и доставка. Пустые блоки не
+ * показываются: если данных нет, строки просто нет.
+ */
+@Composable
+private fun MarketplaceDetails(item: PurchaseItem) {
+    val market = com.sk.app.domain.Marketplace.fromId(item.marketplace)
+    val rows = buildList {
+        when (market) {
+            com.sk.app.domain.Marketplace.DNS -> {
+                item.manufacturer?.takeIf { it.isNotBlank() }?.let { add("Производитель" to it) }
+                item.model?.takeIf { it.isNotBlank() }?.let { add("Модель" to it) }
+                item.warranty?.takeIf { it.isNotBlank() }?.let { add("Гарантия" to it) }
+                item.priceRegion?.takeIf { it.isNotBlank() }?.let { add("Регион цены" to it) }
+            }
+
+            com.sk.app.domain.Marketplace.AVITO -> {
+                item.condition?.takeIf { it.isNotBlank() }?.let { add("Состояние" to it) }
+                item.city?.takeIf { it.isNotBlank() }?.let { add("Город" to it) }
+                item.sellerType?.takeIf { it.isNotBlank() }?.let { add("Тип продавца" to it) }
+                item.sellerName?.takeIf { it.isNotBlank() }?.let { add("Продавец" to it) }
+                item.publishedAt?.let { add("Дата публикации" to it.toDateText()) }
+                item.delivery?.takeIf { it.isNotBlank() }?.let { add("Доставка" to it) }
+            }
+
+            else -> Unit
+        }
+        item.listingStatus?.takeIf { it.isNotBlank() }?.let { add("Статус" to it) }
+    }
+    if (rows.isEmpty()) return
+
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        SectionTitle(text = "Данные площадки")
+        rows.forEach { (label, value) -> Field(label, value) }
     }
 }
 

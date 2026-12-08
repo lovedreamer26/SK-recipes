@@ -55,7 +55,7 @@ class OzonAdapter(private val renderer: OzonPageRenderer) : MarketplaceAdapter {
         return product
     }
 
-    private fun parse(page: OzonPageRenderer.RenderedPage, sourceUrl: String): ImportedProduct = OzonParser.parse(
+    private fun parse(page: RenderedPage, sourceUrl: String): ImportedProduct = OzonParser.parse(
         html = page.html,
         pageText = page.pageText,
         finalUrl = page.finalUrl.ifBlank { sourceUrl },
@@ -77,12 +77,13 @@ class OzonAdapter(private val renderer: OzonPageRenderer) : MarketplaceAdapter {
 /**
  * Реестр адаптеров.
  *
- * Площадки заведены заранее, но адаптер есть только у Ozon: остальные
- * возвращаются как неподдерживаемые.
+ * Площадки заведены заранее, но адаптер есть только у поддерживаемых: Ozon,
+ * DNS и Авито. Остальные возвращаются как неподдерживаемые.
  */
-class MarketplaceRegistry(adapter: MarketplaceAdapter) {
+class MarketplaceRegistry(adapters: List<MarketplaceAdapter>) {
 
-    private val adapters: Map<Marketplace, MarketplaceAdapter> = mapOf(adapter.marketplace to adapter)
+    private val adapters: Map<Marketplace, MarketplaceAdapter> =
+        adapters.associateBy { it.marketplace }
 
     fun adapterFor(marketplace: Marketplace?): MarketplaceAdapter? = adapters[marketplace]
 
@@ -215,6 +216,14 @@ object DuplicateDetector {
 
 /** Исключение импорта с понятным пользователю текстом. */
 class ImportException(message: String) : IOException(message)
+
+/**
+ * Площадка временно ограничила количество запросов.
+ *
+ * Ограничение — часть правил площадки, его не обходят: приложение сообщает
+ * о паузе и предлагает повторить попытку позже.
+ */
+class RateLimitException(message: String) : IOException(message)
 
 /** Приведение текста цены к числу. */
 internal fun String.toPurchaseAmount(): BigDecimal? =

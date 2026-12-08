@@ -54,6 +54,7 @@ object PurchaseLink {
             host == "market.yandex.ru" || host == "yandex.ru" || host.endsWith(".market.yandex.ru") ->
                 Marketplace.YANDEX_MARKET
             host == "dns-shop.ru" || host.endsWith(".dns-shop.ru") -> Marketplace.DNS
+            host == "avito.ru" || host.endsWith(".avito.ru") -> Marketplace.AVITO
             host == "mvideo.ru" || host.endsWith(".mvideo.ru") -> Marketplace.MVIDEO
             host == "aliexpress.ru" || host == "aliexpress.com" || host.endsWith(".aliexpress.com") ->
                 Marketplace.ALIEXPRESS

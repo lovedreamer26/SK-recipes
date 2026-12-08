@@ -173,6 +173,15 @@ class PurchaseRepository(
             sellerName = product.sellerName,
             rating = product.rating,
             reviewCount = product.reviewCount,
+            warranty = product.warranty,
+            model = product.model,
+            listingStatus = product.listingStatus,
+            priceRegion = product.priceRegion,
+            condition = product.condition,
+            city = product.city,
+            sellerType = product.sellerType,
+            publishedAt = product.publishedAt,
+            delivery = product.delivery,
             importedAt = existing?.importedAt ?: now,
             lastFetchedAt = now,
             catalogId = existing?.catalogId ?: catalogId,
@@ -217,7 +226,13 @@ class PurchaseRepository(
         dao.item(itemId)?.let { dao.updateItem(it.copy(priority = priority.code)) }
     }
 
-    /** Заменяет данные магазина, сохраняя личные поля карточки. */
+    /**
+     * Заменяет данные магазина, сохраняя личные поля карточки.
+     *
+     * Если площадка больше не отдаёт какое-то поле (например, объявление
+     * удалили), прежнее значение сохраняется: карточка остаётся полной, а
+     * статус объявления показывает, что данные больше не подтверждены.
+     */
     suspend fun applyRefreshedData(itemId: Long, product: ImportedProduct) {
         val existing = dao.item(itemId) ?: return
         val now = System.currentTimeMillis()
@@ -235,6 +250,15 @@ class PurchaseRepository(
                 sellerName = product.sellerName ?: existing.sellerName,
                 rating = product.rating ?: existing.rating,
                 reviewCount = product.reviewCount ?: existing.reviewCount,
+                warranty = product.warranty ?: existing.warranty,
+                model = product.model ?: existing.model,
+                listingStatus = product.listingStatus ?: existing.listingStatus,
+                priceRegion = product.priceRegion ?: existing.priceRegion,
+                condition = product.condition ?: existing.condition,
+                city = product.city ?: existing.city,
+                sellerType = product.sellerType ?: existing.sellerType,
+                publishedAt = product.publishedAt ?: existing.publishedAt,
+                delivery = product.delivery ?: existing.delivery,
                 lastFetchedAt = now
             )
         )
@@ -444,6 +468,15 @@ private fun PurchaseItemEntity.toDomain() = PurchaseItem(
     sellerName = sellerName,
     rating = rating,
     reviewCount = reviewCount,
+    warranty = warranty,
+    model = model,
+    listingStatus = listingStatus,
+    priceRegion = priceRegion,
+    condition = condition,
+    city = city,
+    sellerType = sellerType,
+    publishedAt = publishedAt,
+    delivery = delivery,
     importedAt = importedAt,
     lastFetchedAt = lastFetchedAt,
     catalogId = catalogId,
@@ -485,6 +518,15 @@ private fun PurchaseItem.toEntity() = PurchaseItemEntity(
     sellerName = sellerName,
     rating = rating,
     reviewCount = reviewCount,
+    warranty = warranty,
+    model = model,
+    listingStatus = listingStatus,
+    priceRegion = priceRegion,
+    condition = condition,
+    city = city,
+    sellerType = sellerType,
+    publishedAt = publishedAt,
+    delivery = delivery,
     importedAt = importedAt,
     lastFetchedAt = lastFetchedAt,
     catalogId = catalogId,

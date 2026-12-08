@@ -36,6 +36,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.sk.app.domain.Marketplace
 import com.sk.app.domain.PurchaseItem
 import com.sk.app.domain.PurchasePriority
 import com.sk.app.domain.PurchaseStatus
@@ -47,6 +48,38 @@ fun priorityColor(priority: PurchasePriority): Color = when (priority) {
     PurchasePriority.HIGH -> Color(0xFFE08A2E)
     PurchasePriority.MEDIUM -> Color(0xFF3E7BD6)
     PurchasePriority.LOW -> Color(0xFF6E7A8A)
+}
+
+/**
+ * Цвет площадки.
+ *
+ * Свои цвета нужны, чтобы карточки разных магазинов различались сразу:
+ * Ozon, DNS и Авито.
+ */
+fun marketplaceColor(marketplace: Marketplace?): Color = when (marketplace) {
+    Marketplace.OZON -> Color(0xFF005BFF)
+    Marketplace.DNS -> Color(0xFFE8620D)
+    Marketplace.AVITO -> Color(0xFF00A0F2)
+    else -> Color(0xFF6E7A8A)
+}
+
+/** Значок площадки: Ozon, DNS или Авито. */
+@Composable
+fun MarketplaceBadge(marketplace: String, modifier: Modifier = Modifier) {
+    val market = Marketplace.fromId(marketplace) ?: return
+    val color = marketplaceColor(market)
+    Surface(
+        modifier = modifier,
+        shape = RoundedCornerShape(8.dp),
+        color = color.copy(alpha = 0.16f)
+    ) {
+        Text(
+            text = market.title,
+            style = MaterialTheme.typography.labelSmall,
+            color = color,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+        )
+    }
 }
 
 /** Значок статуса покупки. */
@@ -235,6 +268,7 @@ fun PurchaseItemCard(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
+                MarketplaceBadge(marketplace = item.marketplace)
                 StatusBadge(status = item.status)
                 PriorityBadge(priority = item.priority)
                 if (item.rating != null) {
@@ -296,6 +330,8 @@ fun PurchaseItemRow(
             )
         }
         Column(horizontalAlignment = Alignment.End) {
+            MarketplaceBadge(marketplace = item.marketplace)
+            Spacer8()
             PriorityBadge(priority = item.priority)
             Spacer8()
             StatusBadge(status = item.status)

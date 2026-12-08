@@ -39,6 +39,8 @@ class PurchaseLinkTest {
         assertEquals(Marketplace.WILDBERRIES, PurchaseLink.detect("https://www.wildberries.ru/catalog/12345/"))
         assertEquals(Marketplace.YANDEX_MARKET, PurchaseLink.detect("https://market.yandex.ru/product/12345/"))
         assertEquals(Marketplace.DNS, PurchaseLink.detect("https://www.dns-shop.ru/product/12345/"))
+        assertEquals(Marketplace.AVITO, PurchaseLink.detect("https://www.avito.ru/moskva/noutbuki/7867023524"))
+        assertEquals(Marketplace.AVITO, PurchaseLink.detect("https://avito.ru/item/7867023524"))
         assertEquals(Marketplace.MVIDEO, PurchaseLink.detect("https://www.mvideo.ru/product/12345/"))
         assertEquals(Marketplace.ALIEXPRESS, PurchaseLink.detect("https://aliexpress.ru/item/12345.html"))
     }
@@ -50,11 +52,12 @@ class PurchaseLinkTest {
     }
 
     @Test
-    fun толькоOzonПоддерживаетсяДвижком() {
+    fun поддерживаютсяOzonDnsИАвито() {
         assertTrue(Marketplace.OZON.isSupported)
+        assertTrue(Marketplace.DNS.isSupported)
+        assertTrue(Marketplace.AVITO.isSupported)
         assertFalse(Marketplace.WILDBERRIES.isSupported)
         assertFalse(Marketplace.YANDEX_MARKET.isSupported)
-        assertFalse(Marketplace.DNS.isSupported)
         assertFalse(Marketplace.MVIDEO.isSupported)
         assertFalse(Marketplace.ALIEXPRESS.isSupported)
     }
@@ -108,5 +111,28 @@ class PurchaseLinkTest {
         assertTrue(PurchaseLink.isShortLink("https://ozon.ru/link/abc123/"))
         assertFalse(PurchaseLink.isShortLink("https://ozon.ru/product/1234567-abc/"))
         assertFalse(PurchaseLink.isShortLink(null))
+    }
+
+    @Test
+    fun идентификаторОбъявленияАвитоДостаётсяИзАдреса() {
+        assertEquals(
+            "7867023524",
+            PurchaseLink.sku("https://www.avito.ru/moskva/noutbuki/transformery_7867023524")
+        )
+    }
+
+    @Test
+    fun состояниеТовараОпределяетНовыйИлиПодержанный() {
+        val new = PurchaseItem(title = "Кофеварка", condition = "Новое")
+        val used = PurchaseItem(title = "Кофеварка", condition = "Б/у")
+        val excellent = PurchaseItem(title = "Кофеварка", condition = "Отличное")
+        val unknown = PurchaseItem(title = "Кофеварка")
+
+        assertTrue(new.isNewCondition)
+        assertFalse(new.isUsedCondition)
+        assertFalse(used.isNewCondition)
+        assertTrue(used.isUsedCondition)
+        assertTrue(excellent.isUsedCondition)
+        assertFalse(unknown.isUsedCondition)
     }
 }

@@ -70,6 +70,16 @@ data class PurchaseItemEntity(
     val sellerName: String? = null,
     val rating: Double? = null,
     val reviewCount: Int? = null,
+    // --- площадко-специфичные поля (ТЗ п. 3 и п. 4) ---
+    val warranty: String? = null,
+    val model: String? = null,
+    val listingStatus: String? = null,
+    val priceRegion: String? = null,
+    val condition: String? = null,
+    val city: String? = null,
+    val sellerType: String? = null,
+    val publishedAt: Long? = null,
+    val delivery: String? = null,
     val importedAt: Long = 0,
     val lastFetchedAt: Long = 0,
     // --- личные поля ---

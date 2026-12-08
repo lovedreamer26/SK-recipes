@@ -113,11 +113,19 @@ fun PurchaseImportScreen(
                 )
             }
             item {
+                Text(
+                    text = "Поддерживаются Ozon, DNS и Авито. Ссылку можно прислать " +
+                        "из меню «Поделиться» любого приложения.",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            item {
                 OutlinedTextField(
                     value = link,
                     onValueChange = { link = it },
                     label = { Text("Ссылка на товар") },
-                    placeholder = { Text("https://www.ozon.ru/product/…") },
+                    placeholder = { Text("https://www.dns-shop.ru/product/…") },
                     minLines = 2,
                     modifier = Modifier.fillMaxWidth()
                 )
@@ -217,6 +225,17 @@ fun PurchaseImportScreen(
                             item { RetryButton { viewModel.retry() } }
                         }
 
+                        is ImportStatus.RateLimited -> {
+                            item {
+                                ErrorCard(
+                                    "Площадка ограничила запросы",
+                                    status.message,
+                                    link
+                                )
+                            }
+                            item { RetryButton { viewModel.retry() } }
+                        }
+
                         is ImportStatus.NetworkError -> {
                             item { ErrorCard("Ошибка интернет-соединения", status.message, link) }
                             item { RetryButton { viewModel.retry() } }
@@ -301,6 +320,16 @@ private fun Preview(title: String, draft: com.sk.app.data.import.ImportedProduct
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+                val condition = draft?.condition?.takeIf { it.isNotBlank() }
+                val warranty = draft?.warranty?.takeIf { it.isNotBlank() }
+                if (condition != null || warranty != null) {
+                    Text(
+                        text = listOfNotNull(condition?.let { "Состояние: $it" }, warranty?.let { "Гарантия: $it" })
+                            .joinToString(" · "),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
                 if (draft != null && draft.characteristics.isNotEmpty()) {
                     Text(
                         text = "Характеристик: ${draft.characteristics.size}",
