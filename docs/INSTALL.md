@@ -132,8 +132,8 @@ apksigner verify --print-certs dist/SK-1.6.0-release.apk
 |---|---|
 | SHA-256 файла APK | `D2FD65A4364539C772A815F1B7C55985AC220F4F11A784EF998C00AA475E5441` |
 | Размер файла | 22 128 277 байт |
-| SHA-256 файла `SK-v1.6.0-source-and-release.zip` | `ARCHIVE_SHA256` |
-| Размер архива | ARCHIVE_SIZE байт |
+| SHA-256 файла `SK-v1.6.0-source-and-release.zip` | `9A7E3BD54C98B5DBCDEA391A9D34860B21B65D1DCA683B58F16CBBD210911A7B` |
+| Размер архива | 55 526 250 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
 | Идентификатор пакета | `com.sk.app`, versionName 1.6.0, versionCode 8 |
