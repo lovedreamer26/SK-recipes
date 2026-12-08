@@ -132,8 +132,8 @@ apksigner verify --print-certs dist/SK-1.7.0-release.apk
 |---|---|
 | SHA-256 файла APK | `8A704897FCD72DAAE94A5C286D69275EB31D4B9BDB8EF67D8112E397E6F683CC` |
 | Размер файла | 22 219 225 байт |
-| SHA-256 файла `SK-v1.7.0-source-and-release.zip` | `D38EDECAC0F6F1AFB768720326665B8EC991D2C8B12381C854AD6539BF89DA9E` |
-| Размер архива | 55 701 737 байт |
+| SHA-256 файла `SK-v1.7.0-source-and-release.zip` | `FCDB4D4A79D1F3F60887B2735804804FC3C2C2E3791B7AB9A1328050CE8D8247` |
+| Размер архива | 55 709 737 байт |
 | Сертификат подписи | `CN=SK, OU=SK, O=SK, C=RU` |
 | SHA-256 отпечатка сертификата | `90b72d25d5da00a41b65ceaf5f8d47c214f4c7f46378c2df03197c43365603db` |
 | Идентификатор пакета | `com.sk.app`, versionName 1.7.0, versionCode 9 |
