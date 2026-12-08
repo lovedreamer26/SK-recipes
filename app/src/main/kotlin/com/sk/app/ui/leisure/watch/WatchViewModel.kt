@@ -373,13 +373,7 @@ class WatchBrowseViewModel(private val container: AppContainer) : ViewModel() {
     }
 }
 
-/** Тип произведения по данным TMDB для фильтра поиска. */
-fun MediaType.toTmdbType(): TmdbType? = when (this) {
-    MediaType.MOVIE, MediaType.CARTOON -> TmdbType.MOVIE
-    MediaType.SERIES, MediaType.ANIMATED_SERIES -> TmdbType.TV
-    MediaType.ANIME -> TmdbType.TV
-    MediaType.OTHER -> null
-}
+
 
 /**
  * Данные карточки произведения.

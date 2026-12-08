@@ -1,4 +1,8 @@
-package com.sk.app.ui.leisure.watchlist
+/*
+ * Устаревший экран: раздел «Досуг» заменён на «Что посмотреть?» 2.0
+ * (см. ui/leisure/watch). Этот файл оставлен как запасной вариант прежней
+ * коллекции: маршрут снят, экран не открывается из навигации.
+ */package com.sk.app.ui.leisure.watchlist
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
