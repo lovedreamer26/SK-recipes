@@ -46,15 +46,39 @@ class PhotoStorage(context: Context) {
         null
     }
 
-    /** Сохранение фотографии чека: имя файла строится из идентификатора чека. */
-    fun saveReceiptImage(uri: Uri, receiptKey: Long): String? = try {
-        val target = File(dir, "receipt_${receiptKey}_${System.currentTimeMillis()}.jpg")
-        appContext.contentResolver.openInputStream(uri)?.use { input ->
-            target.outputStream().use { output -> input.copyTo(output) }
+    /** Копирует снимок в постоянное хранилище без перекодирования. */
+    fun saveReceiptImage(uri: Uri): String? = copyReceiptImage(uri, dir, "receipt_")
+
+    /** Копия для предпросмотра, пока пользователь выбирает фотографию. */
+    fun stageReceiptImage(uri: Uri): String? = copyReceiptImage(uri, receiptCaptureDirectory(), "preview_")
+
+    fun receiptCaptureDirectory(): File = File(appContext.cacheDir, "receipt-capture").apply { mkdirs() }
+
+    private fun copyReceiptImage(uri: Uri, destination: File, prefix: String): String? {
+        var target: File? = null
+        return try {
+            val extension = when (appContext.contentResolver.getType(uri)) {
+                "image/png" -> ".png"
+                "image/webp" -> ".webp"
+                "image/heic", "image/heif" -> ".heic"
+                "image/gif" -> ".gif"
+                else -> uri.lastPathSegment?.substringAfterLast('.', "")
+                    ?.lowercase()?.takeIf { it in setOf("png", "webp", "heic", "heif", "gif") }
+                    ?.let { ".$it" } ?: ".jpg"
+            }
+            val file = File.createTempFile(prefix, extension, destination)
+            target = file
+            appContext.contentResolver.openInputStream(uri)?.use { input ->
+                file.outputStream().use { output -> input.copyTo(output) }
+            }
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeFile(file.path, bounds)
+            if (bounds.outWidth > 0 && bounds.outHeight > 0) file.absolutePath
+            else { file.delete(); null }
+        } catch (_: Exception) {
+            target?.delete()
+            null
         }
-        target.absolutePath
-    } catch (e: Exception) {
-        null
     }
 
     // ------------------------------------------------------------------ постеры

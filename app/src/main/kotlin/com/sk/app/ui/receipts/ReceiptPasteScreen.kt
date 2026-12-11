@@ -1,5 +1,12 @@
 package com.sk.app.ui.receipts
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import androidx.activity.compose.BackHandler
+import androidx.lifecycle.createSavedStateHandle
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -10,15 +17,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.filled.ContentPaste
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
@@ -45,7 +47,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.Money
-import com.sk.app.ui.common.skViewModel
+import com.sk.app.ui.common.appContainer
 import com.sk.app.ui.create.openChatGpt
 import kotlinx.coroutines.launch
 
@@ -64,18 +66,32 @@ fun ReceiptPasteScreen(
     onBack: () -> Unit,
     onImported: () -> Unit
 ) {
-    val viewModel = skViewModel(key = "receipt_paste_$receiptId") { ReceiptImportViewModel(it) }
+    val container = appContainer()
+    val factory = remember(container) {
+        viewModelFactory { initializer { ReceiptImportViewModel(container, createSavedStateHandle()) } }
+    }
+    val viewModel: ReceiptImportViewModel = viewModel(key = "receipt_paste_$receiptId", factory = factory)
+    val receiptPhoto by remember(receiptId) { viewModel.observePhoto(receiptId) }
+        .collectAsStateWithLifecycle(initialValue = null)
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackbar = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val reviewing = state.plan != null
+    val back = {
+        if (!state.isWorking) {
+            if (reviewing) viewModel.editResponse() else onBack()
+        }
+    }
+    BackHandler(enabled = reviewing || state.isWorking, onBack = back)
+    val scroll = remember(reviewing) { androidx.compose.foundation.ScrollState(0) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Вставить распознанный чек") },
+                title = { Text(if (reviewing) "Проверка чека" else "Обработка чека через ChatGPT") },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = back, enabled = !state.isWorking) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
                     }
                 }
@@ -87,76 +103,49 @@ fun ReceiptPasteScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(scroll)
                 .imePadding()
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Text(
-                text = "Скопируйте распознанный чек из ChatGPT и вставьте его сюда. " +
-                    "Приложение покажет, какие продукты будут созданы и где обновится цена.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
+            if (!reviewing) {
+                val path = receiptPhoto?.photoPath
+                if (path != null) ReceiptPhoto(path, Modifier.fillMaxWidth().height(160.dp))
+                else Text("Фотография чека недоступна")
 
-            FilledTonalButton(
-                onClick = { openChatGpt(context) },
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Icon(
-                    Icons.AutoMirrored.Filled.OpenInNew,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
-                )
-                Text(
-                    text = "Открыть ChatGPT",
-                    maxLines = 1,
-                    softWrap = false,
-                    modifier = Modifier.padding(start = 8.dp),
-                    style = MaterialTheme.typography.labelLarge
-                )
-            }
+                Text("Шаг 1. Скопируйте промпт", style = MaterialTheme.typography.titleMedium)
+                FilledTonalButton(onClick = {
+                    scope.launch {
+                        val prompt = viewModel.buildPrompt(receiptId)
+                        context.getSystemService(ClipboardManager::class.java)
+                            ?.setPrimaryClip(ClipData.newPlainText("Промпт для чека", prompt))
+                        viewModel.markPromptCopied(prompt)
+                        snackbar.showSnackbar("Промпт скопирован")
+                    }
+                }, modifier = Modifier.fillMaxWidth()) { Text("Скопировать промпт") }
 
-            OutlinedTextField(
-                value = state.text,
-                onValueChange = viewModel::setText,
-                label = { Text("Распознанный чек") },
-                minLines = 6,
-                maxLines = 12,
-                modifier = Modifier.fillMaxWidth()
-            )
+                Text("Шаг 2. Обработайте чек", style = MaterialTheme.typography.titleMedium)
+                Text("Отправьте в ChatGPT скопированный промпт вместе с фотографией.")
+                FilledTonalButton(onClick = { openChatGpt(context) },
+                    modifier = Modifier.fillMaxWidth()) { Text("Открыть ChatGPT") }
+                FilledTonalButton(onClick = {
+                    if (path != null && !shareReceiptPhoto(context, path)) {
+                        scope.launch { snackbar.showSnackbar("Не удалось поделиться фотографией") }
+                    }
+                }, enabled = path != null, modifier = Modifier.fillMaxWidth()) { Text("Поделиться фотографией") }
 
-            FilledTonalButton(
-                onClick = { viewModel.pasteFromClipboard(context) },
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Icon(
-                    Icons.Filled.ContentPaste,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
+                Text("Шаг 3. Вставьте результат", style = MaterialTheme.typography.titleMedium)
+                OutlinedTextField(
+                    value = state.text, onValueChange = viewModel::setText,
+                    label = { Text("Ответ ChatGPT") }, enabled = !state.isWorking,
+                    minLines = 4, maxLines = 10, modifier = Modifier.fillMaxWidth()
                 )
-                Text(
-                    text = "Вставить из буфера",
-                    maxLines = 1,
-                    softWrap = false,
-                    modifier = Modifier.padding(start = 8.dp),
-                    style = MaterialTheme.typography.labelLarge
-                )
-            }
-
-            Button(
-                onClick = { viewModel.parse() },
-                enabled = state.text.isNotBlank() && !state.isWorking,
-                modifier = Modifier.fillMaxWidth(),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp)
-            ) {
-                Text(
-                    text = if (state.isWorking) "Разбираю…" else "Показать распознанное",
-                    maxLines = 2,
-                    style = MaterialTheme.typography.labelLarge
-                )
+                FilledTonalButton(onClick = { viewModel.pasteFromClipboard(context) },
+                    enabled = !state.isWorking, modifier = Modifier.fillMaxWidth()) { Text("Вставить из буфера") }
+                Button(onClick = viewModel::parse, enabled = state.text.isNotBlank() && !state.isWorking,
+                    modifier = Modifier.fillMaxWidth()) {
+                    Text(if (state.isWorking) "Проверка…" else "Обработать результат")
+                }
             }
 
             state.error?.let { error ->

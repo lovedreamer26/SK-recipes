@@ -1,9 +1,5 @@
 package com.sk.app.ui.receipts
 
-import android.net.Uri
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -21,9 +17,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.ReceiptLong
-import androidx.compose.material.icons.filled.AddPhotoAlternate
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -33,10 +27,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHost
-import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -44,16 +35,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalClipboardManager
-import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,9 +48,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.Money
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.skViewModel
-import com.sk.app.ui.create.openChatGpt
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -81,58 +65,20 @@ fun ReceiptsScreen(
 ) {
     val viewModel = skViewModel { ReceiptsViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    val clipboard = LocalClipboardManager.current
-    val snackbar = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
     var deleteTarget by remember { mutableStateOf<ReceiptUi?>(null) }
-    var pendingPick by remember { mutableStateOf(false) }
-
-    val photoPicker = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.PickVisualMedia()
-    ) { uri: Uri? ->
-        if (uri != null) {
-            viewModel.addReceipt(uri) { id -> onOpenReceipt(id) }
-        } else if (pendingPick) {
-            scope.launch { snackbar.showSnackbar("Чек не добавлен: фотография не выбрана") }
-        }
-        pendingPick = false
-    }
-
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Чеки") }
             )
-        },
-        snackbarHost = { SnackbarHost(snackbar) }
+        }
     ) { padding ->
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(padding)
         ) {
-            OutlinedButton(
-                onClick = {
-                    pendingPick = true
-                    photoPicker.launch(
-                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                    )
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 16.dp, vertical = 8.dp),
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp)
-            ) {
-                Icon(
-                    Icons.Filled.AddPhotoAlternate,
-                    contentDescription = null,
-                    modifier = Modifier.size(20.dp)
-                )
-                Spacer(Modifier.width(8.dp))
-                Text("Загрузить фото чека", style = MaterialTheme.typography.labelLarge)
-            }
-
+            ReceiptPhotoPicker(viewModel, onOpenReceipt)
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(16.dp),
@@ -152,17 +98,6 @@ fun ReceiptsScreen(
                     ReceiptCard(
                         receipt = receipt,
                         onOpen = { onOpenReceipt(receipt.id) },
-                        onRecognize = {
-                            scope.launch {
-                                val prompt = viewModel.buildPrompt(receipt.id)
-                                clipboard.setText(AnnotatedString(prompt))
-                                snackbar.showSnackbar(
-                                    "Промт скопирован — вставьте его в чат и прикрепите фото чека"
-                                )
-                                delay(1200)
-                                openChatGpt(context)
-                            }
-                        },
                         onDelete = { deleteTarget = receipt }
                     )
                 }
@@ -194,7 +129,6 @@ fun ReceiptsScreen(
 private fun ReceiptCard(
     receipt: ReceiptUi,
     onOpen: () -> Unit,
-    onRecognize: () -> Unit,
     onDelete: () -> Unit
 ) {
     Card(
@@ -244,12 +178,6 @@ private fun ReceiptCard(
                 }
             }
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                IconButton(onClick = onRecognize) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.OpenInNew,
-                        contentDescription = "Опознать чек через ChatGPT"
-                    )
-                }
                 IconButton(onClick = onDelete) {
                     Icon(Icons.Filled.Delete, contentDescription = "Удалить чек")
                 }

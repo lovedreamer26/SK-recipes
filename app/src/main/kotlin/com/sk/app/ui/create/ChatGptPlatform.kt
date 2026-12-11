@@ -12,25 +12,18 @@ private val CHATGPT_PACKAGES = listOf("com.openai.chatgpt", "com.openai.chat")
 
 /** Открытие официального приложения или сайта ChatGPT. */
 fun openChatGpt(context: Context) {
-    // Сначала пробуем штатное разрешение ссылки системой.
-    try {
-        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("chatgpt://")))
-        return
-    } catch (_: ActivityNotFoundException) {
-        // Ссылка не обработана — пробуем известные пакеты вручную.
-    }
     for (pkg in CHATGPT_PACKAGES) {
+        val intent = context.packageManager.getLaunchIntentForPackage(pkg) ?: continue
         try {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse("chatgpt://")).apply {
-                setPackage(pkg)
-            }
             context.startActivity(intent)
             return
         } catch (_: ActivityNotFoundException) {
-            // Приложение не установлено — пробуем следующий вариант.
+            // Приложение могло быть удалено после получения intent.
+        } catch (_: SecurityException) {
+            // Если запуск ограничен, остаётся браузер.
         }
     }
-    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://chat.openai.com/"))
+    val webIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://chatgpt.com/"))
     try {
         context.startActivity(webIntent)
     } catch (_: ActivityNotFoundException) {

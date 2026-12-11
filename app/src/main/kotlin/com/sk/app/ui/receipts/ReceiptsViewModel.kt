@@ -2,6 +2,7 @@ package com.sk.app.ui.receipts
 
 import android.content.Context
 import android.net.Uri
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sk.app.AppContainer
@@ -15,6 +16,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.math.BigDecimal
 
 /** Карточка чека в списке. */
@@ -70,16 +74,22 @@ class ReceiptsViewModel(private val container: AppContainer) : ViewModel() {
      * Файл копируется внутрь приложения: ссылка на внешний Uri не пережила бы
      * очистку кэша галереи.
      */
-    fun addReceipt(uri: Uri, onCreated: (Long) -> Unit) {
+    fun addReceipt(uri: Uri, onCreated: (Long) -> Unit, onFailure: () -> Unit) {
         viewModelScope.launch {
-            val receiptId = container.receipts.createReceipt(photoPath = null)
-            val path = container.photoStorage.saveReceiptImage(uri, receiptId)
+            val path = withContext(Dispatchers.IO) { container.photoStorage.saveReceiptImage(uri) }
             if (path == null) {
-                container.receipts.deleteReceipt(receiptId)
+                onFailure()
                 return@launch
             }
-            val receipt = container.receipts.getReceipt(receiptId) ?: return@launch
-            container.receipts.updateReceipt(receipt.copy(photoPath = path))
+            val receiptId = try {
+                container.receipts.createReceipt(photoPath = path)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                withContext(Dispatchers.IO) { container.photoStorage.delete(path) }
+                onFailure()
+                return@launch
+            }
             onCreated(receiptId)
         }
     }
@@ -92,13 +102,7 @@ class ReceiptsViewModel(private val container: AppContainer) : ViewModel() {
         }
     }
 
-    /**
-     * Промт распознавания чека.
-     *
-     * Приложение копирует его в буфер и открывает чат: пользователь вставляет
-     * промт и прикладывает фотографию чека.
-     */
-    suspend fun buildPrompt(receiptId: Long): String = container.receiptPrompts.build(receiptId)
+
 }
 
 /** Состояние разбора ответа ChatGPT и подготовки импорта. */
@@ -123,14 +127,24 @@ data class ReceiptImportUiState(
  * и подтверждает импорт: приложение создаёт недостающие продукты и записывает
  * цены.
  */
-class ReceiptImportViewModel(private val container: AppContainer) : ViewModel() {
+class ReceiptImportViewModel(
+    private val container: AppContainer,
+    private val savedState: SavedStateHandle
+) : ViewModel() {
 
-    private val _state = MutableStateFlow(ReceiptImportUiState())
+    private val _state = MutableStateFlow(ReceiptImportUiState(text = savedState["receiptText"] ?: ""))
+    fun observePhoto(receiptId: Long) = container.receipts.observeReceipt(receiptId)
+    suspend fun buildPrompt(receiptId: Long): String = container.receiptPrompts.build(receiptId)
+
+    fun editResponse() {
+        _state.value = _state.value.copy(plan = null, receipt = null, imported = null, error = null)
+    }
     val state: StateFlow<ReceiptImportUiState> = _state.asStateFlow()
 
     fun setText(value: String) {
         // Промт, который приложение скопировало, ответом не является.
         if (ReceiptPrompt.isOwnPrompt(value, _state.value.copiedPrompt)) return
+        savedState["receiptText"] = value
         _state.value = _state.value.copy(text = value, error = null, receipt = null, plan = null)
     }
 
@@ -150,12 +164,12 @@ class ReceiptImportViewModel(private val container: AppContainer) : ViewModel() 
             )
             return
         }
-        _state.value = _state.value.copy(text = text, error = null)
-        parse()
+        setText(text)
     }
 
     /** Разбор ответа и подготовка плана импорта. */
     fun parse() {
+        if (_state.value.isWorking) return
         val text = _state.value.text
         if (text.isBlank()) {
             _state.value = _state.value.copy(error = error("Вставьте распознанный чек из ChatGPT"))
@@ -165,7 +179,14 @@ class ReceiptImportViewModel(private val container: AppContainer) : ViewModel() 
             _state.value = _state.value.copy(isWorking = true, error = null)
             when (val result = ReceiptJson.parse(text)) {
                 is ReceiptJson.Result.Success -> {
-                    val plan = container.receiptPlanner.plan(result.receipt)
+                    val plan = try {
+                        container.receiptPlanner.plan(result.receipt)
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        _state.value = _state.value.copy(isWorking = false, error = error("Не удалось подготовить проверку чека"))
+                        return@launch
+                    }
                     _state.value = _state.value.copy(
                         isWorking = false,
                         receipt = result.receipt,
@@ -221,7 +242,7 @@ class ReceiptImportViewModel(private val container: AppContainer) : ViewModel() 
                     total = plan.receipt.total
                 )
             }
-            _state.value = _state.value.copy(isWorking = false, imported = result)
+            _state.value = _state.value.copy(isWorking = false, imported = result, error = result.error?.let(::error))
             if (result.isSuccess) onDone(result)
         }
     }
@@ -386,5 +407,4 @@ class ReceiptDetailViewModel(
      * ChatGPT назовёт товар так же, приложение обновит цену существующего
      * продукта, а не создаст дубль.
      */
-    suspend fun buildPrompt(): String = container.receiptPrompts.build(receiptId)
 }

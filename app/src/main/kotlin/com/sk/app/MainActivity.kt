@@ -806,7 +806,7 @@ fun SkApp() {
                 ReceiptDetailScreen(
                     receiptId = id,
                     onBack = { navController.popBackStack() },
-                    onPasteResponse = { navController.navigate(Routes.receiptPaste(id)) }
+                    onProcessReceipt = { navController.navigate(Routes.receiptPaste(id)) }
                 )
             }
 
@@ -818,11 +818,7 @@ fun SkApp() {
                 ReceiptPasteScreen(
                     receiptId = id,
                     onBack = { navController.popBackStack() },
-                    onImported = {
-                        navController.navigate(Routes.receiptDetail(id)) {
-                            popUpTo(Routes.RECEIPT_PASTE) { inclusive = true }
-                        }
-                    }
+                    onImported = { navController.popBackStack() }
                 )
             }
 

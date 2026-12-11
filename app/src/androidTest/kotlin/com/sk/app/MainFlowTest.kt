@@ -172,7 +172,9 @@ class MainFlowTest {
     fun открываетсяРазделЧеков() {
         openAppSection("Кухня")
         openSection("Чеки")
-        composeRule.onAllNodesWithText("Загрузить фото чека").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Добавить чек").onFirst().performClick()
+        composeRule.onAllNodesWithText("Сфотографировать чек").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Выбрать из галереи").onFirst().assertExists()
     }
 }
 
