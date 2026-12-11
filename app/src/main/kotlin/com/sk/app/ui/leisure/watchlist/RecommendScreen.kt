@@ -248,7 +248,8 @@ class RecommendViewModel(private val container: AppContainer) : ViewModel() {
 @Composable
 fun RecommendScreen(
     onBack: () -> Unit,
-    onOpenResponse: () -> Unit
+    onOpenResponse: () -> Unit,
+    onOpenPreferences: () -> Unit
 ) {
     val viewModel = skViewModel(key = "media_recommend") { RecommendViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -279,6 +280,7 @@ fun RecommendScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            OutlinedButton(onOpenPreferences, Modifier.fillMaxWidth()) { Text("Рекомендации по предпочтениям") }
             SectionCard(title = "Сценарий") {
                 Text(
                     text = state.scenario.description,

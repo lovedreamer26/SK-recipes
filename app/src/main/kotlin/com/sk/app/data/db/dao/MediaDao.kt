@@ -36,6 +36,9 @@ interface MediaDao {
     @Query("DELETE FROM `media_titles` WHERE `id` = :id")
     suspend fun delete(id: Long)
 
+    @Query("UPDATE media_titles SET preferenceTier = :tier, updatedAt = :now WHERE id IN (:ids) AND preferenceTier IS NOT :tier")
+    suspend fun setTiers(ids: List<Long>, tier: String?, now: Long)
+
     @Query("DELETE FROM `media_titles`")
     suspend fun clearAll()
 

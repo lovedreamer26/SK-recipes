@@ -61,6 +61,9 @@ import com.sk.app.ui.leisure.watchlist.QuickAddScreen
 import com.sk.app.ui.leisure.watchlist.RandomPickScreen
 import com.sk.app.ui.leisure.watchlist.RecommendScreen
 import com.sk.app.ui.leisure.watch.ManualMovieSearchScreen
+import com.sk.app.ui.leisure.watch.LibraryImportScreen
+import com.sk.app.ui.leisure.watch.PreferenceBoardScreen
+import com.sk.app.ui.leisure.watch.PreferenceRecommendScreen
 import com.sk.app.ui.leisure.watch.SharedMovieScreen
 import com.sk.app.ui.leisure.watch.WatchHistoryScreen
 import com.sk.app.ui.leisure.watch.WatchStatisticsScreen
@@ -481,6 +484,8 @@ fun SkApp() {
                             "manual" -> Routes.WATCH_MANUAL
                             "history" -> Routes.WATCH_HISTORY
                             "statistics" -> Routes.WATCH_STATISTICS
+                            "library" -> Routes.libraryImport()
+                            "preferences" -> Routes.PREFERENCES
                             "lists" -> Routes.WATCH_LISTS
                             "collection" -> Routes.WATCH_COLLECTION
                             else -> Routes.MEDIA_QUICK_ADD
@@ -513,6 +518,18 @@ fun SkApp() {
             composable(Routes.WATCH_MANUAL) { ManualMovieSearchScreen { navController.popBackStack() } }
             composable(Routes.WATCH_HISTORY) {
                 WatchHistoryScreen({ navController.popBackStack() }) { navController.navigate(Routes.watchTitle(it)) }
+            }
+            composable(Routes.LIBRARY_IMPORT, arguments = listOf(navArgument("session") { defaultValue = "" })) { entry ->
+                LibraryImportScreen({ navController.popBackStack() }, entry.arguments?.getString("session").orEmpty())
+            }
+            composable(Routes.PREFERENCES) {
+                PreferenceBoardScreen({ navController.popBackStack() },
+                    { navController.navigate(Routes.watchTitle(it)) },
+                    { navController.navigate(Routes.PREFERENCE_RECOMMEND) })
+            }
+            composable(Routes.PREFERENCE_RECOMMEND) {
+                PreferenceRecommendScreen({ navController.popBackStack() },
+                    { navController.navigate(Routes.libraryImport(it)) })
             }
             composable(Routes.WATCH_STATISTICS) {
                 WatchStatisticsScreen({ navController.popBackStack() }) { navController.navigate(Routes.watchTitle(it)) }
@@ -575,7 +592,8 @@ fun SkApp() {
             composable(Routes.MEDIA_RECOMMEND) {
                 RecommendScreen(
                     onBack = { navController.popBackStack() },
-                    onOpenResponse = { navController.navigate(Routes.MEDIA_IMPORT) }
+                    onOpenResponse = { navController.navigate(Routes.MEDIA_IMPORT) },
+                    onOpenPreferences = { navController.navigate(Routes.PREFERENCE_RECOMMEND) }
                 )
             }
 

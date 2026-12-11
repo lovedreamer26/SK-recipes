@@ -91,7 +91,8 @@ fun WatchApp(
                         }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
 
-                            listOf("collection" to "Моя коллекция", "lists" to "Подборки",
+                            listOf("collection" to "Моя медиатека", "lists" to "Подборки",
+                                "library" to "Массовый импорт", "preferences" to "Мои предпочтения",
                                 "manual" to "Ручной поиск", "history" to "История просмотров",
                                 "statistics" to "Личная статистика").forEach { (tool, label) ->
                                 DropdownMenuItem(text = { Text(label) }, onClick = {

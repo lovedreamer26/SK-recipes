@@ -60,7 +60,7 @@ class CatalogMigrationTest {
         val db = Room.databaseBuilder(context, SkDatabase::class.java, TEST_DB)
             // Схема сейчас версии 4, поэтому нужна вся цепочка переходов.
             .addMigrations(SkDatabase.MIGRATION_1_2, SkDatabase.MIGRATION_2_3, SkDatabase.MIGRATION_3_4, SkDatabase.MIGRATION_4_5, SkDatabase.MIGRATION_5_6, SkDatabase.MIGRATION_6_7, SkDatabase.MIGRATION_7_8, SkDatabase.MIGRATION_8_9, SkDatabase.MIGRATION_9_10, SkDatabase.MIGRATION_10_11,
- SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13)
+ SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13, SkDatabase.MIGRATION_13_14)
             .build()
         // Открытие базы выполняет переход.
         db.openHelper.writableDatabase
@@ -102,7 +102,7 @@ class CatalogMigrationTest {
 
         val opened = Room.databaseBuilder(context, SkDatabase::class.java, TEST_DB_EMPTY)
             .addMigrations(SkDatabase.MIGRATION_1_2, SkDatabase.MIGRATION_2_3, SkDatabase.MIGRATION_3_4, SkDatabase.MIGRATION_4_5, SkDatabase.MIGRATION_5_6, SkDatabase.MIGRATION_6_7, SkDatabase.MIGRATION_7_8, SkDatabase.MIGRATION_8_9, SkDatabase.MIGRATION_9_10, SkDatabase.MIGRATION_10_11,
- SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13)
+ SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13, SkDatabase.MIGRATION_13_14)
             .build()
         opened.openHelper.writableDatabase
 

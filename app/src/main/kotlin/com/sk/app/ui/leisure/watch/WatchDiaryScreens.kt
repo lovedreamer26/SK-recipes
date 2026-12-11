@@ -25,7 +25,8 @@ private val monthText = DateTimeFormatter.ofPattern("LLLL uuuu", Locale.forLangu
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun WatchEventDialog(entry: WatchHistoryEntry, onClose: () -> Unit, onSave: (WatchHistoryEntry) -> Unit) {
+fun WatchEventDialog(entry: WatchHistoryEntry, onClose: () -> Unit,
+    afterRating: (@Composable () -> Unit)? = null, onSave: (WatchHistoryEntry) -> Unit) {
     var date by remember(entry.id) { mutableStateOf(entry.watchedAt?.watchDate()?.toString().orEmpty()) }
     var rating by remember(entry.id) { mutableStateOf(entry.rating?.toString().orEmpty()) }
     var review by remember(entry.id) { mutableStateOf(entry.review) }
@@ -44,6 +45,7 @@ fun WatchEventDialog(entry: WatchHistoryEntry, onClose: () -> Unit, onSave: (Wat
                         isError = date.isNotBlank() && (parsed == null || parsed > LocalDate.now())) }
                     item { OutlinedTextField(rating, { rating = it }, label = { Text("Моя оценка от 1 до 10") },
                         singleLine = true, isError = rating.isNotBlank() && parsedRating == null) }
+                    if (afterRating != null) item { afterRating() }
                     item {
                         Text("Впечатления")
                         FlowRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -89,7 +91,10 @@ fun WatchCompletionPrompt() {
     val pending by media.pendingWatch.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     pending?.let { entry ->
-        WatchEventDialog(entry, { media.dismissWatch(entry.id) }) { changed ->
+        val flow = remember(entry.mediaId) { media.observe(entry.mediaId) }
+        val title by flow.collectAsStateWithLifecycle(null)
+        WatchEventDialog(entry, { media.dismissWatch(entry.id) },
+            afterRating = { title?.let { MediaTierButton(it) } }) { changed ->
             scope.launch {
                 media.saveWatchImpressions(changed, updatePersonalRating = true)
                 media.dismissWatch(entry.id)

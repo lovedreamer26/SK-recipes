@@ -56,6 +56,9 @@ interface MediaListDao {
     @Query("SELECT COUNT(*) FROM `media_list_items` WHERE `titleId` = :titleId")
     suspend fun countItemsForTitle(titleId: Long): Int
 
+    @Query("SELECT listId FROM media_list_items WHERE titleId = :titleId ORDER BY listId")
+    suspend fun listIdsForTitle(titleId: Long): List<String>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertItem(entity: MediaListItemEntity)
 

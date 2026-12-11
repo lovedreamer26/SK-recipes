@@ -101,5 +101,8 @@ data class MediaTitleEntity(
     /** Когда карточка последний раз сверялась с OMDb. */
     val omdbSyncedAt: Long? = null,
     /** Кандидаты OMDb, если при импорте совпадение оказалось неоднозначным. */
-    val omdbCandidates: String? = null
+    val omdbCandidates: String? = null,
+    val preferenceTier: String? = null,
+    val mediaCategory: String? = null,
+    val importedRewatchCount: Int? = null
 )

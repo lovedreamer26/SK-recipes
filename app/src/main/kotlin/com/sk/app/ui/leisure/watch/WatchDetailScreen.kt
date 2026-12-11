@@ -350,6 +350,8 @@ fun WatchTitleDetailScreen(
         InfoRow("Актёры", current.actors)
         InfoRow("Моя оценка", current.rating?.let { "$it из 10" })
         InfoRow("Мой комментарий", current.comment.takeIf { it.isNotBlank() })
+        MediaTierButton(current)
+        current.importedRewatchCount?.let { Text("Повторные просмотры по импорту: $it") }
         DiaryTitleSection(current)
         InfoRow("Rotten Tomatoes", current.rottenTomatoes)
         InfoRow("Metacritic", current.metascore)

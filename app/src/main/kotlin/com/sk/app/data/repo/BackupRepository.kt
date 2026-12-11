@@ -89,7 +89,7 @@ class BackupRepository(
     // ------------------------------------------------------------------ экспорт
 
     /** Формирование полного содержимого для архива. */
-    suspend fun buildPayload(): BackupPayload {
+    suspend fun buildPayload(): BackupPayload = db.withTransaction {
         val recipeDao = db.recipeDao()
         val productDao = db.productDao()
         val shoppingDao = db.shoppingDao()
@@ -233,6 +233,8 @@ class BackupRepository(
         val settings = contextSettings()
 
         // Коллекция «Что посмотреть?» — вместе с постерами.
+        val libraryDao = db.libraryImportDao()
+        val librarySessions = libraryDao.sessions()
         val mediaEntities = db.mediaDao().getAll()
         val diaryProfiles = db.mediaDiaryDao().profiles().associateBy { it.mediaId }
         val watchEvents = db.mediaDiaryDao().history().groupBy { it.mediaId }
@@ -283,12 +285,17 @@ class BackupRepository(
                 omdbType = title.omdbType,
                 omdbSyncedAt = title.omdbSyncedAt,
                 omdbCandidates = title.omdbCandidates,
+                preferenceTier = title.preferenceTier,
+                mediaCategory = title.mediaCategory,
+                importedRewatchCount = title.importedRewatchCount,
+                sourceId = title.id,
+                updatedAt = title.updatedAt,
                 watchPriority = diaryProfiles[title.id]?.priority ?: 0,
                 personalNote = diaryProfiles[title.id]?.note.orEmpty(),
                 externalLinks = diaryProfiles[title.id]?.links.orEmpty(),
                 watchHistory = watchEvents[title.id].orEmpty().map {
                     BackupWatchEntry(it.watchedAt, it.isRewatch, it.rating, it.durationMinutes,
-                        it.impressions, it.review, it.rewatchPreference)
+                        it.impressions, it.review, it.rewatchPreference, it.id)
                 }
             )
         }
@@ -461,7 +468,7 @@ class BackupRepository(
             )
         }
 
-        return BackupPayload(
+        BackupPayload(
             categories = categories,
             productCategories = productCategories,
             products = products,
@@ -470,6 +477,9 @@ class BackupRepository(
             shoppingLists = shoppingLists,
             shoppingListSequence = shoppingDao.listSequence()?.value ?: 0,
             mediaTitles = mediaTitles,
+            libraryImportSessions = librarySessions,
+            libraryImportItems = librarySessions.flatMap { libraryDao.items(it.id) },
+            libraryPreferenceSettings = libraryDao.settings(),
             mediaLists = mediaLists,
             mediaListItems = mediaListItems,
             mediaEpisodes = mediaEpisodes,
@@ -698,6 +708,8 @@ class BackupRepository(
                 productDao.clearAll()
                 shoppingDao.clearAll()
                 db.catalogDao().clearCatalogs()
+                db.libraryImportDao().clearSessions()
+                db.libraryImportDao().clearSettings()
                 db.mediaDao().clearAll()
                 // Состав подборок, отметок серий и франшиз очищается вместе
                 // с карточками: ссылки на них больше не действуют.
@@ -913,6 +925,8 @@ class BackupRepository(
 
                 // Коллекция «Что посмотреть?» — вместе с постерами.
                 val restoredTitleIds = mutableListOf<Long>()
+                val mediaIdMap = mutableMapOf<Long, Long>()
+                val watchIdMap = mutableMapOf<Long, Long>()
                 ok.payload.mediaTitles.forEach { title ->
                     val id = db.mediaDao().insert(
                         com.sk.app.data.db.entity.MediaTitleEntity(
@@ -936,7 +950,7 @@ class BackupRepository(
                             addedAt = title.addedAt,
                             startedAt = title.startedAt,
                             finishedAt = title.finishedAt,
-                            updatedAt = title.addedAt,
+                            updatedAt = title.updatedAt ?: title.addedAt,
                             tmdbId = title.tmdbId,
                             tmdbType = title.tmdbType,
                             backdropPath = title.backdropPath,
@@ -963,7 +977,10 @@ class BackupRepository(
                             omdbPosterUrl = title.omdbPosterUrl,
                             omdbType = title.omdbType,
                             omdbSyncedAt = title.omdbSyncedAt,
-                            omdbCandidates = title.omdbCandidates
+                            omdbCandidates = title.omdbCandidates,
+                            preferenceTier = com.sk.app.domain.PreferenceTier.parse(title.preferenceTier)?.name,
+                            mediaCategory = com.sk.app.domain.MediaCategory.parse(title.mediaCategory)?.name,
+                            importedRewatchCount = title.importedRewatchCount
                         )
                     )
                     if (title.watchPriority != 0 || title.personalNote.isNotEmpty() || title.externalLinks.isNotEmpty()) {
@@ -975,12 +992,14 @@ class BackupRepository(
                             durationMinutes = title.runtime?.takeIf { title.type == "movie" && it > 0 }, review = title.comment))
                     } else emptyList()
                     entries.forEach { entry ->
-                        db.mediaDiaryDao().insert(WatchHistoryEntry(mediaId = id,
+                        val watchId = db.mediaDiaryDao().insert(WatchHistoryEntry(mediaId = id,
                             watchedAt = entry.watchedAt, isRewatch = entry.isRewatch, rating = entry.rating,
                             durationMinutes = entry.durationMinutes, impressions = entry.impressions,
                             review = entry.review, rewatchPreference = entry.rewatchPreference))
+                        entry.sourceId?.let { watchIdMap[it] = watchId }
                     }
                     restoredTitleIds.add(id)
+                    title.sourceId?.let { mediaIdMap[it] = id }
                 }
 
                 // Подборки, отметки серий и кинофраншизы: состав восстанавливается
@@ -1039,6 +1058,24 @@ class BackupRepository(
                             sortOrder = franchise.sortOrder
                         )
                     )
+                }
+                val libraryDao = db.libraryImportDao()
+                ok.payload.libraryImportSessions.forEach { session ->
+                    libraryDao.insert(if (session.state in setOf("queued", "review")) session.copy(state = "paused",
+                        message = "Копия восстановлена. Продолжите проверку, когда будете готовы.") else session)
+                }
+                val sessionIds = ok.payload.libraryImportSessions.mapTo(hashSetOf()) { it.id }
+                libraryDao.insertItems(ok.payload.libraryImportItems.filter { it.sessionId in sessionIds }.map { item ->
+                    val unresolved = item.state in setOf("ready", "existing", "ambiguous", "missing", "failed")
+                    item.copy(mediaId = item.mediaId?.let(mediaIdMap::get),
+                        watchId = item.watchId?.let(watchIdMap::get),
+                        state = if (unresolved) "queued" else item.state,
+                        matches = if (unresolved) null else item.matches,
+                        choice = if (unresolved) null else item.choice)
+                })
+                ok.payload.libraryPreferenceSettings?.let { settings ->
+                    libraryDao.settings(settings.copy(assignment =
+                        com.sk.app.domain.TierAssignmentProgress.remap(settings.assignment, mediaIdMap)))
                 }
                 ok.payload.mediaFranchiseItems.forEach { item ->
                     val titleId = restoredTitleIds.getOrNull(item.titleIndex) ?: return@forEach

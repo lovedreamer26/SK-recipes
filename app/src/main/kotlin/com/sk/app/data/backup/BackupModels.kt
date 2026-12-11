@@ -179,7 +179,8 @@ data class BackupWatchEntry(
     val durationMinutes: Int? = null,
     val impressions: List<String> = emptyList(),
     val review: String = "",
-    val rewatchPreference: String? = null
+    val rewatchPreference: String? = null,
+    val sourceId: Long? = null
 )
 
 @Serializable
@@ -248,6 +249,11 @@ data class BackupMediaTitle(
     val omdbSyncedAt: Long? = null,
     /** Кандидаты OMDb, если при импорте совпадение оказалось неоднозначным. */
     val omdbCandidates: String? = null,
+    val preferenceTier: String? = null,
+    val mediaCategory: String? = null,
+    val importedRewatchCount: Int? = null,
+    val sourceId: Long? = null,
+    val updatedAt: Long? = null,
     val watchPriority: Int = 0,
     val personalNote: String = "",
     val externalLinks: List<String> = emptyList(),
@@ -428,6 +434,9 @@ data class BackupPayload(
     val shoppingListSequence: Int = 0,
     /** Коллекция произведений — пусто в копиях, сделанных до раздела «Досуг». */
     val mediaTitles: List<BackupMediaTitle> = emptyList(),
+    val libraryImportSessions: List<com.sk.app.data.db.entity.LibraryImportSession> = emptyList(),
+    val libraryImportItems: List<com.sk.app.data.db.entity.LibraryImportItem> = emptyList(),
+    val libraryPreferenceSettings: com.sk.app.data.db.entity.LibraryPreferenceSettings? = null,
     /** Подборки — пусто в копиях, сделанных до версии 1.7. */
     val mediaLists: List<BackupMediaList> = emptyList(),
     /** Состав подборок. */

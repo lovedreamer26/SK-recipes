@@ -55,6 +55,7 @@ fun WatchStatisticsScreen(onBack: () -> Unit, onOpenTitle: (Long) -> Unit) {
                 }
             }
         }
+        item { PreferenceStatisticsSection(titles) }
         if (stats.total == 0) {
             item { Text("За выбранный период просмотров нет.") }
         } else {

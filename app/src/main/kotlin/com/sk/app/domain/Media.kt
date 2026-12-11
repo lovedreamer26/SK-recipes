@@ -127,13 +127,17 @@ data class MediaTitle(
     val omdbSyncedAt: Long? = null,
     /** Кандидаты OMDb при неоднозначном совпадении. */
     val watchPriority: Int = 0,
-    val omdbCandidates: List<OmdbMatchCandidate> = emptyList()
+    val omdbCandidates: List<OmdbMatchCandidate> = emptyList(),
+    val preferenceTier: PreferenceTier? = null,
+    val mediaCategory: MediaCategory? = null,
+    val importedRewatchCount: Int? = null
 ) {
     /** Связана ли карточка с базой TMDB. */
     val hasTmdb: Boolean get() = tmdbId != null
 
     /** Связана ли карточка с базой кино OMDb. */
     val hasOmdb: Boolean get() = imdbId != null
+    val category: MediaCategory get() = mediaCategory ?: MediaCategory.from(type)
 
     /** Подпись внешнего рейтинга. */
     val externalRatingLabel: String?

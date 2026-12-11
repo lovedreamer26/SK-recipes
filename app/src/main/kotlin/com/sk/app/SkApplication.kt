@@ -104,6 +104,7 @@ class AppContainer(context: Context) {
     )
     val omdb = com.sk.app.data.repo.OmdbRepository(database, omdbClient, omdbSettings)
     val movieSearch = com.sk.app.data.repo.LocalizedMovieSearch(database.omdbCacheDao(), omdb)
+    val libraryImport = com.sk.app.data.repo.LibraryImportRepository(database, movieSearch)
 
     /** Постеры OMDb: скачиваются один раз и хранятся локально. */
     val omdbImages = com.sk.app.data.omdb.OmdbImageStore(context)

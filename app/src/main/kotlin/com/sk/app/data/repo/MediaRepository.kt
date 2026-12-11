@@ -243,7 +243,10 @@ class MediaRepository(
                 omdbPosterUrl = input.omdbPosterUrl ?: existing?.omdbPosterUrl,
                 omdbType = input.omdbType?.code ?: existing?.omdbType,
                 omdbSyncedAt = if (input.imdbId != null) now else existing?.omdbSyncedAt,
-                omdbCandidates = OmdbMatchCodec.encode(input.omdbCandidates) ?: existing?.omdbCandidates
+                omdbCandidates = OmdbMatchCodec.encode(input.omdbCandidates) ?: existing?.omdbCandidates,
+                preferenceTier = existing?.preferenceTier,
+                mediaCategory = existing?.mediaCategory,
+                importedRewatchCount = existing?.importedRewatchCount
             )
             val id = if (existing == null) {
                 dao.insert(entity)
@@ -775,5 +778,8 @@ fun MediaTitleEntity.toDomain(): MediaTitle = MediaTitle(
     omdbPosterUrl = omdbPosterUrl,
     omdbType = omdbType?.let { OmdbType.byCode(it) },
     omdbSyncedAt = omdbSyncedAt,
-    omdbCandidates = OmdbMatchCodec.decode(omdbCandidates)
+    omdbCandidates = OmdbMatchCodec.decode(omdbCandidates),
+    preferenceTier = com.sk.app.domain.PreferenceTier.parse(preferenceTier),
+    mediaCategory = com.sk.app.domain.MediaCategory.parse(mediaCategory),
+    importedRewatchCount = importedRewatchCount
 )

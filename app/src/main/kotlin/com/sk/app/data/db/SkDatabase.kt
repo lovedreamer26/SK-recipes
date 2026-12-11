@@ -2,6 +2,10 @@ package com.sk.app.data.db
 
 import android.content.Context
 import com.sk.app.data.db.entity.MediaDiaryDao
+import com.sk.app.data.db.entity.LibraryImportDao
+import com.sk.app.data.db.entity.LibraryImportSession
+import com.sk.app.data.db.entity.LibraryImportItem
+import com.sk.app.data.db.entity.LibraryPreferenceSettings
 import com.sk.app.data.db.entity.MediaDiaryProfile
 import com.sk.app.data.db.entity.WatchHistoryEntry
 import androidx.room.Database
@@ -96,6 +100,9 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         ReceiptEntity::class,
         ReceiptItemEntity::class,
         MediaTitleEntity::class,
+        LibraryImportSession::class,
+        LibraryImportItem::class,
+        LibraryPreferenceSettings::class,
         PurchaseCatalogEntity::class,
         PurchaseItemEntity::class,
         PurchasePriceRecordEntity::class,
@@ -124,7 +131,7 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         WatchHistoryEntry::class,
         ShoppingListSequenceEntity::class
     ],
-    version = 13,
+    version = 14,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -137,6 +144,7 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun catalogDao(): CatalogDao
     abstract fun receiptDao(): ReceiptDao
     abstract fun mediaDiaryDao(): MediaDiaryDao
+    abstract fun libraryImportDao(): LibraryImportDao
     abstract fun mediaDao(): MediaDao
     abstract fun mediaListDao(): MediaListDao
     abstract fun mediaEpisodeDao(): MediaEpisodeDao
@@ -881,6 +889,18 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_13_14 = object : Migration(13, 14) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE media_titles ADD COLUMN preferenceTier TEXT")
+                db.execSQL("ALTER TABLE media_titles ADD COLUMN mediaCategory TEXT")
+                db.execSQL("ALTER TABLE media_titles ADD COLUMN importedRewatchCount INTEGER")
+                db.execSQL("CREATE TABLE library_import_sessions (id TEXT NOT NULL PRIMARY KEY, name TEXT NOT NULL, createdAt INTEGER NOT NULL, state TEXT NOT NULL, rejected INTEGER NOT NULL, message TEXT, resumeAt INTEGER)")
+                db.execSQL("CREATE TABLE library_import_items (sessionId TEXT NOT NULL, position INTEGER NOT NULL, input TEXT NOT NULL, state TEXT NOT NULL, matches TEXT, choice TEXT, message TEXT, mediaId INTEGER, before TEXT, after TEXT, watchId INTEGER, PRIMARY KEY(sessionId, position), FOREIGN KEY(sessionId) REFERENCES library_import_sessions(id) ON UPDATE NO ACTION ON DELETE CASCADE)")
+                db.execSQL("CREATE INDEX index_library_import_items_sessionId_state_position ON library_import_items(sessionId, state, position)")
+                db.execSQL("CREATE TABLE library_preferences_settings (id INTEGER NOT NULL PRIMARY KEY, assignment TEXT NOT NULL, exportOptions TEXT NOT NULL)")
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
                 .addMigrations(
@@ -895,7 +915,8 @@ abstract class SkDatabase : RoomDatabase() {
                     MIGRATION_9_10,
                     MIGRATION_10_11,
                     MIGRATION_11_12,
-                    MIGRATION_12_13
+                    MIGRATION_12_13,
+                    MIGRATION_13_14
                 )
                 .build()
     }

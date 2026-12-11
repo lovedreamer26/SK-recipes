@@ -29,7 +29,7 @@ class OmdbMigrationTest {
         helper.runMigrationsAndValidate(name, 9, true, SkDatabase.MIGRATION_8_9).close()
         fun open() = Room.databaseBuilder(context, SkDatabase::class.java, name)
             .addMigrations(SkDatabase.MIGRATION_9_10, SkDatabase.MIGRATION_10_11,
- SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13)
+ SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13, SkDatabase.MIGRATION_13_14)
             .build()
         try {
             var db = open()
