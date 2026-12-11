@@ -8,6 +8,7 @@ import androidx.room.Update
 import com.sk.app.data.db.entity.ShoppingListEntity
 import com.sk.app.data.db.entity.ShoppingListItemEntity
 import com.sk.app.data.db.entity.ShoppingListRecipeEntity
+import com.sk.app.data.db.entity.ShoppingListSequenceEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao
@@ -30,6 +31,21 @@ interface ShoppingDao {
 
     @Query("SELECT COUNT(*) FROM shopping_lists")
     suspend fun countLists(): Int
+
+    /** Наибольший выданный номер автоназванного списка. */
+    @Query("SELECT COALESCE(MAX(autoNumber), 0) FROM shopping_lists")
+    suspend fun maxAutoNumber(): Int
+
+    // ------------------------------------------------------ счётчик названий
+
+    @Query("SELECT * FROM shopping_list_sequence WHERE id = 1")
+    suspend fun listSequence(): ShoppingListSequenceEntity?
+
+    @Query("SELECT * FROM shopping_list_sequence WHERE id = 1")
+    fun observeListSequence(): Flow<ShoppingListSequenceEntity?>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertListSequence(sequence: ShoppingListSequenceEntity)
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertList(list: ShoppingListEntity): Long
@@ -68,6 +84,26 @@ interface ShoppingDao {
 
     @Query("UPDATE shopping_list_items SET isBought = :bought WHERE id = :id")
     suspend fun setBought(id: Long, bought: Boolean)
+
+    /**
+     * Ссылка на созданный из покупки расход раздела «Финансы».
+     *
+     * Ссылка живёт на стороне списка: удаление списка не трогает уже
+     * совершённую финансовую операцию.
+     */
+    @Query("UPDATE shopping_list_items SET financeTransactionId = :transactionId WHERE id = :id")
+    suspend fun setFinanceTransaction(id: Long, transactionId: Long?)
+
+    @Query("SELECT financeTransactionId FROM shopping_list_items WHERE id = :id")
+    suspend fun financeTransactionId(id: Long): Long?
+
+    /**
+     * Отметка переноса покупки в запас продукта.
+     *
+     * Повторный перенос той же позиции не создаёт вторую запись о запасе.
+     */
+    @Query("UPDATE shopping_list_items SET movedToStock = :moved WHERE id = :id")
+    suspend fun setMovedToStock(id: Long, moved: Boolean)
 
     // ------------------------------------------------------ источники рецептов
 

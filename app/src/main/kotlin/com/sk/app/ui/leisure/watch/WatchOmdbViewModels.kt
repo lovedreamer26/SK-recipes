@@ -367,6 +367,7 @@ data class WatchMyListUiState(
  * должна прятать их совсем.
  */
 fun List<MediaTitle>.sorted(sort: MediaSort): List<MediaTitle> = when (sort) {
+    MediaSort.PRIORITY -> sortedByDescending { it.watchPriority }
     MediaSort.NAME -> sortedBy { it.title.lowercase() }
     MediaSort.ADDED -> sortedByDescending { it.addedAt }
     MediaSort.FINISHED -> sortedByDescending { it.finishedAt ?: 0L }

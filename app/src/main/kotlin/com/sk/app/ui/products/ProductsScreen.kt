@@ -30,6 +30,8 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -52,6 +54,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.Money
+import com.sk.app.domain.ShoppingUnits
 import com.sk.app.domain.Units
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.SectionCard
@@ -257,6 +260,13 @@ private fun ProductCard(
                         }
                     }
                 }
+            }
+            if (product.stockQuantity.signum() > 0) {
+                Text(
+                    "Фактический запас: ${product.stockQuantity.toPlainString()} ${product.stockUnitTitle}",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             }
             if (product.pricePerBase != null) {
                 Text(
@@ -498,6 +508,7 @@ fun ProductDetailScreen(
     val usage by viewModel.usageCount(productId).collectAsStateWithLifecycle(initialValue = 0)
     val recipes by viewModel.recipesUsing(productId).collectAsStateWithLifecycle(initialValue = emptyList())
     var showPrice by remember { mutableStateOf(false) }
+    var showStock by remember { mutableStateOf(false) }
 
     Scaffold(
         topBar = {
@@ -546,6 +557,26 @@ fun ProductDetailScreen(
                     KeyValue("Магазин", product.store ?: "—")
                     product.priceUpdatedAt?.let { KeyValue("Цена обновлена", formatDate(it)) }
                     TextButton(onClick = { showPrice = true }) { Text("Изменить цену") }
+                }
+            }
+
+            item {
+                SectionCard(title = "Фактический запас") {
+                    KeyValue(
+                        "Запас",
+                        if (product.stockQuantity.signum() > 0) {
+                            "${product.stockQuantity.toPlainString()} ${product.stockUnitTitle}"
+                        } else {
+                            "не указан"
+                        }
+                    )
+                    Text(
+                        "Запас появляется, когда купленную позицию переносят из списка покупок. " +
+                            "Уточните его, если узнали точный вес или объём: история покупок при этом не меняется.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    TextButton(onClick = { showStock = true }) { Text("Уточнить запас") }
                 }
             }
 
@@ -602,6 +633,120 @@ fun ProductDetailScreen(
             onDismiss = { showPrice = false }
         )
     }
+
+    if (showStock && product != null) {
+        StockDialog(
+            product = product,
+            onConfirm = { quantity, unit ->
+                viewModel.updateStock(product.id, quantity, unit)
+                showStock = false
+            },
+            onDismiss = { showStock = false }
+        )
+    }
+}
+
+/**
+ * Уточнение фактического запаса продукта.
+ *
+ * Купленную упаковку можно записать сразу в граммах или килограммах: единица
+ * выбирается из привычного набора.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StockDialog(
+    product: ProductUi,
+    onConfirm: (BigDecimal, String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var quantity by remember(product.id) {
+        mutableStateOf(
+            if (product.stockQuantity.signum() > 0) {
+                product.stockQuantity.toPlainString().replace('.', ',')
+            } else {
+                "1"
+            }
+        )
+    }
+    var unit by remember(product.id) {
+        mutableStateOf(if (product.stockUnit.isNotBlank()) product.stockUnit else ShoppingUnits.DEFAULT_CODE)
+    }
+    var unitMenuOpen by remember(product.id) { mutableStateOf(false) }
+    var error by remember(product.id) { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Запас: ${product.name}") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = quantity,
+                    onValueChange = {
+                        quantity = it.replace(',', '.')
+                        error = null
+                    },
+                    label = { Text("Количество") },
+                    singleLine = true,
+                    isError = error != null,
+                    modifier = Modifier.fillMaxWidth()
+                )
+                ExposedDropdownMenuBox(
+                    expanded = unitMenuOpen,
+                    onExpandedChange = { unitMenuOpen = it }
+                ) {
+                    OutlinedTextField(
+                        value = ShoppingUnits.fullTitle(unit),
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Единица измерения") },
+                        trailingIcon = {
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitMenuOpen)
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor()
+                    )
+                    ExposedDropdownMenu(
+                        expanded = unitMenuOpen,
+                        onDismissRequest = { unitMenuOpen = false }
+                    ) {
+                        ShoppingUnits.QUICK.forEach { option ->
+                            DropdownMenuItem(
+                                text = { Text(ShoppingUnits.fullTitle(option.code)) },
+                                onClick = {
+                                    unit = option.code
+                                    unitMenuOpen = false
+                                    error = null
+                                }
+                            )
+                        }
+                    }
+                }
+                error?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val parsed = ShoppingUnits.parseQuantity(quantity, unit)
+                if (parsed == null) {
+                    error = if (ShoppingUnits.allowsFractional(unit)) {
+                        "Количество должно быть больше нуля"
+                    } else {
+                        "Для этой единицы — только целое число больше нуля"
+                    }
+                } else {
+                    onConfirm(parsed, unit)
+                }
+            }) { Text("Сохранить") }
+        },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
+    )
 }
 
 @Composable

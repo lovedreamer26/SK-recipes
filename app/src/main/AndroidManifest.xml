@@ -20,6 +20,15 @@
     -->
     <uses-permission android:name="android.permission.INTERNET" />
 
+    <queries>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
     <application
         android:name=".SkApplication"
         android:allowBackup="false"
@@ -58,6 +67,11 @@
         <!-- Срабатывание кухонного таймера в фоне -->
         <receiver
             android:name=".cooking.TimerAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Ежедневная проверка сроков обязательных платежей -->
+        <receiver
+            android:name=".finance.FinancePaymentReceiver"
             android:exported="false" />
 
         <!-- Восстановление запланированных таймеров после перезагрузки -->

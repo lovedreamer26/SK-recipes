@@ -28,7 +28,29 @@ class AppContainer(context: Context) {
     val settings = SettingsRepository(context)
     val recipes = RecipeRepository(database)
     val products = ProductRepository(database)
-    val shopping = ShoppingRepository(database)
+
+    /**
+     * Раздел «Финансы»: кошелёк, единый журнал операций и всё, что на него
+     * опирается — доходы, расходы, обязательные платежи, планы бюджета и
+     * статистика.
+     *
+     * Средства считаются из журнала операций, поэтому расход всегда виден
+     * и в кошельке, и в статистике. Данные полностью локальные.
+     */
+    val finance = com.sk.app.data.repo.FinanceRepository(database)
+    val financePayments = com.sk.app.data.repo.FinancePaymentRepository(database)
+    val financeBudgets = com.sk.app.data.repo.FinanceBudgetRepository(database, finance)
+
+    /** Экспорт и импорт раздела «Финансы» отдельным файлом. */
+    val financeTransfer = com.sk.app.data.repo.FinanceTransfer(database)
+
+    /**
+     * Список покупок кухни.
+     *
+     * Связан с разделом «Финансы»: купленную позицию можно перенести в
+     * расходы одной операцией.
+     */
+    val shopping = ShoppingRepository(database, finance)
     val cooking = CookingRepository(database)
     val catalogs = CatalogRepository(database)
     val receipts = com.sk.app.data.repo.ReceiptRepository(database)
@@ -39,6 +61,7 @@ class AppContainer(context: Context) {
      * Данные полностью локальные: одна таблица и постеры в приватном
      * каталоге приложения.
      */
+    val sharedMovie = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     val media = com.sk.app.data.repo.MediaRepository(database, photoStorage)
 
     /**
@@ -203,6 +226,9 @@ class SkApplication : Application() {
         super.onCreate()
         container = AppContainer(this)
         Notifications.createChannel(this)
+        // Канал напоминаний об обязательных платежах и ежедневная проверка сроков.
+        com.sk.app.finance.FinanceNotifications.createChannel(this)
+        com.sk.app.finance.FinancePaymentScheduler.schedule(this)
         // Предустановленные категории рецептов появляются при первом запуске.
         // Категории продуктов не задаются: они появляются из чеков и из
         // настроек — по мере реального использования приложения.
@@ -212,6 +238,10 @@ class SkApplication : Application() {
             // библиотеки в каталоги. Операция идемпотентна: повторный запуск
             // не создаёт ни новых каталогов, ни дублей рецептов.
             container.catalogs.bootstrapCatalogs()
+            // Стандартные категории расходов раздела «Финансы». Операция
+            // идемпотентна: повторный запуск не создаёт ни новых категорий,
+            // ни дублей.
+            container.finance.seedCategoriesIfEmpty()
             // Тихое обновление: если новой версии нет — ничего не происходит.
             container.updates.checkSilently()
         }

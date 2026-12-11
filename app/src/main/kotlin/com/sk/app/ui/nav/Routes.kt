@@ -71,6 +71,12 @@ object Routes {
     /** «Что посмотреть?» 2.0: карточка и настройки раздела. */
     const val WATCH_TITLE = "leisure/watch/title/{titleId}"
     const val WATCH_WORK = "leisure/watch/work/{tmdbId}/{tmdbType}"
+    const val WATCH_MANUAL = "leisure/watch/manual"
+    const val WATCH_HISTORY = "leisure/watch/history"
+    const val WATCH_STATISTICS = "leisure/watch/statistics"
+    const val WATCH_LISTS = "leisure/watch/lists"
+    const val WATCH_COLLECTION = "leisure/watch/collection"
+    const val WATCH_SHARE = "leisure/watch/share"
     const val WATCH_SETTINGS = "leisure/watch_settings"
 
     /** Карточка произведения в базе кино OMDb — по IMDb ID. */
@@ -93,6 +99,44 @@ object Routes {
     const val PURCHASE_COMPARE = "purchases/compare"
     const val PURCHASE_CHATGPT = "purchases/chatgpt"
     const val PURCHASE_HISTORY = "purchases/history"
+
+    // --------------------------------------------------------------- финансы
+
+    /** Раздел «Финансы»: главная страница и его инструменты. */
+    const val FINANCE = "finance"
+
+    /** Кошелёк: баланс и история операций. */
+    const val FINANCE_WALLET = "finance/wallet"
+
+    /** Доходы: календарь поступлений. */
+    const val FINANCE_INCOME = "finance/income"
+
+    /** Расходы: список, фильтры и категории. */
+    const val FINANCE_EXPENSES = "finance/expenses"
+
+    /** Управление категориями расходов. */
+    const val FINANCE_CATEGORIES = "finance/categories"
+
+    /** Обязательные платежи. */
+    const val FINANCE_PAYMENTS = "finance/payments"
+
+    /** Карточка регулярного платежа; `templateId` — -1 для нового. */
+    const val FINANCE_PAYMENT_EDITOR = "finance/payment_editor?templateId={templateId}"
+
+    /** Планы бюджета. */
+    const val FINANCE_BUDGETS = "finance/budgets"
+
+    /** Калькулятор одного плана. */
+    const val FINANCE_BUDGET_PLAN = "finance/budget_plan/{planId}"
+
+    /** Статистика и графики. */
+    const val FINANCE_STATS = "finance/stats"
+
+    /** Настройки раздела. */
+    const val FINANCE_SETTINGS = "finance/settings"
+
+    /** Карточка финансовой операции. */
+    const val FINANCE_TRANSACTION = "finance/transaction/{transactionId}"
 
     fun catalogDetail(id: String) = "catalog/$id"
     fun builtInCatalog(id: String) = "built_in_catalog/$id"
@@ -126,6 +170,16 @@ object Routes {
 
     /** Создание или правка карточки. */
     fun purchaseEditor(id: Long? = null) = "purchases/editor?itemId=${id ?: -1L}"
+
+    /** Карточка регулярного платежа. */
+    fun financePaymentEditor(templateId: Long? = null) =
+        "finance/payment_editor?templateId=${templateId ?: -1L}"
+
+    /** Калькулятор плана бюджета. */
+    fun financeBudgetPlan(planId: Long) = "finance/budget_plan/$planId"
+
+    /** Карточка финансовой операции. */
+    fun financeTransaction(id: Long) = "finance/transaction/$id"
 }
 
 /**

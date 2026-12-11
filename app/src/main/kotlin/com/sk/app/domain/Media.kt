@@ -46,7 +46,8 @@ enum class MediaSort(val title: String) {
     FINISHED("По дате завершения"),
     RATING("По личной оценке"),
     IMDB_RATING("По рейтингу IMDb"),
-    YEAR("По году выпуска")
+    YEAR("По году выпуска"),
+    PRIORITY("По приоритету")
 }
 
 /** Тайтл коллекции — доменная модель, независимая от базы данных. */
@@ -125,6 +126,7 @@ data class MediaTitle(
     /** Когда карточка последний раз сверялась с OMDb. */
     val omdbSyncedAt: Long? = null,
     /** Кандидаты OMDb при неоднозначном совпадении. */
+    val watchPriority: Int = 0,
     val omdbCandidates: List<OmdbMatchCandidate> = emptyList()
 ) {
     /** Связана ли карточка с базой TMDB. */
@@ -315,6 +317,7 @@ object MediaCollection {
         }
 
         val comparator: Comparator<MediaTitle> = when (sort) {
+            MediaSort.PRIORITY -> compareBy { -it.watchPriority }
             MediaSort.NAME -> compareBy { it.title.lowercase(Locale.ROOT) }
             MediaSort.ADDED -> compareBy { it.addedAt }
             MediaSort.FINISHED -> compareBy { it.finishedAt ?: 0L }

@@ -177,6 +177,10 @@ private fun MyListCard(
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            if (title.status == com.sk.app.domain.MediaStatus.PLANNED) {
+                Text(when (title.watchPriority) { 1 -> "Высокий приоритет"; -1 -> "Низкий приоритет"; else -> "Обычный приоритет" },
+                    style = MaterialTheme.typography.labelMedium)
+            }
             if (title.rating != null) {
                 Text(
                     text = "Моя оценка: ${title.rating}/10",

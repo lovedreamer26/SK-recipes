@@ -16,8 +16,8 @@ android {
         applicationId = "com.sk.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 12
-        versionName = "1.9.0"
+        versionCode = 16
+        versionName = "1.13.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -28,8 +28,11 @@ android {
             // Ключ подписи лежит вне репозитория; пути/пароли берутся из gradle.properties или переменных окружения.
             val storePath = providers.gradleProperty("SK_KEYSTORE_FILE").orNull
                 ?: System.getenv("SK_KEYSTORE_FILE")
-            if (storePath != null && file(storePath).exists()) {
-                storeFile = file(storePath)
+            // В gradle.properties обратный слэш съедается форматом .properties, поэтому путь
+            // приводим к единому виду: C:\path\to\key.jks -> C:/path/to/key.jks
+            val storeFilePath = storePath?.replace("\\", "/")
+            if (storeFilePath != null && file(storeFilePath).exists()) {
+                storeFile = file(storeFilePath)
                 storePassword = providers.gradleProperty("SK_KEYSTORE_PASSWORD").orNull
                     ?: System.getenv("SK_KEYSTORE_PASSWORD")
                 keyAlias = providers.gradleProperty("SK_KEY_ALIAS").orNull

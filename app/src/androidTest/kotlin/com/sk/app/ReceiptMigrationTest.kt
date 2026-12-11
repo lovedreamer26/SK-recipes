@@ -52,7 +52,8 @@ class ReceiptMigrationTest {
 
     private fun openMigrated(): SkDatabase {
         val db = Room.databaseBuilder(context, SkDatabase::class.java, TEST_DB)
-            .addMigrations(SkDatabase.MIGRATION_1_2, SkDatabase.MIGRATION_2_3, SkDatabase.MIGRATION_3_4, SkDatabase.MIGRATION_4_5, SkDatabase.MIGRATION_5_6, SkDatabase.MIGRATION_6_7, SkDatabase.MIGRATION_7_8, SkDatabase.MIGRATION_8_9)
+            .addMigrations(SkDatabase.MIGRATION_1_2, SkDatabase.MIGRATION_2_3, SkDatabase.MIGRATION_3_4, SkDatabase.MIGRATION_4_5, SkDatabase.MIGRATION_5_6, SkDatabase.MIGRATION_6_7, SkDatabase.MIGRATION_7_8, SkDatabase.MIGRATION_8_9, SkDatabase.MIGRATION_9_10, SkDatabase.MIGRATION_10_11,
+ SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13)
             .build()
         db.openHelper.writableDatabase
         return db

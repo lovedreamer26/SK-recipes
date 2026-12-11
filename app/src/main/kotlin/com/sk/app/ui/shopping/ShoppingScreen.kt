@@ -32,7 +32,10 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Checkbox
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExposedDropdownMenuBox
+import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
@@ -47,6 +50,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -55,6 +59,9 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
@@ -62,6 +69,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.Money
 import com.sk.app.domain.ShoppingMerger
+import com.sk.app.domain.ShoppingUnits
 import com.sk.app.domain.Units
 import com.sk.app.ui.common.EmptyState
 import com.sk.app.ui.common.SectionCard
@@ -117,7 +125,7 @@ fun ShoppingListsScreen(
             }
             items(state.lists, key = { it.id }) { list ->
                 ShoppingListCard(
-                    name = list.name,
+                    name = shoppingListTitle(list),
                     isArchived = list.isArchived,
                     isCompleted = list.isCompleted,
                     updatedAt = list.updatedAt,
@@ -152,22 +160,35 @@ fun ShoppingListsScreen(
             onDismissRequest = { showCreate = false },
             title = { Text("Новый список покупок") },
             text = {
-                OutlinedTextField(
-                    value = newName,
-                    onValueChange = { newName = it },
-                    label = { Text("Название") },
-                    singleLine = true
-                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = newName,
+                        onValueChange = { newName = it },
+                        label = { Text("Название") },
+                        supportingText = {
+                            Text("Необязательно. Без названия список получит номер.")
+                        },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
             },
             confirmButton = {
                 TextButton(onClick = {
-                    val name = newName.ifBlank { "Список покупок" }
-                    viewModel.createList(name) { id ->
+                    viewModel.createList(newName) { id ->
                         showCreate = false
                         newName = ""
                         onOpenList(id)
                     }
-                }) { Text("Создать") }
+                }) {
+                    Text(
+                        if (newName.isBlank()) {
+                            "Создать список «${state.nextAutoNumber}»"
+                        } else {
+                            "Создать список"
+                        }
+                    )
+                }
             },
             dismissButton = { TextButton(onClick = { showCreate = false }) { Text("Отмена") } }
         )
@@ -199,7 +220,7 @@ fun ShoppingListsScreen(
         AlertDialog(
             onDismissRequest = { deleteTarget = null },
             title = { Text("Удалить список?") },
-            text = { Text("«${list.name}» будет удалён безвозвратно.") },
+            text = { Text("«${shoppingListTitle(list)}» будет удалён безвозвратно.") },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.delete(list.id)
@@ -295,7 +316,8 @@ private fun ShoppingListCard(
 fun ShoppingListScreen(
     listId: Long,
     onBack: () -> Unit,
-    onAddFromRecipe: () -> Unit
+    onAddFromRecipe: () -> Unit,
+    onOpenExpense: (Long) -> Unit = {}
 ) {
     val viewModel = skViewModel(key = "shopping_$listId") { ShoppingListViewModel(it, listId) }
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -305,16 +327,29 @@ fun ShoppingListScreen(
     val scope = rememberCoroutineScope()
 
     var showAddItem by remember { mutableStateOf(false) }
+    var addResetToken by remember { mutableIntStateOf(0) }
+    var editTarget by remember { mutableStateOf<ShoppingItemUi?>(null) }
     var showRecipePicker by remember { mutableStateOf(false) }
     var priceTarget by remember { mutableStateOf<ShoppingItemUi?>(null) }
     var homeTarget by remember { mutableStateOf<ShoppingItemUi?>(null) }
     var noteTarget by remember { mutableStateOf<ShoppingItemUi?>(null) }
     var productPriceTarget by remember { mutableStateOf<Pair<ShoppingItemUi, BigDecimal>?>(null) }
+    var showTransferAll by remember { mutableStateOf(false) }
+    var transferTarget by remember { mutableStateOf<ShoppingItemUi?>(null) }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(state.list?.name ?: "Список") },
+                title = {
+                    val list = state.list
+                    Text(
+                        when {
+                            list == null -> "Список"
+                            list.autoNumber != null -> "Список №${list.autoNumber}"
+                            else -> list.name
+                        }
+                    )
+                },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
@@ -339,13 +374,7 @@ fun ShoppingListScreen(
                 }
             )
         },
-        floatingActionButton = {
-            ExtendedFloatingActionButton(
-                onClick = { showAddItem = true },
-                icon = { Icon(Icons.Filled.Add, contentDescription = null) },
-                text = { Text("Позиция") }
-            )
-        }
+        snackbarHost = { SnackbarHost(snackbar) }
     ) { padding ->
         LazyColumn(
             modifier = Modifier
@@ -357,8 +386,8 @@ fun ShoppingListScreen(
             item {
                 SectionCard(title = "Расходы") {
                     val summary = state.summary
-                    MoneyRow("Ожидаемые расходы", Money.format(summary?.expectedTotal, state.currency))
-                    MoneyRow("Фактически потрачено", Money.format(summary?.actualTotal, state.currency))
+                    MoneyRow("Расчётная стоимость", Money.format(summary?.expectedTotal, state.currency))
+                    MoneyRow("Фактическая стоимость покупки", Money.format(summary?.actualTotal, state.currency))
                     MoneyRow("Ожидаемая стоимость остатка", Money.format(summary?.expectedRemaining, state.currency))
                     MoneyRow(
                         "Разница по купленным позициям",
@@ -379,6 +408,28 @@ fun ShoppingListScreen(
                                 .height(8.dp)
                         )
                     }
+                    HorizontalDivider()
+                    val pendingTransfer = state.items.count {
+                        it.isBought && it.actualPrice != null && it.financeTransactionId == null
+                    }
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { showTransferAll = true },
+                        enabled = pendingTransfer > 0,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            if (pendingTransfer > 0) {
+                                "Перенести в расходы ($pendingTransfer)"
+                            } else {
+                                "Перенести в расходы"
+                            }
+                        )
+                    }
+                    Text(
+                        "Категория: Продукты",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
                 }
             }
 
@@ -394,7 +445,7 @@ fun ShoppingListScreen(
                     androidx.compose.material3.OutlinedButton(
                         onClick = { showAddItem = true },
                         modifier = Modifier.weight(1f)
-                    ) { Text("Вручную") }
+                    ) { Text("Добавить покупку") }
                 }
             }
 
@@ -404,7 +455,9 @@ fun ShoppingListScreen(
                         title = "Список пуст",
                         message = "Добавьте ингредиенты из рецепта или введите позиции вручную.",
                         icon = Icons.Filled.Inventory2
-                    )
+                    ) {
+                        TextButton(onClick = { showAddItem = true }) { Text("Добавить покупку") }
+                    }
                 }
             }
 
@@ -436,6 +489,14 @@ fun ShoppingListScreen(
                     onSetAtHome = { homeTarget = item },
                     onSetPrice = { priceTarget = item },
                     onSetNote = { noteTarget = item },
+                    onEdit = { editTarget = item },
+                    onMoveToStock = {
+                        viewModel.transferToStock(item.id) { message ->
+                            scope.launch { snackbar.showSnackbar(message) }
+                        }
+                    },
+                    onTransfer = { transferTarget = item },
+                    onOpenExpense = { onOpenExpense(it) },
                     onDelete = { viewModel.deleteItem(item.id) }
                 )
             }
@@ -445,12 +506,30 @@ fun ShoppingListScreen(
     }
 
     if (showAddItem) {
-        ManualItemDialog(
+        AddPurchaseDialog(
+            resetToken = addResetToken,
             onConfirm = { name, quantity, unit ->
                 viewModel.addManualItem(name, quantity, unit)
                 showAddItem = false
             },
+            onConfirmMore = { name, quantity, unit ->
+                // Форма остаётся открытой: поле очищается, количество снова 1,
+                // единица — штуки, курсор — в названии.
+                viewModel.addManualItem(name, quantity, unit)
+                addResetToken++
+            },
             onDismiss = { showAddItem = false }
+        )
+    }
+
+    editTarget?.let { item ->
+        EditItemDialog(
+            item = item,
+            onConfirm = { quantity, unit ->
+                viewModel.updateItemQuantity(item.id, quantity, unit)
+                editTarget = null
+            },
+            onDismiss = { editTarget = null }
         )
     }
 
@@ -523,6 +602,133 @@ fun ShoppingListScreen(
             onDismiss = { noteTarget = null }
         )
     }
+
+    transferTarget?.let { item ->
+        TransferToFinanceDialog(
+            item = item,
+            currency = state.currency,
+            onDismiss = { transferTarget = null },
+            onConfirm = { amount, comment ->
+                viewModel.transferToFinance(item.id, amount, comment) { id, message ->
+                    scope.launch { snackbar.showSnackbar(message) }
+                    transferTarget = null
+                    if (id != null) onOpenExpense(id)
+                }
+            }
+        )
+    }
+
+    if (showTransferAll) {
+        val pending = state.items.filter {
+            it.isBought && it.actualPrice != null && it.financeTransactionId == null
+        }
+        val total = pending.sumOf { it.actualPrice ?: BigDecimal.ZERO }
+        AlertDialog(
+            onDismissRequest = { showTransferAll = false },
+            title = { Text("Перенести в расходы?") },
+            text = {
+                Text(
+                    "В расходы попадут ${pending.size} купленных позиций на сумму " +
+                        "${Money.format(total, state.currency)}. Категория: Продукты. " +
+                        "Баланс кошелька уменьшится на эту сумму."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    showTransferAll = false
+                    viewModel.transferAllToFinance { count ->
+                        scope.launch {
+                            snackbar.showSnackbar(
+                                if (count > 0) {
+                                    "Перенесено позиций: $count"
+                                } else {
+                                    "Переносить нечего"
+                                }
+                            )
+                        }
+                    }
+                }) { Text("Перенести") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showTransferAll = false }) { Text("Отмена") }
+            }
+        )
+    }
+}
+
+/**
+ * Перенос одной покупки в расходы.
+ *
+ * Сумму и комментарий можно поправить перед сохранением: в чеке сумма часто
+ * отличается от расчётной.
+ */
+@Composable
+private fun TransferToFinanceDialog(
+    item: ShoppingItemUi,
+    currency: String,
+    onDismiss: () -> Unit,
+    onConfirm: (Long, String) -> Unit
+) {
+    var amount by remember {
+        mutableStateOf(
+            (item.actualPrice ?: item.expectedCost ?: BigDecimal.ZERO)
+                .stripTrailingZeros()
+                .toPlainString()
+                .replace('.', ',')
+        )
+    }
+    var comment by remember { mutableStateOf(item.name) }
+    var error by remember { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Перенести в расходы") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Text(
+                    text = item.name,
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                androidx.compose.material3.OutlinedTextField(
+                    value = amount,
+                    onValueChange = {
+                        amount = it
+                        error = null
+                    },
+                    label = { Text("Сумма") },
+                    singleLine = true,
+                    isError = error != null,
+                    supportingText = error?.let { { Text(it) } },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                androidx.compose.material3.OutlinedTextField(
+                    value = comment,
+                    onValueChange = { comment = it },
+                    label = { Text("Комментарий") },
+                    modifier = Modifier.fillMaxWidth()
+                )
+                Text(
+                    text = "Категория: Продукты · дата: сегодня",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val parsed = com.sk.app.domain.FinanceMoney.parse(amount)
+                if (parsed == null || parsed <= 0) {
+                    error = "Введите сумму больше нуля"
+                } else {
+                    onConfirm(parsed, comment)
+                }
+            }) { Text("Перенести") }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) { Text("Отмена") }
+        }
+    )
 }
 
 @Composable
@@ -533,6 +739,10 @@ private fun ShoppingItemCard(
     onSetAtHome: () -> Unit,
     onSetPrice: () -> Unit,
     onSetNote: () -> Unit,
+    onEdit: () -> Unit,
+    onMoveToStock: () -> Unit,
+    onTransfer: () -> Unit,
+    onOpenExpense: (Long) -> Unit,
     onDelete: () -> Unit
 ) {
     Card(
@@ -558,7 +768,6 @@ private fun ShoppingItemCard(
                     )
                     Text(
                         buildString {
-                            append("Купить: ")
                             append(ShoppingMerger.prettyQuantity(item.toBuy))
                             append(' ')
                             append(item.unitTitle)
@@ -607,11 +816,59 @@ private fun ShoppingItemCard(
                 }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                androidx.compose.material3.TextButton(onClick = onEdit) { Text("Изменить") }
                 androidx.compose.material3.TextButton(onClick = onSetAtHome) { Text("Дома") }
                 androidx.compose.material3.TextButton(onClick = onSetPrice) { Text("Цена") }
                 androidx.compose.material3.TextButton(onClick = onSetNote) { Text("Заметка") }
                 IconButton(onClick = onDelete) {
                     Icon(Icons.Filled.Delete, contentDescription = "Удалить позицию")
+                }
+            }
+            if (item.movedToStock) {
+                Text(
+                    "Учтено в продуктах",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color(0xFF2E9E6B)
+                )
+            }
+            // Перенос покупки в расходы раздела «Финансы».
+            val financeId = item.financeTransactionId
+            if (financeId != null) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Учтено в финансах",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Color(0xFF2E9E6B)
+                    )
+                    androidx.compose.material3.TextButton(onClick = { onOpenExpense(financeId) }) {
+                        Text("Перейти к расходу")
+                    }
+                }
+            } else {
+                Column(modifier = Modifier.fillMaxWidth()) {
+                    Text(
+                        "Категория расхода: Продукты",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        androidx.compose.material3.TextButton(
+                            onClick = onMoveToStock,
+                            enabled = !item.movedToStock
+                        ) { Text("В продукты", maxLines = 1) }
+                        androidx.compose.material3.TextButton(
+                            onClick = onTransfer,
+                            enabled = item.actualPrice != null
+                        ) { Text("Перенести в расходы", maxLines = 1) }
+                    }
                 }
             }
         }
@@ -685,44 +942,286 @@ private fun RecipePickerDialog(
     )
 }
 
+/**
+ * Добавление покупки.
+ *
+ * Форма устроена так, чтобы не тратить время: достаточно написать название
+ * и нажать «Добавить». Количество по умолчанию 1, единица измерения — штуки,
+ * вес и объём уточнять необязательно. Кнопка «Добавить ещё» сохраняет
+ * позицию и открывает чистую форму для следующего продукта.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun ManualItemDialog(
+private fun AddPurchaseDialog(
+    resetToken: Int,
     onConfirm: (String, BigDecimal, String) -> Unit,
+    onConfirmMore: (String, BigDecimal, String) -> Unit,
     onDismiss: () -> Unit
 ) {
-    var name by remember { mutableStateOf("") }
-    var quantity by remember { mutableStateOf("1") }
-    var unit by remember { mutableStateOf("g") }
+    var name by remember(resetToken) { mutableStateOf("") }
+    var quantity by remember(resetToken) { mutableStateOf("1") }
+    var unit by remember(resetToken) { mutableStateOf(ShoppingUnits.DEFAULT_CODE) }
+    var unitMenuOpen by remember(resetToken) { mutableStateOf(false) }
+    var error by remember(resetToken) { mutableStateOf<String?>(null) }
+    val focusRequester = remember { FocusRequester() }
+
+    LaunchedEffect(resetToken) {
+        focusRequester.requestFocus()
+    }
+
+    fun submit(keepOpen: Boolean) {
+        if (name.isBlank()) {
+            error = "Введите название продукта"
+            return
+        }
+        val parsed = ShoppingUnits.parseQuantity(quantity, unit)
+        if (parsed == null) {
+            error = if (ShoppingUnits.allowsFractional(unit)) {
+                "Количество должно быть больше нуля"
+            } else {
+                "Для этой единицы — только целое число больше нуля"
+            }
+            return
+        }
+        error = null
+        if (keepOpen) onConfirmMore(name, parsed, unit) else onConfirm(name, parsed, unit)
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Новая позиция") },
+        title = { Text("Добавить покупку") },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(value = name, onValueChange = { name = it }, label = { Text("Название") }, singleLine = true)
-                OutlinedTextField(value = quantity, onValueChange = { quantity = it.replace(',', '.') }, label = { Text("Количество") }, singleLine = true)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
-                    value = unit,
-                    onValueChange = { value ->
-                        val code = Units.byCode(value)?.code ?: value.trim()
-                        if (Units.isValid(code)) unit = code
+                    value = name,
+                    onValueChange = {
+                        name = it
+                        error = null
                     },
-                    label = { Text("Ед. изм.") },
-                    singleLine = true
+                    label = { Text("Название продукта") },
+                    singleLine = true,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .focusRequester(focusRequester)
                 )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { quantity = shiftQuantity(quantity, -1, unit) },
+                        modifier = Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp)
+                    ) { Text("−") }
+                    OutlinedTextField(
+                        value = quantity,
+                        onValueChange = {
+                            quantity = it.replace(',', '.')
+                            error = null
+                        },
+                        label = { Text("Количество") },
+                        singleLine = true,
+                        isError = error != null,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 8.dp)
+                    )
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { quantity = shiftQuantity(quantity, 1, unit) },
+                        modifier = Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp)
+                    ) { Text("+") }
+                }
+                ExposedDropdownMenuBox(
+                    expanded = unitMenuOpen,
+                    onExpandedChange = { unitMenuOpen = it }
+                ) {
+                    OutlinedTextField(
+                        value = ShoppingUnits.fullTitle(unit),
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Единица измерения") },
+                        trailingIcon = {
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitMenuOpen)
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor()
+                    )
+                    ExposedDropdownMenu(
+                        expanded = unitMenuOpen,
+                        onDismissRequest = { unitMenuOpen = false }
+                    ) {
+                        ShoppingUnits.QUICK.forEach { option ->
+                            DropdownMenuItem(
+                                text = { Text(ShoppingUnits.fullTitle(option.code)) },
+                                onClick = {
+                                    unit = option.code
+                                    unitMenuOpen = false
+                                    error = null
+                                }
+                            )
+                        }
+                    }
+                }
+                error?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                if (name.isNotBlank()) {
+                    Text(
+                        "Позиция в списке будет выглядеть так: «$name» — " +
+                            "${ShoppingUnits.parseQuantity(quantity, unit)?.let { ShoppingMerger.prettyQuantity(it) } ?: quantity} " +
+                            ShoppingUnits.title(unit),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
         },
         confirmButton = {
-            TextButton(
-                onClick = {
-                    val qty = quantity.replace(',', '.').toBigDecimalOrNull() ?: BigDecimal.ONE
-                    onConfirm(name, qty, unit)
-                },
-                enabled = name.isNotBlank()
-            ) { Text("Добавить") }
+            TextButton(onClick = { submit(keepOpen = false) }) { Text("Добавить") }
+        },
+        dismissButton = {
+            Row {
+                TextButton(onClick = { submit(keepOpen = true) }) { Text("Добавить ещё") }
+                TextButton(onClick = onDismiss) { Text("Отмена") }
+            }
+        }
+    )
+}
+
+/**
+ * Правка позиции: количество и единица измерения.
+ *
+ * Покупку уточняют на месте — поэтому количество и единицу можно поменять
+ * уже после добавления позиции в список.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun EditItemDialog(
+    item: ShoppingItemUi,
+    onConfirm: (BigDecimal, String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    var quantity by remember(item.id) {
+        mutableStateOf(ShoppingMerger.prettyQuantity(item.quantityNeeded).replace('.', ','))
+    }
+    var unit by remember(item.id) { mutableStateOf(item.unit) }
+    var unitMenuOpen by remember(item.id) { mutableStateOf(false) }
+    var error by remember(item.id) { mutableStateOf<String?>(null) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Изменить: ${item.name}") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { quantity = shiftQuantity(quantity, -1, unit) },
+                        modifier = Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp)
+                    ) { Text("−") }
+                    OutlinedTextField(
+                        value = quantity,
+                        onValueChange = {
+                            quantity = it.replace(',', '.')
+                            error = null
+                        },
+                        label = { Text("Количество") },
+                        singleLine = true,
+                        isError = error != null,
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 8.dp)
+                    )
+                    androidx.compose.material3.OutlinedButton(
+                        onClick = { quantity = shiftQuantity(quantity, 1, unit) },
+                        modifier = Modifier.sizeIn(minWidth = 44.dp, minHeight = 44.dp)
+                    ) { Text("+") }
+                }
+                ExposedDropdownMenuBox(
+                    expanded = unitMenuOpen,
+                    onExpandedChange = { unitMenuOpen = it }
+                ) {
+                    OutlinedTextField(
+                        value = ShoppingUnits.fullTitle(unit),
+                        onValueChange = {},
+                        readOnly = true,
+                        label = { Text("Единица измерения") },
+                        trailingIcon = {
+                            ExposedDropdownMenuDefaults.TrailingIcon(expanded = unitMenuOpen)
+                        },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .menuAnchor()
+                    )
+                    ExposedDropdownMenu(
+                        expanded = unitMenuOpen,
+                        onDismissRequest = { unitMenuOpen = false }
+                    ) {
+                        ShoppingUnits.QUICK.forEach { option ->
+                            DropdownMenuItem(
+                                text = { Text(ShoppingUnits.fullTitle(option.code)) },
+                                onClick = {
+                                    unit = option.code
+                                    unitMenuOpen = false
+                                    error = null
+                                }
+                            )
+                        }
+                    }
+                }
+                error?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = {
+                val parsed = ShoppingUnits.parseQuantity(quantity, unit)
+                if (parsed == null) {
+                    error = if (ShoppingUnits.allowsFractional(unit)) {
+                        "Количество должно быть больше нуля"
+                    } else {
+                        "Для этой единицы — только целое число больше нуля"
+                    }
+                } else {
+                    onConfirm(parsed, unit)
+                }
+            }) { Text("Сохранить") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("Отмена") } }
     )
 }
+
+/** Шаг кнопок «−» и «+»: у целых единиц — один, у веса и объёма — по месту. */
+private fun stepFor(unit: String): BigDecimal = when (ShoppingUnits.quick(unit)?.code) {
+    "kg", "l" -> BigDecimal("0.1")
+    "g", "ml" -> BigDecimal("10")
+    else -> BigDecimal.ONE
+}
+
+/** Изменение количества кнопками «−» и «+». */
+private fun shiftQuantity(text: String, delta: Int, unit: String): String {
+    val step = stepFor(unit)
+    val current = text.replace(',', '.').toBigDecimalOrNull() ?: BigDecimal.ONE
+    var next = current.add(step.multiply(BigDecimal.valueOf(delta.toLong())))
+    if (!ShoppingUnits.allowsFractional(unit)) {
+        next = next.setScale(0, java.math.RoundingMode.HALF_UP)
+    }
+    val minimum = if (ShoppingUnits.allowsFractional(unit)) step else BigDecimal.ONE
+    if (next < minimum) next = minimum
+    return next.stripTrailingZeros().toPlainString().replace('.', ',')
+}
+
+/**
+ * Заголовок списка: список без названия показывается как «Список №N»,
+ * именованный — под своим названием.
+ */
+private fun shoppingListTitle(list: com.sk.app.data.db.entity.ShoppingListEntity): String =
+    if (list.autoNumber != null) "Список №${list.autoNumber}" else list.name
 
 @Composable
 private fun ActualPriceDialog(

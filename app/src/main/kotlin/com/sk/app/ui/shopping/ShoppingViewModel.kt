@@ -5,10 +5,11 @@ import androidx.lifecycle.viewModelScope
 import com.sk.app.AppContainer
 import com.sk.app.data.db.entity.ShoppingListEntity
 import com.sk.app.data.db.entity.ShoppingListItemEntity
+import com.sk.app.data.repo.ShoppingRepository
 import com.sk.app.data.repo.ShoppingSummary
 import com.sk.app.domain.Money
 import com.sk.app.domain.ShoppingMerger
-import com.sk.app.domain.Units
+import com.sk.app.domain.ShoppingUnits
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -17,9 +18,14 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
+/** Категория расходов, в которую попадают перенесённые покупки. */
+private const val GROCERY_CATEGORY = "Продукты"
+
 data class ShoppingListsUiState(
     val lists: List<ShoppingListEntity> = emptyList(),
     val currency: String = "RUB",
+    /** Номер, который получит список без названия. */
+    val nextAutoNumber: Int = 1,
     val isLoading: Boolean = true
 )
 
@@ -27,9 +33,15 @@ class ShoppingListsViewModel(private val container: AppContainer) : ViewModel() 
 
     val state: StateFlow<ShoppingListsUiState> = combine(
         container.shopping.observeLists(),
+        container.shopping.observeNextAutoNumber(),
         container.settings.settings
-    ) { lists, settings ->
-        ShoppingListsUiState(lists = lists, currency = settings.activeCurrency, isLoading = false)
+    ) { lists, nextNumber, settings ->
+        ShoppingListsUiState(
+            lists = lists,
+            currency = settings.activeCurrency,
+            nextAutoNumber = nextNumber,
+            isLoading = false
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ShoppingListsUiState())
 
     fun createList(name: String, onCreated: (Long) -> Unit = {}) {
@@ -100,7 +112,11 @@ data class ShoppingItemUi(
     val expectedCost: BigDecimal?,
     val isBought: Boolean,
     val actualPrice: BigDecimal?,
-    val note: String
+    val note: String,
+    /** Созданный из покупки расход раздела «Финансы». */
+    val financeTransactionId: Long? = null,
+    /** Покупка уже перенесена в запас продукта. */
+    val movedToStock: Boolean = false
 )
 
 data class ShoppingListUiState(
@@ -161,7 +177,7 @@ class ShoppingListViewModel(
             productId = productId,
             quantityNeeded = quantityNeeded,
             unit = unit,
-            unitTitle = Units.title(unit),
+            unitTitle = ShoppingUnits.title(unit),
             atHomeQuantity = atHomeQuantity,
             toBuy = toBuy,
             packQuantity = packQuantity,
@@ -173,8 +189,57 @@ class ShoppingListViewModel(
             expectedCost = purchase.expectedCost,
             isBought = isBought,
             actualPrice = actualPrice,
-            note = note
+            note = note,
+            financeTransactionId = financeTransactionId,
+            movedToStock = movedToStock
         )
+    }
+
+    /**
+     * Перенос покупки в расходы раздела «Финансы».
+     *
+     * Повторный перенос не создаёт второй расход: у позиции уже есть
+     * ссылка на созданную операцию.
+     */
+    fun transferToFinance(
+        itemId: Long,
+        amountMinor: Long,
+        comment: String,
+        onDone: (Long?, String) -> Unit
+    ) {
+        viewModelScope.launch {
+            val categoryId = container.finance.categoryIdByName(GROCERY_CATEGORY)
+            val id = container.shopping.transferToFinance(
+                listId = listId,
+                itemId = itemId,
+                amountMinor = amountMinor,
+                categoryId = categoryId,
+                comment = comment
+            )
+            onDone(id, if (id == null) "Не удалось перенести покупку" else "Покупка учтена в финансах")
+        }
+    }
+
+    /** Перенос всех купленных позиций с фактической ценой. */
+    fun transferAllToFinance(onDone: (Int) -> Unit) {
+        viewModelScope.launch {
+            val categoryId = container.finance.categoryIdByName(GROCERY_CATEGORY)
+            var count = 0
+            state.value.items
+                .filter { it.isBought && it.actualPrice != null && it.financeTransactionId == null }
+                .forEach { item ->
+                    val amount = item.actualPrice?.let { com.sk.app.domain.FinanceMoney.fromDecimal(it) } ?: return@forEach
+                    val id = container.shopping.transferToFinance(
+                        listId = listId,
+                        itemId = item.id,
+                        amountMinor = amount,
+                        categoryId = categoryId,
+                        comment = item.name
+                    )
+                    if (id != null) count++
+                }
+            onDone(count)
+        }
     }
 
     fun toggleBought(item: ShoppingListItemEntity, bought: Boolean) {
@@ -199,6 +264,35 @@ class ShoppingListViewModel(
 
     fun addManualItem(name: String, quantity: BigDecimal, unit: String) {
         viewModelScope.launch { container.shopping.addManualItem(listId, name, quantity, unit) }
+    }
+
+    /** Правка количества и единицы измерения уже добавленной позиции. */
+    fun updateItemQuantity(itemId: Long, quantity: BigDecimal, unit: String) {
+        viewModelScope.launch { container.shopping.updateItemQuantity(itemId, quantity, unit) }
+    }
+
+    /**
+     * Перенос покупки в запас продукта.
+     *
+     * Итог переноса возвращается текстом: запас пополнен, перенос уже был,
+     * единицы несовместимы или перенос не удался.
+     */
+    fun transferToStock(itemId: Long, onResult: (String) -> Unit) {
+        viewModelScope.launch {
+            val message = when (val result = container.shopping.transferToStock(itemId)) {
+                is ShoppingRepository.StockTransferResult.Success -> {
+                    val quantity = ShoppingMerger.prettyQuantity(result.quantity)
+                    "$result.productName: запас $quantity ${ShoppingUnits.title(result.unit)}"
+                }
+                ShoppingRepository.StockTransferResult.AlreadyMoved ->
+                    "Покупка уже перенесена в продукты"
+                is ShoppingRepository.StockTransferResult.IncompatibleUnit ->
+                    "В продукте запас в другой единице (${ShoppingUnits.title(result.currentUnit)}) — уточните его в разделе «Продукты»"
+                is ShoppingRepository.StockTransferResult.Failed ->
+                    "Не удалось перенести покупку: ${result.reason}"
+            }
+            onResult(message)
+        }
     }
 
     fun rename(name: String) {

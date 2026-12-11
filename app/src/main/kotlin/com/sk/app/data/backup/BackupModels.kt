@@ -38,7 +38,10 @@ data class BackupProduct(
     val currency: String = "RUB",
     val priceUpdatedAt: Long? = null,
     val notes: String = "",
-    val aliases: List<String> = emptyList()
+    val aliases: List<String> = emptyList(),
+    /** Фактический запас продукта и его единица измерения. */
+    val stockQuantity: String = "0",
+    val stockUnit: String = ""
 )
 
 @Serializable
@@ -106,7 +109,9 @@ data class BackupShoppingItem(
     val isBought: Boolean = false,
     val actualPrice: String? = null,
     val note: String = "",
-    val categoryName: String? = null
+    val categoryName: String? = null,
+    /** Покупка уже перенесена в запас продукта. */
+    val movedToStock: Boolean = false
 )
 
 @Serializable
@@ -117,7 +122,9 @@ data class BackupShoppingList(
     val isArchived: Boolean = false,
     val isCompleted: Boolean = false,
     val recipeNames: List<String> = emptyList(),
-    val items: List<BackupShoppingItem> = emptyList()
+    val items: List<BackupShoppingItem> = emptyList(),
+    /** Номер автоназванного списка: пустое значение — список назван пользователем. */
+    val autoNumber: Int? = null
 )
 
 @Serializable
@@ -164,6 +171,17 @@ data class BackupSettings(
 )
 
 /** Произведение коллекции «Что посмотреть?». */
+@Serializable
+data class BackupWatchEntry(
+    val watchedAt: Long? = null,
+    val isRewatch: Boolean = false,
+    val rating: Int? = null,
+    val durationMinutes: Int? = null,
+    val impressions: List<String> = emptyList(),
+    val review: String = "",
+    val rewatchPreference: String? = null
+)
+
 @Serializable
 data class BackupMediaTitle(
     val title: String,
@@ -229,7 +247,11 @@ data class BackupMediaTitle(
     /** Когда карточка последний раз сверялась с OMDb. */
     val omdbSyncedAt: Long? = null,
     /** Кандидаты OMDb, если при импорте совпадение оказалось неоднозначным. */
-    val omdbCandidates: String? = null
+    val omdbCandidates: String? = null,
+    val watchPriority: Int = 0,
+    val personalNote: String = "",
+    val externalLinks: List<String> = emptyList(),
+    val watchHistory: List<BackupWatchEntry>? = null
 )
 
 /** Пользовательская подборка. */
@@ -397,6 +419,13 @@ data class BackupPayload(
     val recipes: List<BackupRecipe> = emptyList(),
     val catalogs: List<BackupCatalog> = emptyList(),
     val shoppingLists: List<BackupShoppingList> = emptyList(),
+    /**
+     * Счётчик автоназваний списков покупок.
+     *
+     * Пусто в копиях, сделанных до версии 1.12: нумерация тогда просто
+     * продолжается с наибольшего номера в списках.
+     */
+    val shoppingListSequence: Int = 0,
     /** Коллекция произведений — пусто в копиях, сделанных до раздела «Досуг». */
     val mediaTitles: List<BackupMediaTitle> = emptyList(),
     /** Подборки — пусто в копиях, сделанных до версии 1.7. */
@@ -419,5 +448,12 @@ data class BackupPayload(
     val purchaseComparisons: List<BackupPurchaseComparison> = emptyList(),
     /** История покупок. */
     val purchaseHistory: List<BackupPurchaseHistory> = emptyList(),
+    /**
+     * Раздел «Финансы».
+     *
+     * Пусто в копиях, сделанных до появления раздела: старые архивы
+     * восстанавливаются как есть, финансы в них просто отсутствуют.
+     */
+    val finance: com.sk.app.data.repo.FinanceExport = com.sk.app.data.repo.FinanceExport(),
     val settings: BackupSettings = BackupSettings()
 )

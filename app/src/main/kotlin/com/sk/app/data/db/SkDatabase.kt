@@ -1,6 +1,9 @@
 package com.sk.app.data.db
 
 import android.content.Context
+import com.sk.app.data.db.entity.MediaDiaryDao
+import com.sk.app.data.db.entity.MediaDiaryProfile
+import com.sk.app.data.db.entity.WatchHistoryEntry
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
@@ -9,6 +12,9 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.sk.app.data.db.dao.CatalogDao
 import com.sk.app.data.db.dao.CookingDao
+import com.sk.app.data.db.dao.FinanceBudgetDao
+import com.sk.app.data.db.dao.FinanceDao
+import com.sk.app.data.db.dao.FinancePaymentDao
 import com.sk.app.data.db.dao.MediaDao
 import com.sk.app.data.db.dao.MediaEpisodeDao
 import com.sk.app.data.db.dao.MediaFranchiseDao
@@ -23,6 +29,16 @@ import com.sk.app.data.db.dao.TmdbCacheDao
 import com.sk.app.data.db.entity.ActiveTimerEntity
 import com.sk.app.data.db.entity.CatalogEntity
 import com.sk.app.data.db.entity.CookingSessionEntity
+import com.sk.app.data.db.entity.FinanceBudgetItemEntity
+import com.sk.app.data.db.entity.FinanceBudgetPlanEntity
+import com.sk.app.data.db.entity.FinanceExpenseCategoryEntity
+import com.sk.app.data.db.entity.FinanceIncomeSourceEntity
+import com.sk.app.data.db.entity.FinancePaymentInstanceEntity
+import com.sk.app.data.db.entity.FinanceRecurringPaymentEntity
+import com.sk.app.data.db.entity.FinanceSettingsEntity
+import com.sk.app.data.db.entity.FinanceTransactionEntity
+import com.sk.app.data.db.entity.FinanceWalletEntity
+import com.sk.app.data.db.entity.FinanceWalletSourceEntity
 import com.sk.app.data.db.entity.MediaEpisodeEntity
 import com.sk.app.data.db.entity.MediaFranchiseEntity
 import com.sk.app.data.db.entity.MediaFranchiseItemEntity
@@ -53,6 +69,7 @@ import com.sk.app.data.db.entity.RecipeTimerEntity
 import com.sk.app.data.db.entity.ShoppingListEntity
 import com.sk.app.data.db.entity.ShoppingListItemEntity
 import com.sk.app.data.db.entity.ShoppingListRecipeEntity
+import com.sk.app.data.db.entity.ShoppingListSequenceEntity
 import com.sk.app.data.db.entity.TmdbCacheEntity
 import com.sk.app.data.db.entity.UnitFactorEntity
 
@@ -92,9 +109,22 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         MediaFranchiseEntity::class,
         MediaFranchiseItemEntity::class,
         TmdbCacheEntity::class,
-        OmdbCacheEntity::class
+        OmdbCacheEntity::class,
+        FinanceWalletEntity::class,
+        FinanceTransactionEntity::class,
+        FinanceExpenseCategoryEntity::class,
+        FinanceIncomeSourceEntity::class,
+        FinanceRecurringPaymentEntity::class,
+        FinancePaymentInstanceEntity::class,
+        FinanceBudgetPlanEntity::class,
+        FinanceBudgetItemEntity::class,
+        FinanceSettingsEntity::class,
+        FinanceWalletSourceEntity::class,
+        MediaDiaryProfile::class,
+        WatchHistoryEntry::class,
+        ShoppingListSequenceEntity::class
     ],
-    version = 9,
+    version = 13,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -106,6 +136,7 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun cookingDao(): CookingDao
     abstract fun catalogDao(): CatalogDao
     abstract fun receiptDao(): ReceiptDao
+    abstract fun mediaDiaryDao(): MediaDiaryDao
     abstract fun mediaDao(): MediaDao
     abstract fun mediaListDao(): MediaListDao
     abstract fun mediaEpisodeDao(): MediaEpisodeDao
@@ -113,6 +144,9 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun tmdbCacheDao(): TmdbCacheDao
     abstract fun omdbCacheDao(): OmdbCacheDao
     abstract fun purchaseDao(): PurchaseDao
+    abstract fun financeDao(): FinanceDao
+    abstract fun financePaymentDao(): FinancePaymentDao
+    abstract fun financeBudgetDao(): FinanceBudgetDao
 
     companion object {
         private const val NAME = "sk.db"
@@ -593,6 +627,260 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к разделу «Финансы».
+         *
+         * Переход неразрушающий: прежние таблицы кухни, чеков, досуга и покупок
+         * сохраняются как есть, добавлены только таблицы финансового модуля
+         * и один необязательный столбец в списке покупок — ссылка на созданный
+         * из покупки расход.
+         *
+         * Денежные суммы хранятся в целых мин. единицах валюты, поэтому
+         * никакие прежние данные не пересчитываются и не округляются.
+         */
+        val MIGRATION_9_10 = object : Migration(9, 10) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Ссылка из списка покупок на созданный расход.
+                db.execSQL("ALTER TABLE `shopping_list_items` ADD COLUMN `financeTransactionId` INTEGER")
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_wallet` (" +
+                        "`id` INTEGER NOT NULL, `initialBalanceMinor` INTEGER NOT NULL, " +
+                        "`initialBalanceDate` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_expense_categories` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, " +
+                        "`iconKey` TEXT NOT NULL, `colorArgb` INTEGER NOT NULL, " +
+                        "`isBuiltIn` INTEGER NOT NULL, `isArchived` INTEGER NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                        "`updatedAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_expense_categories_name` " +
+                        "ON `finance_expense_categories` (`name`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_income_sources` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, " +
+                        "`isArchived` INTEGER NOT NULL, `sortOrder` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_income_sources_name` " +
+                        "ON `finance_income_sources` (`name`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_transactions` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `type` TEXT NOT NULL, " +
+                        "`amountMinor` INTEGER NOT NULL, `date` INTEGER NOT NULL, " +
+                        "`categoryId` INTEGER, `incomeSourceId` INTEGER, " +
+                        "`comment` TEXT NOT NULL, `origin` TEXT NOT NULL, `originId` TEXT, " +
+                        "`currency` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`categoryId`) REFERENCES `finance_expense_categories`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE SET NULL, " +
+                        "FOREIGN KEY(`incomeSourceId`) REFERENCES `finance_income_sources`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE SET NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_transactions_date` " +
+                        "ON `finance_transactions` (`date`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_transactions_type` " +
+                        "ON `finance_transactions` (`type`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_transactions_categoryId` " +
+                        "ON `finance_transactions` (`categoryId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_transactions_incomeSourceId` " +
+                        "ON `finance_transactions` (`incomeSourceId`)"
+                )
+                // Один источник не может породить две операции: защита от
+                // повторного переноса покупки и от повторной оплаты платежа.
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_transactions_origin_originId` " +
+                        "ON `finance_transactions` (`origin`, `originId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_recurring_payments` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, " +
+                        "`amountMinor` INTEGER NOT NULL, `categoryId` INTEGER, " +
+                        "`startDate` INTEGER NOT NULL, `dayOfMonth` INTEGER NOT NULL, " +
+                        "`dayOfWeek` INTEGER NOT NULL, `period` TEXT NOT NULL, " +
+                        "`comment` TEXT NOT NULL, `remindDaysBefore` INTEGER NOT NULL, " +
+                        "`remindEnabled` INTEGER NOT NULL, `isActive` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`categoryId`) REFERENCES `finance_expense_categories`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE SET NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_recurring_payments_isActive` " +
+                        "ON `finance_recurring_payments` (`isActive`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_recurring_payments_categoryId` " +
+                        "ON `finance_recurring_payments` (`categoryId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_payment_instances` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `templateId` INTEGER, " +
+                        "`name` TEXT NOT NULL, `amountMinor` INTEGER NOT NULL, `categoryId` INTEGER, " +
+                        "`dueDate` INTEGER NOT NULL, `status` TEXT NOT NULL, `paidAt` INTEGER, " +
+                        "`comment` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`templateId`) REFERENCES `finance_recurring_payments`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`categoryId`) REFERENCES `finance_expense_categories`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE SET NULL)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_payment_instances_templateId_dueDate` " +
+                        "ON `finance_payment_instances` (`templateId`, `dueDate`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_payment_instances_dueDate` " +
+                        "ON `finance_payment_instances` (`dueDate`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_payment_instances_status` " +
+                        "ON `finance_payment_instances` (`status`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_payment_instances_categoryId` " +
+                        "ON `finance_payment_instances` (`categoryId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_budget_plans` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, " +
+                        "`description` TEXT NOT NULL, `startDate` INTEGER NOT NULL, " +
+                        "`endDate` INTEGER NOT NULL, `initialAmountMinor` INTEGER NOT NULL, " +
+                        "`importedWalletBalanceMinor` INTEGER, `importedWalletAt` INTEGER, " +
+                        "`expectedIncomeMinor` INTEGER NOT NULL, `isArchived` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_budget_items` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `planId` INTEGER NOT NULL, " +
+                        "`name` TEXT NOT NULL, `categoryId` INTEGER, `plannedMinor` INTEGER NOT NULL, " +
+                        "`linkedPaymentInstanceId` INTEGER, `isDeferred` INTEGER NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                        "`updatedAt` INTEGER NOT NULL, " +
+                        "FOREIGN KEY(`planId`) REFERENCES `finance_budget_plans`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE CASCADE, " +
+                        "FOREIGN KEY(`categoryId`) REFERENCES `finance_expense_categories`(`id`) " +
+                        "ON UPDATE NO ACTION ON DELETE SET NULL)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_budget_items_planId` " +
+                        "ON `finance_budget_items` (`planId`)"
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_budget_items_categoryId` " +
+                        "ON `finance_budget_items` (`categoryId`)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_budget_items_planId_linkedPaymentInstanceId` " +
+                        "ON `finance_budget_items` (`planId`, `linkedPaymentInstanceId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_settings` (" +
+                        "`id` INTEGER NOT NULL, `currency` TEXT NOT NULL, " +
+                        "`notificationsEnabled` INTEGER NOT NULL, `remindDaysBefore` INTEGER NOT NULL, " +
+                        "`createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL, " +
+                        "PRIMARY KEY(`id`))"
+                )
+            }
+        }
+
+        /**
+         * Переход к источникам кошелька.
+         *
+         * Переход неразрушающий: прежние операции остаются в обычном кошельке
+         * (ссылка на источник пустая), деньги не пересчитываются и не
+         * округляются. Появляется справочник источников и необязательная
+         * ссылка на источник в каждой операции.
+         */
+        val MIGRATION_10_11 = object : Migration(10, 11) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `finance_wallet_sources` (" +
+                        "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`name` TEXT NOT NULL, `kind` TEXT NOT NULL, " +
+                        "`sortOrder` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, " +
+                        "`updatedAt` INTEGER NOT NULL)"
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_finance_wallet_sources_name` " +
+                        "ON `finance_wallet_sources` (`name`)"
+                )
+
+                // Ссылка операции на источник кошелька. Прежние операции
+                // остаются в обычном кошельке — ссылка пустая.
+                db.execSQL("ALTER TABLE `finance_transactions` ADD COLUMN `walletSourceId` INTEGER")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_finance_transactions_walletSourceId` " +
+                        "ON `finance_transactions` (`walletSourceId`)"
+                )
+            }
+        }
+
+        /**
+         * Переход к простым спискам покупок.
+         *
+         * Переход неразрушающий: прежние списки, позиции и единицы измерения
+         * остаются как есть. Появляется номер автоназванного списка и счётчик
+         * нумерации, отметка переноса покупки в запас продукта и сам запас у
+         * продукта.
+         */
+        val MIGRATION_11_12 = object : Migration(11, 12) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                // Номер автоназванного списка: у прежних списков его нет,
+                // они остаются названными пользователем.
+                db.execSQL("ALTER TABLE `shopping_lists` ADD COLUMN `autoNumber` INTEGER")
+
+                // Счётчик автоназваний: номера удалённых списков не выдаются
+                // заново, нумерация не сбивается после перезапуска.
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `shopping_list_sequence` (" +
+                        "`id` INTEGER PRIMARY KEY NOT NULL, `value` INTEGER NOT NULL)"
+                )
+
+                // Отметка переноса покупки в запас продукта.
+                db.execSQL(
+                    "ALTER TABLE `shopping_list_items` ADD COLUMN `movedToStock` INTEGER NOT NULL DEFAULT 0"
+                )
+
+                // Фактический запас продукта: по умолчанию его нет.
+                db.execSQL(
+                    "ALTER TABLE `products` ADD COLUMN `stockQuantity` TEXT NOT NULL DEFAULT '0'"
+                )
+                db.execSQL("ALTER TABLE `products` ADD COLUMN `stockUnit` TEXT NOT NULL DEFAULT ''")
+            }
+        }
+
+        val MIGRATION_12_13 = object : Migration(12, 13) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("CREATE TABLE IF NOT EXISTS `media_diary_profiles` (`mediaId` INTEGER NOT NULL, `priority` INTEGER NOT NULL, `note` TEXT NOT NULL, `links` TEXT NOT NULL, PRIMARY KEY(`mediaId`), FOREIGN KEY(`mediaId`) REFERENCES `media_titles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)")
+                db.execSQL("CREATE TABLE IF NOT EXISTS `watch_history` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `mediaId` INTEGER NOT NULL, `watchedAt` INTEGER, `isRewatch` INTEGER NOT NULL, `rating` INTEGER, `durationMinutes` INTEGER, `impressions` TEXT NOT NULL, `review` TEXT NOT NULL, `rewatchPreference` TEXT, FOREIGN KEY(`mediaId`) REFERENCES `media_titles`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE)")
+                db.execSQL("CREATE INDEX IF NOT EXISTS `index_watch_history_mediaId` ON `watch_history` (`mediaId`)")
+                db.execSQL("INSERT INTO watch_history (mediaId, watchedAt, isRewatch, rating, durationMinutes, impressions, review) " +
+                    "SELECT id, NULLIF(finishedAt, 0), 0, rating, CASE WHEN type = 'movie' AND runtime > 0 THEN runtime END, '[]', comment " +
+                    "FROM media_titles WHERE status = 'watched'")
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
                 .addMigrations(
@@ -603,7 +891,11 @@ abstract class SkDatabase : RoomDatabase() {
                     MIGRATION_5_6,
                     MIGRATION_6_7,
                     MIGRATION_7_8,
-                    MIGRATION_8_9
+                    MIGRATION_8_9,
+                    MIGRATION_9_10,
+                    MIGRATION_10_11,
+                    MIGRATION_11_12,
+                    MIGRATION_12_13
                 )
                 .build()
     }

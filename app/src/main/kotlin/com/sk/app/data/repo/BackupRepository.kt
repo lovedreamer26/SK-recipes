@@ -2,6 +2,9 @@ package com.sk.app.data.repo
 
 import android.content.Context
 import androidx.room.withTransaction
+import com.sk.app.data.backup.BackupWatchEntry
+import com.sk.app.data.db.entity.MediaDiaryProfile
+import com.sk.app.data.db.entity.WatchHistoryEntry
 import com.sk.app.data.db.SkDatabase
 import com.sk.app.data.db.entity.CatalogEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
@@ -111,7 +114,9 @@ class BackupRepository(
                 currency = with.product.currency,
                 priceUpdatedAt = with.product.priceUpdatedAt,
                 notes = with.product.notes,
-                aliases = with.aliases.map { it.alias }
+                aliases = with.aliases.map { it.alias },
+                stockQuantity = with.product.stockQuantity.toPlainString(),
+                stockUnit = with.product.stockUnit
             )
         }
 
@@ -202,6 +207,7 @@ class BackupRepository(
                 recipeNames = shoppingDao.listRecipesOf(list.id).mapNotNull { link ->
                     recipeDao.getById(link.recipeId)?.recipe?.name
                 },
+                autoNumber = list.autoNumber,
                 items = items.map { item ->
                     BackupShoppingItem(
                         name = item.name,
@@ -215,6 +221,7 @@ class BackupRepository(
                         isBought = item.isBought,
                         actualPrice = item.actualPrice?.toPlainString(),
                         note = item.note,
+                        movedToStock = item.movedToStock,
                         categoryName = item.categoryId?.let { id ->
                             productDao.productCategories().firstOrNull { it.id == id }?.name
                         }
@@ -227,6 +234,8 @@ class BackupRepository(
 
         // Коллекция «Что посмотреть?» — вместе с постерами.
         val mediaEntities = db.mediaDao().getAll()
+        val diaryProfiles = db.mediaDiaryDao().profiles().associateBy { it.mediaId }
+        val watchEvents = db.mediaDiaryDao().history().groupBy { it.mediaId }
         val mediaTitles = mediaEntities.map { title ->
             BackupMediaTitle(
                 title = title.title,
@@ -273,7 +282,14 @@ class BackupRepository(
                 omdbPosterUrl = title.omdbPosterUrl,
                 omdbType = title.omdbType,
                 omdbSyncedAt = title.omdbSyncedAt,
-                omdbCandidates = title.omdbCandidates
+                omdbCandidates = title.omdbCandidates,
+                watchPriority = diaryProfiles[title.id]?.priority ?: 0,
+                personalNote = diaryProfiles[title.id]?.note.orEmpty(),
+                externalLinks = diaryProfiles[title.id]?.links.orEmpty(),
+                watchHistory = watchEvents[title.id].orEmpty().map {
+                    BackupWatchEntry(it.watchedAt, it.isRewatch, it.rating, it.durationMinutes,
+                        it.impressions, it.review, it.rewatchPreference)
+                }
             )
         }
 
@@ -452,6 +468,7 @@ class BackupRepository(
             recipes = recipes,
             catalogs = backupCatalogs,
             shoppingLists = shoppingLists,
+            shoppingListSequence = shoppingDao.listSequence()?.value ?: 0,
             mediaTitles = mediaTitles,
             mediaLists = mediaLists,
             mediaListItems = mediaListItems,
@@ -463,6 +480,7 @@ class BackupRepository(
             purchaseGoals = purchaseGoals,
             purchaseComparisons = purchaseComparisons,
             purchaseHistory = purchaseHistory,
+            finance = com.sk.app.data.repo.FinanceTransfer(db).buildExport(),
             settings = settings
         )
     }
@@ -510,7 +528,11 @@ class BackupRepository(
                 "purchase_catalogs" to payload.purchaseCatalogs.size,
                 "purchase_goals" to payload.purchaseGoals.size,
                 "purchase_comparisons" to payload.purchaseComparisons.size,
-                "purchase_history" to payload.purchaseHistory.size
+                "purchase_history" to payload.purchaseHistory.size,
+                "finance_transactions" to payload.finance.transactions.size,
+                "finance_categories" to payload.finance.categories.size,
+                "finance_payment_templates" to payload.finance.templates.size,
+                "finance_budget_plans" to payload.finance.plans.size
             ),
             files = listOf(MANIFEST_NAME, PAYLOAD_NAME)
         )
@@ -740,7 +762,9 @@ class BackupRepository(
                             packPrice = product.packPrice?.toBigDecimalOrNull(),
                             currency = product.currency,
                             priceUpdatedAt = product.priceUpdatedAt,
-                            notes = product.notes
+                            notes = product.notes,
+                            stockQuantity = product.stockQuantity.toBigDecimalOrZero(),
+                            stockUnit = product.stockUnit
                         )
                     )
                     productIds[ProductMatcher.normalize(product.name)] = id
@@ -847,6 +871,7 @@ class BackupRepository(
                     val listId = shoppingDao.insertList(
                         ShoppingListEntity(
                             name = list.name,
+                            autoNumber = list.autoNumber,
                             createdAt = list.createdAt,
                             updatedAt = list.updatedAt,
                             isArchived = list.isArchived,
@@ -867,10 +892,23 @@ class BackupRepository(
                             isBought = item.isBought,
                             actualPrice = item.actualPrice?.toBigDecimalOrNull(),
                             note = item.note,
+                            movedToStock = item.movedToStock,
                             categoryId = item.categoryName?.let { productCategoryIds[it] }
                         )
                     }
                     if (items.isNotEmpty()) shoppingDao.insertItems(items)
+                }
+
+                // Счётчик автоназваний: нумерация продолжается с того места, на
+                // котором она остановилась в копии.
+                val restoredSequence = maxOf(
+                    ok.payload.shoppingListSequence,
+                    ok.payload.shoppingLists.maxOfOrNull { it.autoNumber ?: 0 } ?: 0
+                )
+                if (restoredSequence > 0) {
+                    shoppingDao.upsertListSequence(
+                        com.sk.app.data.db.entity.ShoppingListSequenceEntity(id = 1, value = restoredSequence)
+                    )
                 }
 
                 // Коллекция «Что посмотреть?» — вместе с постерами.
@@ -928,6 +966,20 @@ class BackupRepository(
                             omdbCandidates = title.omdbCandidates
                         )
                     )
+                    if (title.watchPriority != 0 || title.personalNote.isNotEmpty() || title.externalLinks.isNotEmpty()) {
+                        db.mediaDiaryDao().putProfile(MediaDiaryProfile(id, title.watchPriority.coerceIn(-1, 1),
+                            title.personalNote, title.externalLinks.distinct()))
+                    }
+                    val entries = title.watchHistory ?: if (title.status == "watched") {
+                        listOf(BackupWatchEntry(title.finishedAt?.takeIf { it > 0 }, rating = title.rating,
+                            durationMinutes = title.runtime?.takeIf { title.type == "movie" && it > 0 }, review = title.comment))
+                    } else emptyList()
+                    entries.forEach { entry ->
+                        db.mediaDiaryDao().insert(WatchHistoryEntry(mediaId = id,
+                            watchedAt = entry.watchedAt, isRewatch = entry.isRewatch, rating = entry.rating,
+                            durationMinutes = entry.durationMinutes, impressions = entry.impressions,
+                            review = entry.review, rewatchPreference = entry.rewatchPreference))
+                    }
                     restoredTitleIds.add(id)
                 }
 
@@ -1174,6 +1226,10 @@ class BackupRepository(
                         purchaseCurrency = settings.purchaseCurrency
                     )
                 )
+
+                // Раздел «Финансы»: кошелёк, журнал операций, справочники,
+                // обязательные платежи и планы бюджета.
+                com.sk.app.data.repo.FinanceTransfer(db).restore(ok.payload.finance)
             }
             // Инварианты каталогов: системные каталоги на месте,
             // рецепт без каталога не остаётся, «избранное» согласовано с флагом.

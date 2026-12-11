@@ -199,7 +199,16 @@ data class ProductEntity(
     val packPrice: BigDecimal? = null,
     val currency: String = "RUB",
     val priceUpdatedAt: Long? = null,
-    val notes: String = ""
+    val notes: String = "",
+    /**
+     * Фактический запас продукта.
+     *
+     * Появляется, когда купленную позицию переносят из списка покупок: в
+     * продукте хранится, сколько есть на руках и в какой единице. Запас можно
+     * уточнить вручную — история покупок от этого не меняется.
+     */
+    val stockQuantity: BigDecimal = BigDecimal.ZERO,
+    val stockUnit: String = ""
 )
 
 @Entity(
@@ -226,10 +235,29 @@ data class ProductAliasEntity(
 data class ShoppingListEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
+    /**
+     * Порядковый номер автоназванного списка.
+     *
+     * Пустое значение — список назван пользователем. Номер выдаётся из
+     * монотонного счётчика и не переиспользуется после удаления списка.
+     */
+    val autoNumber: Int? = null,
     val createdAt: Long = 0,
     val updatedAt: Long = 0,
     val isArchived: Boolean = false,
     val isCompleted: Boolean = false
+)
+
+/**
+ * Счётчик автоназваний списков покупок.
+ *
+ * Хранится в базе, поэтому нумерация не сбивается после перезапуска
+ * приложения и номера удалённых списков не выдаются заново.
+ */
+@Entity(tableName = "shopping_list_sequence")
+data class ShoppingListSequenceEntity(
+    @PrimaryKey val id: Int = 1,
+    val value: Int = 0
 )
 
 @Entity(
@@ -267,7 +295,22 @@ data class ShoppingListItemEntity(
     val actualPrice: BigDecimal? = null,
     val note: String = "",
     val sortOrder: Int = 0,
-    val categoryId: Long? = null
+    val categoryId: Long? = null,
+    /**
+     * Созданный из покупки расход раздела «Финансы».
+     *
+     * Ссылка живёт на стороне списка покупок: удаление списка не трогает
+     * уже совершённую финансовую операцию, а удаление расхода снимает
+     * отметку «Учтено в финансах».
+     */
+    val financeTransactionId: Long? = null,
+    /**
+     * Покупка уже перенесена в запас продукта.
+     *
+     * Отметка защищает от повторного переноса: в продукте не появляется
+     * вторая запись о той же покупке.
+     */
+    val movedToStock: Boolean = false
 )
 
 @Entity(

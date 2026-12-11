@@ -8,6 +8,7 @@ import com.sk.app.data.db.entity.ProductEntity
 import com.sk.app.data.db.entity.RecipeEntity
 import com.sk.app.domain.ProductCandidate
 import com.sk.app.domain.ProductMatcher
+import com.sk.app.domain.ShoppingUnits
 import com.sk.app.domain.Units
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -32,7 +33,11 @@ data class ProductUi(
     val notes: String,
     val aliases: List<String>,
     val pricePerBase: BigDecimal?,
-    val baseUnitTitle: String
+    val baseUnitTitle: String,
+    /** Фактический запас продукта: сколько есть на руках. */
+    val stockQuantity: BigDecimal,
+    val stockUnit: String,
+    val stockUnitTitle: String
 )
 
 data class ProductsUiState(
@@ -82,7 +87,10 @@ class ProductsViewModel(private val container: AppContainer) : ViewModel() {
                         price.divide(qty, 6, java.math.RoundingMode.HALF_UP)
                     }
                 },
-                baseUnitTitle = Units.title(baseUnit)
+                baseUnitTitle = Units.title(baseUnit),
+                stockQuantity = product.stockQuantity,
+                stockUnit = product.stockUnit,
+                stockUnitTitle = ShoppingUnits.title(product.stockUnit)
             )
         }.filter { item ->
             val matchesQuery = needle.isEmpty() ||
@@ -144,6 +152,16 @@ class ProductsViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             container.products.updatePrice(id, price, state.value.currency)
         }
+    }
+
+    /**
+     * Уточнение фактического запаса.
+     *
+     * Например, купленную упаковку риса записывают как 900 г. История покупок
+     * в списках от этого не меняется.
+     */
+    fun updateStock(id: Long, quantity: BigDecimal, unit: String) {
+        viewModelScope.launch { container.products.updateStock(id, quantity, unit) }
     }
 
     fun saveProduct(input: com.sk.app.data.repo.ProductInput, onSaved: (Long) -> Unit) {

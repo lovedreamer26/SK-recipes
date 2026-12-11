@@ -86,7 +86,8 @@ class QuickAddViewModel(private val container: AppContainer) : ViewModel() {
         viewModelScope.launch {
             runCatching {
                 container.media.save(
-                    com.sk.app.data.repo.MediaTitleInput(title = title, status = current.status)
+                    com.sk.app.data.repo.MediaTitleInput(title = title, status = current.status),
+                    promptOnWatch = true
                 )
             }.onSuccess { id ->
                 _state.value = _state.value.copy(isWorking = false, savedId = id)

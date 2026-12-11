@@ -66,6 +66,10 @@ data class RecommendUiState(
     val period: String = "",
     val wishes: String = "",
     val useHistory: Boolean = true,
+    val usePersonalRatings: Boolean = false,
+    val usePersonalComments: Boolean = false,
+    val useImpressions: Boolean = false,
+    val useRewatchPreference: Boolean = false,
     val usePlanned: Boolean = false,
     val useWatching: Boolean = false,
     val useFavorites: Boolean = false,
@@ -83,6 +87,19 @@ class RecommendViewModel(private val container: AppContainer) : ViewModel() {
             _state.value = _state.value.copy(titles = container.media.allTitles())
         }
     }
+
+    private var events: Map<Long, List<com.sk.app.data.db.entity.WatchHistoryEntry>> = emptyMap()
+
+    init {
+        viewModelScope.launch {
+            container.media.diary.observeHistory().collect { history -> events = history.groupBy { it.mediaId } }
+        }
+    }
+
+    fun setUsePersonalRatings(value: Boolean) { _state.value = _state.value.copy(usePersonalRatings = value) }
+    fun setUsePersonalComments(value: Boolean) { _state.value = _state.value.copy(usePersonalComments = value) }
+    fun setUseImpressions(value: Boolean) { _state.value = _state.value.copy(useImpressions = value) }
+    fun setUseRewatchPreference(value: Boolean) { _state.value = _state.value.copy(useRewatchPreference = value) }
 
     fun setTypes(value: Set<MediaType>) {
         _state.value = _state.value.copy(types = value)
@@ -202,8 +219,17 @@ class RecommendViewModel(private val container: AppContainer) : ViewModel() {
         append(title.title)
         title.year?.let { append(" ($it)") }
         if (title.genres.isNotEmpty()) append(" — ${title.genres.joinToString(", ")}")
-        title.rating?.let { append(" — оценка $it/10") }
-        if (title.comment.isNotBlank()) append(" — ${title.comment.trim()}")
+        val options = _state.value
+        val latest = events[title.id]?.firstOrNull()
+        if (options.usePersonalRatings) title.rating?.let { append(" — оценка $it/10") }
+        if (options.usePersonalComments) {
+            (latest?.review?.takeIf { it.isNotBlank() } ?: title.comment.takeIf { it.isNotBlank() })
+                ?.let { append(" — ${it.trim()}") }
+        }
+        if (options.useImpressions) latest?.impressions?.takeIf { it.isNotEmpty() }?.let {
+            append(" — впечатления: ${it.joinToString(", ")}")
+        }
+        if (options.useRewatchPreference) latest?.rewatchPreference?.let { append(" — пересмотр: $it") }
     }
 
     private fun splitList(value: String): List<String> = value
@@ -325,7 +351,13 @@ fun RecommendScreen(
             }
 
             SectionCard(title = "Что учитывать") {
-                ToggleRow("Историю просмотров, оценки и комментарии", state.useHistory, viewModel::setUseHistory)
+                ToggleRow("Историю просмотров", state.useHistory, viewModel::setUseHistory)
+                if (state.useHistory) {
+                    ToggleRow("Личные оценки", state.usePersonalRatings, viewModel::setUsePersonalRatings)
+                    ToggleRow("Личные комментарии", state.usePersonalComments, viewModel::setUsePersonalComments)
+                    ToggleRow("Теги впечатлений", state.useImpressions, viewModel::setUseImpressions)
+                    ToggleRow("Желание пересмотреть", state.useRewatchPreference, viewModel::setUseRewatchPreference)
+                }
                 ToggleRow("Запланированные произведения", state.usePlanned, viewModel::setUsePlanned)
                 ToggleRow("Текущие просмотры", state.useWatching, viewModel::setUseWatching)
                 ToggleRow("Избранное", state.useFavorites, viewModel::setUseFavorites)

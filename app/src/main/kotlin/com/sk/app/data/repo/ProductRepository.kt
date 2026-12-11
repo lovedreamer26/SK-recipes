@@ -67,6 +67,9 @@ class ProductRepository(private val db: SkDatabase) {
             )
         } else {
             id = input.id
+            // Фактический запас при правке карточки не меняется: его ведут
+            // отдельно — переносом покупки и уточнением вручную.
+            val stock = dao.getById(id)?.product
             dao.updateProduct(
                 ProductEntity(
                     id = id,
@@ -79,7 +82,9 @@ class ProductRepository(private val db: SkDatabase) {
                     packPrice = input.packPrice,
                     currency = input.currency,
                     priceUpdatedAt = input.packPrice?.let { System.currentTimeMillis() },
-                    notes = input.notes.trim()
+                    notes = input.notes.trim(),
+                    stockQuantity = stock?.stockQuantity ?: BigDecimal.ZERO,
+                    stockUnit = stock?.stockUnit ?: ""
                 )
             )
         }
@@ -102,6 +107,15 @@ class ProductRepository(private val db: SkDatabase) {
 
     suspend fun updatePack(id: Long, quantity: BigDecimal, unit: String) =
         dao.updatePack(id, quantity, unit)
+
+    /**
+     * Фактический запас продукта.
+     *
+     * Уточняется вручную в разделе «Продукты»: например, купленную упаковку
+     * риса пересчитывают в 900 г. История покупок при этом не меняется.
+     */
+    suspend fun updateStock(id: Long, quantity: BigDecimal, unit: String) =
+        dao.updateStock(id, quantity, unit)
 
     /** Магазин заполняется, только если он ещё не указан. */
     suspend fun setStoreIfEmpty(id: Long, store: String) {

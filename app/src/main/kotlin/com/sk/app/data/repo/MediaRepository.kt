@@ -1,5 +1,8 @@
 package com.sk.app.data.repo
 
+import androidx.room.withTransaction
+import com.sk.app.data.db.entity.WatchHistoryEntry
+import com.sk.app.data.db.entity.MediaDiaryProfile
 import com.sk.app.data.db.SkDatabase
 import com.sk.app.data.db.entity.MediaEpisodeEntity
 import com.sk.app.data.db.entity.MediaTitleEntity
@@ -24,6 +27,9 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 
 /** Данные карточки тайтла для сохранения. */
@@ -98,7 +104,10 @@ class MediaRepository(
     private val episodeDao = db.mediaEpisodeDao()
 
     /** Все тайтлы — поток обновляется при каждом изменении. */
-    fun observeTitles(): Flow<List<MediaTitle>> = dao.observeAll().map { list -> list.map { it.toDomain() } }
+    fun observeTitles(): Flow<List<MediaTitle>> = combine(dao.observeAll(), diary.observeProfiles()) { list, profiles ->
+        val priorities = profiles.associate { it.mediaId to it.priority }
+        list.map { it.toDomain().copy(watchPriority = priorities[it.id] ?: 0) }
+    }
 
     /** Все тайтлы разом — для промтов, экспорта и статистики. */
     suspend fun allTitles(): List<MediaTitle> = dao.getAll().map { it.toDomain() }
@@ -128,66 +137,127 @@ class MediaRepository(
         dao.update(current.copy(rating = rating?.takeIf { it in 1..10 }, comment = comment.trim(), updatedAt = now))
     }
 
-    /** Создание или изменение карточки. */
-    suspend fun save(input: MediaTitleInput, now: Long = System.currentTimeMillis()): Long {
-        val title = input.title.trim()
-        require(title.isNotEmpty()) { "Укажите название произведения" }
-        val existing = input.id?.let { dao.getById(it) }
-        val entity = MediaTitleEntity(
-            id = existing?.id ?: 0,
-            title = title,
-            originalTitle = input.originalTitle?.trim()?.takeIf { it.isNotEmpty() },
-            type = input.type.code,
-            year = input.year,
-            genres = input.genres.map { it.trim() }.filter { it.isNotEmpty() },
-            description = input.description.trim(),
-            reason = input.reason.trim(),
-            status = input.status.code,
-            rating = input.rating?.takeIf { it in 1..10 },
-            comment = input.comment.trim(),
-            currentSeason = input.currentSeason,
-            currentEpisode = input.currentEpisode,
-            totalEpisodes = input.totalEpisodes,
-            posterPath = input.posterPath,
-            isFavorite = input.isFavorite,
-            addedAt = existing?.addedAt ?: now,
-            startedAt = input.startedAt,
-            finishedAt = input.finishedAt,
-            updatedAt = now,
-            tmdbId = input.tmdbId,
-            tmdbType = input.tmdbType?.code,
-            backdropPath = input.backdropPath,
-            tmdbPosterPath = input.tmdbPosterPath,
-            voteAverage = input.voteAverage,
-            voteCount = input.voteCount,
-            runtime = input.runtime,
-            originalLanguage = input.originalLanguage,
-            tmdbStatus = input.tmdbStatus,
-            collectionId = input.collectionId,
-            collectionName = input.collectionName,
-            lastSyncedAt = if (input.tmdbId != null) now else existing?.lastSyncedAt,
-            matchCandidates = MediaMatchCodec.encode(input.matchCandidates),
-            imdbId = input.imdbId?.trim()?.takeIf { it.isNotEmpty() },
-            imdbRating = input.imdbRating,
-            imdbVotes = input.imdbVotes,
-            metascore = input.metascore,
-            rottenTomatoes = input.rottenTomatoes,
-            rated = input.rated,
-            released = input.released,
-            director = input.director,
-            actors = input.actors,
-            imdbUrl = input.imdbUrl,
-            omdbPosterUrl = input.omdbPosterUrl,
-            omdbType = input.omdbType?.code,
-            omdbSyncedAt = if (input.imdbId != null) now else existing?.omdbSyncedAt,
-            omdbCandidates = OmdbMatchCodec.encode(input.omdbCandidates)
-        )
-        return if (existing == null) {
-            dao.insert(entity)
-        } else {
-            dao.update(entity)
-            entity.id
+    val diary = db.mediaDiaryDao()
+    private val completion = MutableStateFlow<WatchHistoryEntry?>(null)
+    val pendingWatch = completion.asStateFlow()
+
+    fun dismissWatch(eventId: Long) {
+        if (completion.value?.id == eventId) completion.value = null
+    }
+
+    private suspend fun showWatch(eventId: Long, mediaId: Long) {
+        completion.value = diary.forMedia(mediaId).firstOrNull { it.id == eventId }
+    }
+
+    suspend fun saveWatchImpressions(entry: WatchHistoryEntry, updatePersonalRating: Boolean = false) {
+        db.withTransaction {
+            if (diary.forMedia(entry.mediaId).none { it.id == entry.id }) return@withTransaction
+            diary.update(entry)
+            if (updatePersonalRating) {
+                val title = dao.getById(entry.mediaId) ?: return@withTransaction
+                dao.update(title.copy(rating = entry.rating, updatedAt = System.currentTimeMillis()))
+            }
         }
+    }
+
+    suspend fun updateDiary(id: Long, change: (MediaDiaryProfile) -> MediaDiaryProfile) {
+        db.withTransaction {
+            if (dao.getById(id) != null) {
+                diary.putProfile(change(diary.profile(id) ?: MediaDiaryProfile(id)))
+            }
+        }
+    }
+
+    private suspend fun recordWatch(title: MediaTitleEntity, date: Long?, repeat: Boolean): Long =
+        diary.insert(WatchHistoryEntry(
+            mediaId = title.id, watchedAt = date, isRewatch = repeat,
+            rating = title.rating, review = if (repeat) "" else title.comment,
+            durationMinutes = title.runtime?.takeIf { it > 0 && title.type == MediaType.MOVIE.code }
+        ))
+
+    suspend fun addRewatch(id: Long, date: Long = System.currentTimeMillis()): Long? {
+        val event = db.withTransaction {
+            val title = dao.getById(id) ?: return@withTransaction null
+            val repeat = diary.forMedia(id).isNotEmpty()
+            if (title.status != MediaStatus.WATCHED.code) {
+                dao.update(title.copy(status = MediaStatus.WATCHED.code, finishedAt = date, updatedAt = date))
+            }
+            recordWatch(title, date, repeat)
+        }
+        if (event != null) showWatch(event, id)
+        return event
+    }
+
+    /** Создание или изменение карточки. */
+    suspend fun save(input: MediaTitleInput, now: Long = System.currentTimeMillis(), promptOnWatch: Boolean = false): Long {
+        val (id, event) = db.withTransaction {
+            val title = input.title.trim()
+            require(title.isNotEmpty()) { "Укажите название произведения" }
+            val existing = input.id?.let { dao.getById(it) }
+            val entity = MediaTitleEntity(
+                id = existing?.id ?: 0,
+                title = title,
+                originalTitle = input.originalTitle?.trim()?.takeIf { it.isNotEmpty() },
+                type = input.type.code,
+                year = input.year,
+                genres = input.genres.map { it.trim() }.filter { it.isNotEmpty() },
+                description = input.description.trim(),
+                reason = input.reason.trim(),
+                status = input.status.code,
+                rating = input.rating?.takeIf { it in 1..10 },
+                comment = input.comment.trim(),
+                currentSeason = input.currentSeason,
+                currentEpisode = input.currentEpisode,
+                totalEpisodes = input.totalEpisodes,
+                posterPath = input.posterPath,
+                isFavorite = input.isFavorite,
+                addedAt = existing?.addedAt ?: now,
+                startedAt = input.startedAt,
+                finishedAt = input.finishedAt ?: if (input.status == MediaStatus.WATCHED) {
+                    if (existing?.status == MediaStatus.WATCHED.code) existing.finishedAt else now
+                } else null,
+                updatedAt = now,
+                tmdbId = input.tmdbId ?: existing?.tmdbId,
+                tmdbType = input.tmdbType?.code ?: existing?.tmdbType,
+                backdropPath = input.backdropPath ?: existing?.backdropPath,
+                tmdbPosterPath = input.tmdbPosterPath ?: existing?.tmdbPosterPath,
+                voteAverage = input.voteAverage ?: existing?.voteAverage,
+                voteCount = input.voteCount ?: existing?.voteCount,
+                runtime = input.runtime ?: existing?.runtime,
+                originalLanguage = input.originalLanguage ?: existing?.originalLanguage,
+                tmdbStatus = input.tmdbStatus ?: existing?.tmdbStatus,
+                collectionId = input.collectionId ?: existing?.collectionId,
+                collectionName = input.collectionName ?: existing?.collectionName,
+                lastSyncedAt = if (input.tmdbId != null) now else existing?.lastSyncedAt,
+                matchCandidates = MediaMatchCodec.encode(input.matchCandidates) ?: existing?.matchCandidates,
+                imdbId = input.imdbId?.trim()?.takeIf { it.isNotEmpty() } ?: existing?.imdbId,
+                imdbRating = input.imdbRating ?: existing?.imdbRating,
+                imdbVotes = input.imdbVotes ?: existing?.imdbVotes,
+                metascore = input.metascore ?: existing?.metascore,
+                rottenTomatoes = input.rottenTomatoes ?: existing?.rottenTomatoes,
+                rated = input.rated ?: existing?.rated,
+                released = input.released ?: existing?.released,
+                director = input.director ?: existing?.director,
+                actors = input.actors ?: existing?.actors,
+                imdbUrl = input.imdbUrl ?: existing?.imdbUrl,
+                omdbPosterUrl = input.omdbPosterUrl ?: existing?.omdbPosterUrl,
+                omdbType = input.omdbType?.code ?: existing?.omdbType,
+                omdbSyncedAt = if (input.imdbId != null) now else existing?.omdbSyncedAt,
+                omdbCandidates = OmdbMatchCodec.encode(input.omdbCandidates) ?: existing?.omdbCandidates
+            )
+            val id = if (existing == null) {
+                dao.insert(entity)
+            } else {
+                dao.update(entity)
+                entity.id
+            }
+            val event = if (input.status == MediaStatus.WATCHED && existing?.status != MediaStatus.WATCHED.code) {
+                recordWatch(entity.copy(id = id), entity.finishedAt, diary.forMedia(id).isNotEmpty())
+            } else null
+            id to event
+        }
+        if (promptOnWatch && event != null) showWatch(event, id)
+        return id
     }
 
     /**
@@ -196,25 +266,31 @@ class MediaRepository(
      * Оценка, комментарий, постер и прогресс просмотра при этом сохраняются:
      * меняется только сам статус и связанные с ним даты.
      */
-    suspend fun setStatus(id: Long, status: MediaStatus, now: Long = System.currentTimeMillis()) {
-        val current = dao.getById(id) ?: return
-        val startedAt = when (status) {
-            MediaStatus.WATCHED -> current.startedAt ?: now
-            MediaStatus.WATCHING -> current.startedAt ?: now
-            MediaStatus.PLANNED, MediaStatus.DEFERRED, MediaStatus.DROPPED -> null
-        }
-        val finishedAt = when (status) {
-            MediaStatus.WATCHED -> now
-            else -> null
-        }
-        dao.update(
-            current.copy(
-                status = status.code,
-                startedAt = startedAt,
-                finishedAt = finishedAt,
-                updatedAt = now
+    suspend fun setStatus(id: Long, status: MediaStatus, now: Long = System.currentTimeMillis()): Long? {
+        val event = db.withTransaction {
+            val current = dao.getById(id) ?: return@withTransaction null
+            if (current.status == status.code) return@withTransaction null
+            val startedAt = when (status) {
+                MediaStatus.WATCHED -> current.startedAt ?: now
+                MediaStatus.WATCHING -> current.startedAt ?: now
+                MediaStatus.PLANNED, MediaStatus.DEFERRED, MediaStatus.DROPPED -> null
+            }
+            val finishedAt = when (status) {
+                MediaStatus.WATCHED -> now
+                else -> null
+            }
+            dao.update(
+                current.copy(
+                    status = status.code,
+                    startedAt = startedAt,
+                    finishedAt = finishedAt,
+                    updatedAt = now
+                )
             )
-        )
+            if (status == MediaStatus.WATCHED) recordWatch(current, now, diary.forMedia(id).isNotEmpty()) else null
+        }
+        if (event != null) showWatch(event, id)
+        return event
     }
 
     /** Отметка «избранное» — независимо от статуса просмотра. */
@@ -407,7 +483,7 @@ class MediaRepository(
             linkToOmdb(existing.id, work, now = now)
             return@withLock existing.id
         }
-        val id = save(work.toInput(status = status), now = now)
+        val id = save(work.toInput(status = status), now = now, promptOnWatch = true)
         val poster = fetchOmdbPoster(work, id)
         if (poster != null) {
             val current = dao.getById(id) ?: return@withLock id

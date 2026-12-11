@@ -18,6 +18,8 @@ class BootReceiver : BroadcastReceiver() {
         CoroutineScope(Dispatchers.IO).launch {
             try {
                 TimerScheduler.rescheduleAll(appContext)
+                // Напоминания об обязательных платежах тоже живут в фоне.
+                com.sk.app.finance.FinancePaymentScheduler.rescheduleAll(appContext)
             } finally {
                 pendingResult.finish()
             }

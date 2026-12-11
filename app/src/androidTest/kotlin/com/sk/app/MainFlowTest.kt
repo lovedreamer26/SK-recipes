@@ -1,6 +1,7 @@
 package com.sk.app
 
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasText
@@ -60,9 +61,24 @@ class MainFlowTest {
     fun главныйЭкранПоказываетТематическиеРазделы() {
         composeRule.onAllNodesWithText("Кухня").onFirst().assertExists()
         composeRule.onAllNodesWithText("Финансы").onFirst().assertExists()
-        composeRule.onAllNodesWithText("Досуг").onFirst().assertExists()
-        // Раздел «Финансы» пока заготовка.
-        composeRule.onAllNodesWithText("В разработке").onFirst().assertExists()
+        // Раздел «Финансы» больше не заготовка.
+        composeRule.onAllNodesWithText("В разработке").assertCountEquals(0)
+        // Нижние карточки главного экрана могут быть за пределами экрана.
+        scrollUntilVisible("Что посмотреть?")
+        composeRule.onAllNodesWithText("Что посмотреть?").onFirst().assertExists()
+    }
+
+    @Test
+    fun открываетсяРазделФинансов() {
+        openAppSection("Финансы")
+        composeRule.onAllNodesWithText("Текущие средства").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Кошелёк").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Обязательные платежи").onFirst().assertExists()
+        // Нижние карточки раздела находятся за пределами экрана.
+        scrollUntilVisible("Статистика")
+        composeRule.onAllNodesWithText("Статистика").onFirst().assertExists()
+        scrollUntilVisible("Планирование бюджета")
+        composeRule.onAllNodesWithText("Планирование бюджета").onFirst().assertExists()
     }
 
     @Test
@@ -73,20 +89,19 @@ class MainFlowTest {
 
     @Test
     fun открываетсяРазделДосуга() {
-        openAppSection("Досуг")
-        composeRule.onAllNodesWithText("Что посмотреть?").onFirst().assertExists()
+        scrollUntilVisible("Что посмотреть?")
+        openAppSection("Что посмотреть?")
+        // Раздел открывается сразу на поиске по базе кино.
+        composeRule.onAllNodesWithText("Поиск").onFirst().assertExists()
     }
 
     @Test
     fun открываетсяКоллекцияПроизведений() {
-        openAppSection("Досуг")
-        composeRule.onNodeWithContentDescription("Открыть инструмент Что посмотреть?").performClick()
-        composeRule.waitForIdle()
-        composeRule.onAllNodesWithText("Поиск по названию").onFirst().assertExists()
-        // Вкладки статусов подписаны «Статус · количество», поэтому ищем по подстроке.
-        composeRule.onAllNodesWithText("Посмотрел", substring = true).onFirst().assertExists()
-        composeRule.onAllNodesWithText("Хочу посмотреть", substring = true).onFirst().assertExists()
-        composeRule.onAllNodesWithText("В процессе", substring = true).onFirst().assertExists()
+        scrollUntilVisible("Что посмотреть?")
+        openAppSection("Что посмотреть?")
+        // Два личных списка доступны в нижней панели раздела.
+        composeRule.onAllNodesWithText("Хочу посмотреть").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Посмотрел").onFirst().assertExists()
     }
 
     @Test

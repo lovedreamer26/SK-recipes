@@ -350,6 +350,7 @@ fun WatchTitleDetailScreen(
         InfoRow("Актёры", current.actors)
         InfoRow("Моя оценка", current.rating?.let { "$it из 10" })
         InfoRow("Мой комментарий", current.comment.takeIf { it.isNotBlank() })
+        DiaryTitleSection(current)
         InfoRow("Rotten Tomatoes", current.rottenTomatoes)
         InfoRow("Metacritic", current.metascore)
         InfoRow("IMDb ID", current.imdbId)

@@ -3,4 +3,7 @@
     <string name="app_name">SK</string>
     <string name="notification_channel_timers_name">Кухонные таймеры</string>
     <string name="notification_channel_timers_desc">Уведомления об окончании таймеров приготовления</string>
+    <string name="notification_channel_finance_name">Обязательные платежи</string>
+    <string name="notification_channel_finance_desc">Уведомления о наступающих сроках обязательных платежей</string>
+    <string name="notification_finance_payment_title">Приближается платёж</string>
 </resources>

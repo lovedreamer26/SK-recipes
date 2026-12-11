@@ -59,6 +59,15 @@ interface ProductDao {
     suspend fun updatePack(id: Long, quantity: java.math.BigDecimal, unit: String)
 
     /**
+     * Фактический запас продукта.
+     *
+     * Меняется только сам запас: упаковка, цена и история покупок остаются
+     * прежними.
+     */
+    @Query("UPDATE products SET stockQuantity = :quantity, stockUnit = :unit WHERE id = :id")
+    suspend fun updateStock(id: Long, quantity: java.math.BigDecimal, unit: String)
+
+    /**
      * Магазин заполняется, только если он ещё не указан.
      *
      * Так цена, присланная другим пользователем, дополняет карточку товара,

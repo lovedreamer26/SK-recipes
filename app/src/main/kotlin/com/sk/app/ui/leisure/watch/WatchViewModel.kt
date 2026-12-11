@@ -3,7 +3,6 @@ package com.sk.app.ui.leisure.watch
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.sk.app.AppContainer
-import com.sk.app.data.repo.MediaTitleInput
 import com.sk.app.data.repo.toInput
 import com.sk.app.data.tmdb.TmdbCollectionRef
 import com.sk.app.data.tmdb.TmdbMapper
@@ -96,44 +95,8 @@ class WatchViewModel(private val container: AppContainer) : ViewModel() {
 
     /** Обновление личной оценки и комментария. */
     fun updatePersonal(id: Long, rating: Int?, comment: String) {
-        viewModelScope.launch {
-            val current = container.media.get(id) ?: return@launch
-            container.media.save(
-                MediaTitleInput(
-                    id = current.id,
-                    title = current.title,
-                    originalTitle = current.originalTitle,
-                    type = current.type,
-                    year = current.year,
-                    genres = current.genres,
-                    description = current.description,
-                    reason = current.reason,
-                    status = current.status,
-                    rating = rating,
-                    comment = comment,
-                    currentSeason = current.currentSeason,
-                    currentEpisode = current.currentEpisode,
-                    totalEpisodes = current.totalEpisodes,
-                    posterPath = current.posterPath,
-                    isFavorite = current.isFavorite,
-                    startedAt = current.startedAt,
-                    finishedAt = current.finishedAt,
-                    tmdbId = current.tmdbId,
-                    tmdbType = current.tmdbType,
-                    backdropPath = current.backdropPath,
-                    voteAverage = current.voteAverage,
-                    voteCount = current.voteCount,
-                    runtime = current.runtime,
-                    originalLanguage = current.originalLanguage,
-                    tmdbStatus = current.tmdbStatus,
-                    collectionId = current.collectionId,
-                    collectionName = current.collectionName,
-                    matchCandidates = current.matchCandidates
-                )
-            )
-        }
+        viewModelScope.launch { container.media.updatePersonal(id, rating, comment) }
     }
-
     /** Добавление произведения из TMDB в коллекцию. */
     suspend fun addWork(work: MediaWork, status: MediaStatus = MediaStatus.PLANNED): Long =
         container.media.createFromWork(work, status)

@@ -27,7 +27,10 @@ class OmdbMigrationTest {
             db.execSQL("INSERT INTO media_titles (id,title,originalTitle,type,year,genres,description,reason,status,rating,comment,isFavorite,addedAt,updatedAt,tmdbId,posterPath) VALUES (1,'Матрица','The Matrix','movie',1999,'[\"фантастика\"]','Описание','Совет','watched',10,'Личный комментарий',1,100,200,603,'/local/poster.jpg')")
         }
         helper.runMigrationsAndValidate(name, 9, true, SkDatabase.MIGRATION_8_9).close()
-        fun open() = Room.databaseBuilder(context, SkDatabase::class.java, name).build()
+        fun open() = Room.databaseBuilder(context, SkDatabase::class.java, name)
+            .addMigrations(SkDatabase.MIGRATION_9_10, SkDatabase.MIGRATION_10_11,
+ SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13)
+            .build()
         try {
             var db = open()
             try {

@@ -17,6 +17,12 @@ out/
 !dist/SK-1.6.0-release.apk
 !dist/SK-1.7.0-release.apk
 !dist/SK-1.7.1-release.apk
+!dist/SK-1.10.0-release.apk
+!dist/SK-1.10.0-debug.apk
+!dist/SK-1.11.0-release.apk
+!dist/SK-1.11.0-debug.apk
+!dist/SK-1.12.0-release.apk
+!dist/SK-1.12.0-debug.apk
 
 # ...а архивы релизов собираются локально и публикуются в GitHub Releases,
 # в репозитории им не место (весят по 30+ МБ)
@@ -24,6 +30,9 @@ dist/*.zip
 
 # ...контрольная сумма архива хранится рядом с ним отдельным файлом
 !dist/SK-v1.7.1-source-and-release.zip.sha256
+!dist/SK-v1.10.0-source-and-release.zip.sha256
+!dist/SK-v1.11.0-source-and-release.zip.sha256
+!dist/SK-v1.12.0-source-and-release.zip.sha256
 
 # Gradle
 .gradle/

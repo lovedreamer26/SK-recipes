@@ -181,7 +181,12 @@ private fun SectionCard(section: AppSection, onClick: () -> Unit) {
 }
 
 /** Разделы приложения. */
-fun defaultSections(kitchenRoute: String, leisureRoute: String, purchasesRoute: String): List<AppSection> = listOf(
+fun defaultSections(
+    kitchenRoute: String,
+    leisureRoute: String,
+    purchasesRoute: String,
+    financeRoute: String
+): List<AppSection> = listOf(
     AppSection(
         route = kitchenRoute,
         title = "Кухня",
@@ -197,13 +202,11 @@ fun defaultSections(kitchenRoute: String, leisureRoute: String, purchasesRoute: 
         accent = SectionAccents.Purchases
     ),
     AppSection(
-        route = null,
+        route = financeRoute,
         title = "Финансы",
-        description = "Учёт расходов, бюджеты и финансовые цели",
+        description = "Кошелёк, доходы, расходы, обязательные платежи, бюджет и статистика",
         icon = Icons.Filled.Payments,
-        accent = SectionAccents.Finance,
-        enabled = false,
-        badge = "В разработке"
+        accent = SectionAccents.Finance
     ),
     AppSection(
         route = leisureRoute,

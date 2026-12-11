@@ -188,7 +188,8 @@ class MediaEditorViewModel(
                         isFavorite = current.isFavorite,
                         startedAt = current.startedAt,
                         finishedAt = current.finishedAt
-                    )
+                    ),
+                    promptOnWatch = true
                 )
             }.onSuccess { id ->
                 update { copy(isWorking = false, savedId = id) }

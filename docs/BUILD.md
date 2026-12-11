@@ -66,6 +66,11 @@ SK_KEY_PASSWORD=…
 Если параметры не заданы, сборка пройдёт без подписи — APK будет непригоден для
 установки на устройство (Android отклонит его), но подготовится к сборке.
 
+Путь к ключу можно писать с обратными слэшами или с прямыми: сборка приводит его
+к единому виду. Формат `.properties` обратный слэш «съедает», поэтому в файле
+надёжнее писать `C:/path/to/sk-release.jks` — иначе Gradle не найдёт файл ключа
+и соберёт неподписанный APK.
+
 ### Проверка подписи
 
 ```bash
@@ -86,14 +91,33 @@ sha256sum app/build/outputs/apk/release/app-release.apk
 |---|---|
 | Debug APK | `app/build/outputs/apk/debug/app-debug.apk` |
 | Release APK | `app/build/outputs/apk/release/app-release.apk` |
-| Схема базы | `app/schemas/com.sk.app.data.db.SkDatabase/1.json` |
+| Схема базы | `app/schemas/com.sk.app.data.db.SkDatabase/12.json` |
 | Отчёт тестов | `app/build/reports/tests/testDebugUnitTest/index.html` |
 
 Релизная сборка включает R8 (минификация и обфускация) и shrinkResources.
 
 ---
 
-## 5. Полезные команды диагностики
+## 5. Архив релиза
+
+Релиз — это исходный код проекта плюс собранный APK. Собирается архив
+`dist/SK-v<версия>-source-and-release.zip`, рядом кладётся контрольная сумма
+`dist/SK-v<версия>-source-and-release.zip.sha256`.
+
+В архив входят:
+
+- корневые файлы проекта (`.gitignore`, `CHANGELOG.md`, `LICENSE`, `README.md`,
+  `SK_Development_History.md`, `build.gradle.kts`, `gradle.properties`,
+  `settings.gradle.kts`);
+- папки `app/`, `docs/`, `gradle/`, `scripts/`;
+- `dist/` с APK текущей версии.
+
+В архив **не** попадают каталоги сборки (`build/`, `.gradle/`, `.kotlin/`),
+`local.properties` и старые архивы релизов.
+
+---
+
+## 6. Полезные команды диагностики
 
 ```bash
 ./gradlew assembleRelease --info        # подробный лог
@@ -103,7 +127,7 @@ sha256sum app/build/outputs/apk/release/app-release.apk
 
 ---
 
-## 6. Особенности сборки в этом окружении
+## 7. Особенности сборки в этом окружении
 
 Внешние зависимости (AGP, Kotlin, Compose, Room) загружаются из Google Maven и Maven Central —
 для первой сборки нужен доступ в интернет. После загрузки сборка работает офлайн

@@ -90,6 +90,15 @@ fun WatchApp(
                             Icon(Icons.Filled.MoreVert, contentDescription = "Ещё")
                         }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
+
+                            listOf("collection" to "Моя коллекция", "lists" to "Подборки",
+                                "manual" to "Ручной поиск", "history" to "История просмотров",
+                                "statistics" to "Личная статистика").forEach { (tool, label) ->
+                                DropdownMenuItem(text = { Text(label) }, onClick = {
+                                    menuOpen = false
+                                    onOpenTool(tool)
+                                })
+                            }
                             DropdownMenuItem(
                                 text = { Text("Добавить вручную") },
                                 onClick = {

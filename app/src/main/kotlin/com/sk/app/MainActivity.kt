@@ -38,6 +38,18 @@ import com.sk.app.ui.create.ChatGptScreen
 import com.sk.app.ui.create.CreateScreen
 import com.sk.app.ui.create.PasteResponseScreen
 import com.sk.app.ui.create.decodeDraft
+import com.sk.app.ui.finance.FinanceBudgetPlanScreen
+import com.sk.app.ui.finance.FinanceBudgetScreen
+import com.sk.app.ui.finance.FinanceCategoryScreen
+import com.sk.app.ui.finance.FinanceExpensesScreen
+import com.sk.app.ui.finance.FinanceHomeScreen
+import com.sk.app.ui.finance.FinanceIncomeScreen
+import com.sk.app.ui.finance.FinancePaymentEditorScreen
+import com.sk.app.ui.finance.FinancePaymentsScreen
+import com.sk.app.ui.finance.FinanceSettingsScreen
+import com.sk.app.ui.finance.FinanceStatsScreen
+import com.sk.app.ui.finance.FinanceTransactionScreen
+import com.sk.app.ui.finance.FinanceWalletScreen
 import com.sk.app.ui.home.HomeScreen
 import com.sk.app.ui.home.defaultSections
 import com.sk.app.ui.leisure.watchlist.BulkAddScreen
@@ -48,6 +60,16 @@ import com.sk.app.ui.leisure.watchlist.MediaStatsScreen
 import com.sk.app.ui.leisure.watchlist.QuickAddScreen
 import com.sk.app.ui.leisure.watchlist.RandomPickScreen
 import com.sk.app.ui.leisure.watchlist.RecommendScreen
+import com.sk.app.ui.leisure.watch.ManualMovieSearchScreen
+import com.sk.app.ui.leisure.watch.SharedMovieScreen
+import com.sk.app.ui.leisure.watch.WatchHistoryScreen
+import com.sk.app.ui.leisure.watch.WatchStatisticsScreen
+import com.sk.app.ui.leisure.watch.WatchCompletionPrompt
+import com.sk.app.ui.leisure.watch.WatchCollectionScreen
+import com.sk.app.ui.leisure.watch.WatchListsScreen
+import com.sk.app.ui.leisure.watch.WatchViewModel
+import com.sk.app.ui.common.skViewModel
+import com.sk.app.domain.MoviePlatforms
 import com.sk.app.ui.leisure.watch.WatchApp
 import com.sk.app.ui.leisure.watch.WatchOmdbDetailScreen
 import com.sk.app.ui.leisure.watch.WatchSettingsScreen
@@ -118,7 +140,12 @@ class MainActivity : ComponentActivity() {
         val text = intent.getStringExtra(android.content.Intent.EXTRA_TEXT) ?: return
         val url = com.sk.app.domain.PurchaseLink.extractUrl(text)
         val marketplace = url?.let { com.sk.app.domain.PurchaseLink.detect(it) }
-        if (marketplace != null) {
+        if (MoviePlatforms.url(text) != null) {
+            val subject = intent.getStringExtra(android.content.Intent.EXTRA_SUBJECT)
+            container.sharedMovie.value = if (MoviePlatforms.sharedTitle(text).isBlank() && !subject.isNullOrBlank()) {
+                "$subject\n$text"
+            } else text
+        } else if (marketplace != null) {
             container.purchaseShareSession.setPendingLink(text)
         } else {
             container.shareSession.setPendingText(text)
@@ -153,6 +180,12 @@ fun SkApp() {
         }
     }
 
+    LaunchedEffect(Unit) {
+        container.sharedMovie.collect { text ->
+            if (text != null) navController.navigate(Routes.WATCH_SHARE) { launchSingleTop = true }
+        }
+    }
+    WatchCompletionPrompt()
     // Ссылка на товар из меню «Поделиться»: открываем импорт раздела «Покупки».
     LaunchedEffect(Unit) {
         container.purchaseShareSession.pendingLink.collect { text ->
@@ -204,11 +237,128 @@ fun SkApp() {
         ) {
             composable(Routes.HOME) {
                 HomeScreen(
-                    sections = defaultSections(Routes.KITCHEN_CATALOGS, Routes.LEISURE, Routes.PURCHASES),
+                    sections = defaultSections(
+                        Routes.KITCHEN_CATALOGS,
+                        Routes.LEISURE,
+                        Routes.PURCHASES,
+                        Routes.FINANCE
+                    ),
                     onOpenSection = { section ->
                         section.route?.let { navController.navigate(it) }
                     },
                     onOpenSettings = { navController.navigate(Routes.KITCHEN_SETTINGS) }
+                )
+            }
+
+            // --------------------------------------------------------- финансы
+
+            composable(Routes.FINANCE) {
+                FinanceHomeScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenWallet = { navController.navigate(Routes.FINANCE_WALLET) },
+                    onOpenIncome = { navController.navigate(Routes.FINANCE_INCOME) },
+                    onOpenExpenses = { navController.navigate(Routes.FINANCE_EXPENSES) },
+                    onOpenPayments = { navController.navigate(Routes.FINANCE_PAYMENTS) },
+                    onOpenBudget = { navController.navigate(Routes.FINANCE_BUDGETS) },
+                    onOpenStats = { navController.navigate(Routes.FINANCE_STATS) },
+                    onOpenSettings = { navController.navigate(Routes.FINANCE_SETTINGS) }
+                )
+            }
+
+            composable(Routes.FINANCE_WALLET) {
+                FinanceWalletScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTransaction = { navController.navigate(Routes.financeTransaction(it)) }
+                )
+            }
+
+            composable(Routes.FINANCE_INCOME) {
+                FinanceIncomeScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTransaction = { navController.navigate(Routes.financeTransaction(it)) }
+                )
+            }
+
+            composable(Routes.FINANCE_EXPENSES) {
+                FinanceExpensesScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTransaction = { navController.navigate(Routes.financeTransaction(it)) },
+                    onOpenCategories = { navController.navigate(Routes.FINANCE_CATEGORIES) }
+                )
+            }
+
+            composable(Routes.FINANCE_CATEGORIES) {
+                FinanceCategoryScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.FINANCE_PAYMENTS) {
+                FinancePaymentsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenTemplate = { navController.navigate(Routes.financePaymentEditor(it)) }
+                )
+            }
+
+            composable(
+                route = Routes.FINANCE_PAYMENT_EDITOR,
+                arguments = listOf(
+                    navArgument("templateId") { type = NavType.LongType; defaultValue = -1L }
+                )
+            ) { entry ->
+                val raw = entry.arguments?.getLong("templateId") ?: -1L
+                FinancePaymentEditorScreen(
+                    templateId = if (raw > 0) raw else null,
+                    onBack = { navController.popBackStack() },
+                    onSaved = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.FINANCE_BUDGETS) {
+                FinanceBudgetScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenPlan = { navController.navigate(Routes.financeBudgetPlan(it)) }
+                )
+            }
+
+            composable(
+                route = Routes.FINANCE_BUDGET_PLAN,
+                arguments = listOf(navArgument("planId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("planId") ?: 0L
+                FinanceBudgetPlanScreen(
+                    planId = id,
+                    onBack = { navController.popBackStack() }
+                )
+            }
+
+            composable(Routes.FINANCE_STATS) {
+                FinanceStatsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenExpenses = { navController.navigate(Routes.FINANCE_EXPENSES) }
+                )
+            }
+
+            composable(Routes.FINANCE_SETTINGS) {
+                FinanceSettingsScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenCategories = { navController.navigate(Routes.FINANCE_CATEGORIES) }
+                )
+            }
+
+            composable(
+                route = Routes.FINANCE_TRANSACTION,
+                arguments = listOf(navArgument("transactionId") { type = NavType.LongType })
+            ) { entry ->
+                val id = entry.arguments?.getLong("transactionId") ?: 0L
+                FinanceTransactionScreen(
+                    transactionId = id,
+                    onBack = { navController.popBackStack() },
+                    onOpenOrigin = { origin, _ ->
+                        when (origin) {
+                            "payment" -> navController.navigate(Routes.FINANCE_PAYMENTS)
+                            "kitchen" -> navController.navigate(Routes.KITCHEN_SHOPPING)
+                            else -> navController.popBackStack()
+                        }
+                    }
                 )
             }
 
@@ -328,6 +478,11 @@ fun SkApp() {
                             "recommend" -> Routes.MEDIA_RECOMMEND
                             "import" -> Routes.MEDIA_IMPORT
                             "export" -> Routes.MEDIA_EXPORT
+                            "manual" -> Routes.WATCH_MANUAL
+                            "history" -> Routes.WATCH_HISTORY
+                            "statistics" -> Routes.WATCH_STATISTICS
+                            "lists" -> Routes.WATCH_LISTS
+                            "collection" -> Routes.WATCH_COLLECTION
                             else -> Routes.MEDIA_QUICK_ADD
                         }
                         navController.navigate(route)
@@ -355,6 +510,36 @@ fun SkApp() {
                 WatchOmdbDetailScreen(imdbId = imdbId)
             }
 
+            composable(Routes.WATCH_MANUAL) { ManualMovieSearchScreen { navController.popBackStack() } }
+            composable(Routes.WATCH_HISTORY) {
+                WatchHistoryScreen({ navController.popBackStack() }) { navController.navigate(Routes.watchTitle(it)) }
+            }
+            composable(Routes.WATCH_STATISTICS) {
+                WatchStatisticsScreen({ navController.popBackStack() }) { navController.navigate(Routes.watchTitle(it)) }
+            }
+            composable(Routes.WATCH_COLLECTION) {
+                val vm = skViewModel { WatchViewModel(it) }
+                val state by vm.state.collectAsStateWithLifecycle()
+                WatchCollectionScreen(state, vm, { navController.navigate(Routes.watchTitle(it)) })
+            }
+            composable(Routes.WATCH_LISTS) {
+                val vm = skViewModel { WatchViewModel(it) }
+                val state by vm.state.collectAsStateWithLifecycle()
+                WatchListsScreen(state, vm, { navController.navigate(Routes.watchTitle(it)) })
+            }
+            composable(Routes.WATCH_SHARE) {
+                val text by container.sharedMovie.collectAsStateWithLifecycle()
+                text?.let { shared ->
+                    SharedMovieScreen(shared,
+                        onBack = { container.sharedMovie.value = null; navController.popBackStack() },
+                        onManualSearch = { navController.navigate(Routes.WATCH_MANUAL) },
+                        onSaved = { id ->
+                            container.sharedMovie.value = null
+                            navController.popBackStack()
+                            navController.navigate(Routes.watchTitle(id))
+                        })
+                }
+            }
             composable(Routes.WATCH_SETTINGS) {
                 WatchSettingsScreen(onBack = { navController.popBackStack() })
             }
@@ -671,7 +856,10 @@ fun SkApp() {
                     ShoppingListScreen(
                         listId = id,
                         onBack = { navController.popBackStack() },
-                        onAddFromRecipe = { navController.navigate(Routes.KITCHEN_CATALOGS) }
+                        onAddFromRecipe = { navController.navigate(Routes.KITCHEN_CATALOGS) },
+                        onOpenExpense = { transactionId ->
+                            navController.navigate(Routes.financeTransaction(transactionId))
+                        }
                     )
                 } else {
                     ShoppingListsScreen(
