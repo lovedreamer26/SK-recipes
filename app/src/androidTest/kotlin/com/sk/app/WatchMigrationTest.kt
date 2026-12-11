@@ -63,7 +63,7 @@ class WatchMigrationTest {
                 SkDatabase.MIGRATION_5_6,
                 SkDatabase.MIGRATION_6_7,
                 SkDatabase.MIGRATION_7_8
-            )
+            , SkDatabase.MIGRATION_8_9)
             .build()
         db.openHelper.writableDatabase
         return db

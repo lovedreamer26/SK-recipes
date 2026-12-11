@@ -13,6 +13,7 @@ import com.sk.app.data.db.dao.MediaDao
 import com.sk.app.data.db.dao.MediaEpisodeDao
 import com.sk.app.data.db.dao.MediaFranchiseDao
 import com.sk.app.data.db.dao.MediaListDao
+import com.sk.app.data.db.dao.OmdbCacheDao
 import com.sk.app.data.db.dao.ProductDao
 import com.sk.app.data.db.dao.PurchaseDao
 import com.sk.app.data.db.dao.ReceiptDao
@@ -28,6 +29,7 @@ import com.sk.app.data.db.entity.MediaFranchiseItemEntity
 import com.sk.app.data.db.entity.MediaListEntity
 import com.sk.app.data.db.entity.MediaListItemEntity
 import com.sk.app.data.db.entity.MediaTitleEntity
+import com.sk.app.data.db.entity.OmdbCacheEntity
 import com.sk.app.data.db.entity.ProductAliasEntity
 import com.sk.app.data.db.entity.ProductCategoryEntity
 import com.sk.app.data.db.entity.ProductEntity
@@ -89,9 +91,10 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         MediaEpisodeEntity::class,
         MediaFranchiseEntity::class,
         MediaFranchiseItemEntity::class,
-        TmdbCacheEntity::class
+        TmdbCacheEntity::class,
+        OmdbCacheEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -108,6 +111,7 @@ abstract class SkDatabase : RoomDatabase() {
     abstract fun mediaEpisodeDao(): MediaEpisodeDao
     abstract fun mediaFranchiseDao(): MediaFranchiseDao
     abstract fun tmdbCacheDao(): TmdbCacheDao
+    abstract fun omdbCacheDao(): OmdbCacheDao
     abstract fun purchaseDao(): PurchaseDao
 
     companion object {
@@ -552,6 +556,43 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        /**
+         * Переход к разделу «Что посмотреть?» на базе кино OMDb.
+         *
+         * Переход неразрушающий: прежние карточки, статусы, оценки, комментарии,
+         * избранное, подборки и прогресс просмотра остаются на месте. В
+         * `media_titles` добавляются только необязательные поля OMDb, а рядом
+         * появляется таблица кэша ответов. Данные TMDB не удаляются: связь с
+         * этой базой отключается в интерфейсе, но остаётся в базе.
+         */
+        val MIGRATION_8_9 = object : Migration(8, 9) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `imdbId` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `imdbRating` REAL")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `imdbVotes` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `metascore` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `rottenTomatoes` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `rated` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `released` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `director` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `actors` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `imdbUrl` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `omdbPosterUrl` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `omdbType` TEXT")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `omdbSyncedAt` INTEGER")
+                db.execSQL("ALTER TABLE `media_titles` ADD COLUMN `omdbCandidates` TEXT")
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_media_titles_imdbId` ON `media_titles` (`imdbId`)"
+                )
+
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `omdb_cache` (" +
+                        "`cacheKey` TEXT NOT NULL, `kind` TEXT NOT NULL, `payload` TEXT NOT NULL, " +
+                        "`fetchedAt` INTEGER NOT NULL, PRIMARY KEY(`cacheKey`))"
+                )
+            }
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
                 .addMigrations(
@@ -561,7 +602,8 @@ abstract class SkDatabase : RoomDatabase() {
                     MIGRATION_4_5,
                     MIGRATION_5_6,
                     MIGRATION_6_7,
-                    MIGRATION_7_8
+                    MIGRATION_7_8,
+                    MIGRATION_8_9
                 )
                 .build()
     }

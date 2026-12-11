@@ -1,0 +1,7 @@
+// Local test build only. The production signing key is not available.
+gradle.beforeProject { project ->
+    project.plugins.withId('com.android.application') {
+        project.android.buildTypes.getByName('release').signingConfig =
+            project.android.signingConfigs.getByName('debug')
+    }
+}

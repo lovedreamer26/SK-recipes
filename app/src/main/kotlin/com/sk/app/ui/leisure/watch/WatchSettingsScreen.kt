@@ -8,215 +8,104 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Button
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.TextLinkStyles
-import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.style.TextDecoration
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.ui.common.openExternalUrl
 import com.sk.app.ui.common.skViewModel
-import kotlinx.coroutines.launch
 
-/** Адрес страницы, где выдают ключ TMDB. */
-private const val TMDB_API_URL = "https://www.themoviedb.org/settings/api"
+private const val PROJECT_DESCRIPTION = "Personal non-commercial Android application for searching movies and TV shows, viewing IMDb ratings, and managing a personal watchlist."
 
-/** Адрес регистрации в TMDB. */
-private const val TMDB_SIGNUP_URL = "https://www.themoviedb.org/signup"
-
-/**
- * Настройки раздела «Что посмотреть?».
- *
- * Здесь задаётся собственный ключ TMDB и язык данных. Ключ хранится
- * отдельно от коллекции и не попадает ни в резервную копию, ни в экспорт.
- */
-@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+/** Инструкция доступна при первом подключении и из настроек раздела. */
 @Composable
-fun WatchSettingsScreen(onBack: () -> Unit) {
-    val viewModel = skViewModel(key = "watch-settings") { WatchViewModel(it) }
+fun WatchSettingsScreen(onBack: () -> Unit, modifier: Modifier = Modifier) {
+    val viewModel = skViewModel(key = "watch-omdb-settings") { WatchOmdbSettingsViewModel(it) }
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val scope = rememberCoroutineScope()
     val context = LocalContext.current
-
+    val clipboard = LocalClipboardManager.current
+    // Ключ не сохраняется в savedInstanceState или в истории навигации.
     var key by remember { mutableStateOf("") }
-    var checkResult by remember { mutableStateOf<String?>(null) }
-    var checking by remember { mutableStateOf(false) }
-
-    val linkColor = MaterialTheme.colorScheme.primary
-    val signupLink: AnnotatedString = remember(linkColor) {
-        buildAnnotatedString {
-            append("Нет аккаунта? ")
-            withLink(
-                link = LinkAnnotation.Url(
-                    url = TMDB_SIGNUP_URL,
-                    styles = TextLinkStyles(
-                        style = SpanStyle(
-                            color = linkColor,
-                            textDecoration = TextDecoration.Underline
-                        )
-                    )
+    var step by rememberSaveable { mutableStateOf(1) }
+    var copied by remember { mutableStateOf(false) }
+    Column(
+        modifier = modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        Text("Подключение OMDb", style = MaterialTheme.typography.titleLarge)
+        Text("Шаг $step из 5", style = MaterialTheme.typography.labelLarge)
+        when (step) {
+            1 -> {
+                Text("Знакомство с сервисом", style = MaterialTheme.typography.titleMedium)
+                Text("OMDb помогает искать фильмы и сериалы, включая анимацию и аниме, получать описания, постеры и рейтинги IMDb. Бесплатный тариф FREE — 1000 запросов в сутки. Контент предоставляется по лицензии CC BY-NC 4.0 для некоммерческого использования с указанием источника.")
+                Text("Поиск по русским названиям использует Wikidata. Если нужного фильма нет, уточните название, добавьте год или укажите IMDb ID.")
+                OutlinedButton(onClick = { openExternalUrl(context, "https://www.omdbapi.com/") }) { Text("Официальный сайт OMDb") }
+            }
+            2 -> {
+                Text("Получение API-ключа", style = MaterialTheme.typography.titleMedium)
+                Text("Откройте форму по кнопке ниже. В Account Type выберите FREE! (1,000 daily limit). Укажите Email, First Name (имя), Last Name (фамилию). В поле Use опишите назначение приложения и нажмите Submit. Отдельный аккаунт или подписка Patreon для бесплатного ключа не нужны.")
+                OutlinedButton(onClick = { openExternalUrl(context, "https://www.omdbapi.com/apikey.aspx") }) { Text("Открыть форму получения ключа") }
+                Text("Готовое описание для поля Use:", style = MaterialTheme.typography.labelLarge)
+                Text(PROJECT_DESCRIPTION)
+                OutlinedButton(onClick = { clipboard.setText(AnnotatedString(PROJECT_DESCRIPTION)); copied = true }) {
+                    Text(if (copied) "Описание скопировано" else "Скопировать описание")
+                }
+                Text("После заполнения формы вернитесь в SK через список открытых приложений. Этот шаг останется открытым.")
+            }
+            3 -> {
+                Text("Письмо и активация", style = MaterialTheme.typography.titleMedium)
+                Text("Откройте письмо OMDb на указанной почте. Перейдите по ссылке активации из письма, затем скопируйте API-ключ. До активации сервис может отклонять запросы.")
+                Text("Если письма нет, проверьте папку «Спам». На сайте предупреждают о задержках для Yahoo и Microsoft (Outlook, Hotmail, Live). Если прошло больше часа, воспользуйтесь ссылкой Contact на сайте OMDb.")
+                Text("Вернитесь в SK и перейдите к вводу ключа. Пароль от почты приложению не нужен.")
+            }
+            4 -> {
+                Text("Ввод ключа", style = MaterialTheme.typography.titleMedium)
+                Text("Ключ хранится только на устройстве и не входит в экспорт или резервную копию. Списки «Хочу посмотреть» и «Посмотрел» доступны без ключа и без интернета.")
+                OutlinedTextField(
+                    value = key, onValueChange = { key = it }, modifier = Modifier.fillMaxWidth(),
+                    label = { Text("API-ключ OMDb") }, singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(), enabled = !state.isChecking
                 )
-            ) {
-                append("Зарегистрируйтесь на themoviedb.org/signup")
-            }
-            append(" — это бесплатно и занимает минуту.")
-        }
-    }
-
-    LaunchedEffect(state.tmdb.apiKey) {
-        if (key.isBlank() && state.tmdb.apiKey.isNotBlank()) key = state.tmdb.apiKey
-    }
-
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Настройки «Что посмотреть?»") },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Назад")
-                    }
-                }
-            )
-        }
-    ) { padding ->
-        Column(
-            modifier = Modifier
-                .padding(padding)
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            Text(
-                text = "Ключ TMDB",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = "Ключ берётся на сайте themoviedb.org и остаётся в вашем устройстве: " +
-                    "он не отправляется на наш сервер и не попадает в резервную копию. " +
-                    "Без ключа приложение работает офлайн — с вашей локальной коллекцией.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Text(
-                text = "Как получить ключ",
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = "1. Зарегистрируйтесь на themoviedb.org — аккаунт бесплатный.\n" +
-                    "2. Откройте настройки аккаунта → «API» → запросите ключ; " +
-                    "одобрение обычно приходит сразу.\n" +
-                    "3. Скопируйте «API Key (v3 auth)» — 32 символа — и вставьте в поле ниже.\n" +
-                    "«API Read Access Token» не подходит: приложению нужен именно ключ v3.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedButton(onClick = { openExternalUrl(context, TMDB_API_URL) }) {
-                    Text("Открыть сайт TMDB")
+                OutlinedButton(onClick = { key = clipboard.getText()?.text?.trim().orEmpty() }, enabled = !state.isChecking) { Text("Вставить из буфера") }
+                Button(onClick = { viewModel.saveAndCheck(key); key = ""; step = 5 }, enabled = key.isNotBlank() && !state.isChecking) { Text("Сохранить и проверить") }
+                if (state.hasKey) {
+                    OutlinedButton(onClick = { viewModel.check(); step = 5 }, enabled = !state.isChecking) { Text("Проверить сохранённый ключ") }
                 }
             }
-            Text(
-                text = signupLink,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            OutlinedTextField(
-                value = key,
-                onValueChange = { key = it; checkResult = null },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("API-ключ") },
-                singleLine = true,
-                visualTransformation = PasswordVisualTransformation()
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = { viewModel.setApiKey(key) },
-                    enabled = key.isNotBlank()
-                ) { Text("Сохранить") }
-                OutlinedButton(
-                    onClick = {
-                        checking = true
-                        checkResult = null
-                        scope.launch {
-                            checkResult = viewModel.checkTmdb()
-                            checking = false
-                        }
-                    },
-                    enabled = state.tmdb.hasKey && !checking
-                ) { Text(if (checking) "Проверка…" else "Проверить связь") }
-            }
-            if (checkResult != null) {
-                Text(
-                    text = checkResult.orEmpty(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-
-            Text(
-                text = "Язык данных",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("ru-RU" to "Русский", "en-US" to "Английский").forEach { (code, title) ->
-                    FilterChip(
-                        selected = state.tmdb.language == code,
-                        onClick = { viewModel.setLanguage(code) },
-                        label = { Text(title) }
-                    )
+            5 -> {
+                Text("Проверка подключения", style = MaterialTheme.typography.titleMedium)
+                Text(when {
+                    state.isChecking -> "Выполняется запрос к OMDb…"
+                    state.isConnected -> "Подключение подтверждено"
+                    state.hasKey -> "Ключ сохранён. Успешное подключение пока не подтверждено."
+                    else -> "Ключ ещё не задан. Вернитесь к шагу 4."
+                })
+                Text("Проверка обращается к OMDb по IMDb ID tt0111161 и проверяет полученную карточку. Сохранённый кэш для проверки не используется.")
+                state.message?.let { Text(it, color = if (state.isConnected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface) }
+                if (state.hasKey) {
+                    Button(onClick = viewModel::check, enabled = !state.isChecking) { Text("Повторить проверку") }
+                    OutlinedButton(onClick = viewModel::deleteKey, enabled = !state.isChecking) { Text("Удалить ключ") }
                 }
+                if (state.isConnected) Button(onClick = onBack) { Text("Готово") }
             }
-
-            Text(
-                text = "Кэш базы",
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-            Text(
-                text = "Ответы TMDB и картинки сохраняются на устройстве: витрины и " +
-                    "карточки открываются без сети.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Text(
-                text = "Данные предоставлены TMDB. Этот продукт использует API TMDB, " +
-                    "но не сертифицирован TMDB.",
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 3,
-                overflow = TextOverflow.Ellipsis
-            )
         }
+        if (step < 4) Button(onClick = { step++ }) { Text("Далее") }
+        if (step > 1) OutlinedButton(onClick = { step-- }, enabled = !state.isChecking) { Text("Предыдущий шаг") }
+        OutlinedButton(onClick = onBack) { Text("Вернуться в раздел") }
+        Text("Источник: OMDb API • omdbapi.com • CC BY-NC 4.0", style = MaterialTheme.typography.bodySmall)
     }
 }

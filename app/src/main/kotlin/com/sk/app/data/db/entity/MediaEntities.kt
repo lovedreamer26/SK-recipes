@@ -17,7 +17,8 @@ import androidx.room.PrimaryKey
         Index("status"),
         Index("year"),
         Index("addedAt"),
-        Index("tmdbId")
+        Index("tmdbId"),
+        Index("imdbId")
     ]
 )
 data class MediaTitleEntity(
@@ -72,5 +73,33 @@ data class MediaTitleEntity(
     /** Когда карточка последний раз сверялась с TMDB. */
     val lastSyncedAt: Long? = null,
     /** Кандидаты TMDB, если при импорте совпадение оказалось неоднозначным. */
-    val matchCandidates: String? = null
+    val matchCandidates: String? = null,
+    /** Идентификатор IMDb — основной внешний идентификатор произведения. */
+    val imdbId: String? = null,
+    /** Рейтинг IMDb, например 9.0. */
+    val imdbRating: Double? = null,
+    /** Число голосов IMDb: в OMDb приходит строкой с запятыми. */
+    val imdbVotes: String? = null,
+    /** Оценка Metacritic. */
+    val metascore: String? = null,
+    /** Оценка Rotten Tomatoes. */
+    val rottenTomatoes: String? = null,
+    /** Возрастной рейтинг, например «PG-13». */
+    val rated: String? = null,
+    /** Дата выхода в исходном виде. */
+    val released: String? = null,
+    /** Режиссёр. */
+    val director: String? = null,
+    /** Актёрский состав одной строкой. */
+    val actors: String? = null,
+    /** Ссылка на страницу IMDb. */
+    val imdbUrl: String? = null,
+    /** Адрес постера в OMDb: нужен, чтобы скачать картинку заново. */
+    val omdbPosterUrl: String? = null,
+    /** Тип произведения в OMDb: movie | series. */
+    val omdbType: String? = null,
+    /** Когда карточка последний раз сверялась с OMDb. */
+    val omdbSyncedAt: Long? = null,
+    /** Кандидаты OMDb, если при импорте совпадение оказалось неоднозначным. */
+    val omdbCandidates: String? = null
 )

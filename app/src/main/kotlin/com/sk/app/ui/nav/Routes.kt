@@ -73,6 +73,9 @@ object Routes {
     const val WATCH_WORK = "leisure/watch/work/{tmdbId}/{tmdbType}"
     const val WATCH_SETTINGS = "leisure/watch_settings"
 
+    /** Карточка произведения в базе кино OMDb — по IMDb ID. */
+    const val WATCH_OMDB = "leisure/watch/omdb/{imdbId}"
+
     // --------------------------------------------------------------- покупки
 
     /** Раздел «Покупки»: вход и его инструменты. */
@@ -111,6 +114,9 @@ object Routes {
 
     /** Карточка произведения из базы TMDB. */
     fun watchWork(tmdbId: Int, tmdbType: String) = "leisure/watch/work/$tmdbId/$tmdbType"
+
+    /** Карточка произведения из базы кино OMDb. */
+    fun watchOmdb(imdbId: String) = "leisure/watch/omdb/${imdbId.trim()}"
 
     /** Список товаров покупок; `null` — все товары раздела. */
     fun purchaseItems(catalogId: Long? = null) = "purchases/items?catalogId=${catalogId ?: ALL_PURCHASES}"

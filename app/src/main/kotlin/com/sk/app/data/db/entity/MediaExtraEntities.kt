@@ -144,3 +144,20 @@ data class TmdbCacheEntity(
     val payload: String,
     val fetchedAt: Long = 0
 )
+
+/**
+ * Кэш ответов OMDb.
+ *
+ * Нужен, чтобы карточки и результаты поиска открывались без сети и чтобы
+ * не расходовать суточный лимит в 1000 запросов: последний ответ хранится
+ * локально вместе со временем получения.
+ */
+@Entity(tableName = "omdb_cache")
+data class OmdbCacheEntity(
+    /** Ключ запроса: раздел и параметры. */
+    @PrimaryKey val cacheKey: String,
+    /** Раздел запроса: search | detail | title. */
+    val kind: String,
+    val payload: String,
+    val fetchedAt: Long = 0
+)

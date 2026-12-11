@@ -27,6 +27,9 @@ interface MediaDao {
     @Insert
     suspend fun insert(entity: MediaTitleEntity): Long
 
+    @Query("UPDATE media_titles SET originalTitle = COALESCE(originalTitle, title), title = :title, updatedAt = :now WHERE id = :id")
+    suspend fun renameTitle(id: Long, title: String, now: Long)
+
     @Update
     suspend fun update(entity: MediaTitleEntity)
 
@@ -42,6 +45,10 @@ interface MediaDao {
     /** Карточка, уже связанная с произведением TMDB. */
     @Query("SELECT * FROM `media_titles` WHERE `tmdbId` = :tmdbId AND `tmdbType` = :tmdbType LIMIT 1")
     suspend fun findByTmdb(tmdbId: Int, tmdbType: String): MediaTitleEntity?
+
+    /** Карточка, уже связанная с произведением IMDb. */
+    @Query("SELECT * FROM `media_titles` WHERE `imdbId` = :imdbId LIMIT 1")
+    suspend fun findByImdb(imdbId: String): MediaTitleEntity?
 
     /** Карточки с указанными статусами — для витрин главного экрана. */
     @Query("SELECT * FROM `media_titles` WHERE `status` IN (:statuses) ORDER BY `updatedAt` DESC LIMIT :limit")

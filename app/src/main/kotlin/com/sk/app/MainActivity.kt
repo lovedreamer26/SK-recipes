@@ -49,8 +49,9 @@ import com.sk.app.ui.leisure.watchlist.QuickAddScreen
 import com.sk.app.ui.leisure.watchlist.RandomPickScreen
 import com.sk.app.ui.leisure.watchlist.RecommendScreen
 import com.sk.app.ui.leisure.watch.WatchApp
-import com.sk.app.ui.leisure.watch.WatchDetailScreen
+import com.sk.app.ui.leisure.watch.WatchOmdbDetailScreen
 import com.sk.app.ui.leisure.watch.WatchSettingsScreen
+import com.sk.app.ui.leisure.watch.WatchTitleDetailScreen
 import com.sk.app.domain.TmdbType
 import com.sk.app.ui.nav.KitchenDestination
 import com.sk.app.ui.nav.Routes
@@ -319,15 +320,13 @@ fun SkApp() {
                 WatchApp(
                     onBack = { navController.popBackStack() },
                     onOpenTitle = { navController.navigate(Routes.watchTitle(it)) },
-                    onOpenWork = { id, type -> navController.navigate(Routes.watchWork(id, type.code)) },
+                    onOpenWork = { imdbId -> navController.navigate(Routes.watchOmdb(imdbId)) },
                     onOpenTool = { tool ->
                         val route = when (tool) {
                             "quick" -> Routes.MEDIA_QUICK_ADD
                             "bulk" -> Routes.MEDIA_BULK_ADD
                             "recommend" -> Routes.MEDIA_RECOMMEND
                             "import" -> Routes.MEDIA_IMPORT
-                            "random" -> Routes.MEDIA_RANDOM
-                            "stats" -> Routes.MEDIA_STATS
                             "export" -> Routes.MEDIA_EXPORT
                             else -> Routes.MEDIA_QUICK_ADD
                         }
@@ -342,39 +341,18 @@ fun SkApp() {
                 arguments = listOf(navArgument("titleId") { type = NavType.LongType })
             ) { entry ->
                 val id = entry.arguments?.getLong("titleId") ?: 0L
-                WatchDetailScreen(
+                WatchTitleDetailScreen(
                     titleId = id,
-                    tmdbId = null,
-                    tmdbType = null,
-                    onBack = { navController.popBackStack() },
-                    onOpenTitle = { navController.navigate(Routes.watchTitle(it)) },
-                    onOpenWork = { workId, type ->
-                        navController.navigate(Routes.watchWork(workId, type.code))
-                    },
-                    onOpenLists = { navController.popBackStack() }
+                    onOpenWork = { imdbId -> navController.navigate(Routes.watchOmdb(imdbId)) }
                 )
             }
 
             composable(
-                route = Routes.WATCH_WORK,
-                arguments = listOf(
-                    navArgument("tmdbId") { type = NavType.IntType },
-                    navArgument("tmdbType") { type = NavType.StringType }
-                )
+                route = Routes.WATCH_OMDB,
+                arguments = listOf(navArgument("imdbId") { type = NavType.StringType })
             ) { entry ->
-                val id = entry.arguments?.getInt("tmdbId") ?: 0
-                val type = entry.arguments?.getString("tmdbType").orEmpty()
-                WatchDetailScreen(
-                    titleId = null,
-                    tmdbId = id,
-                    tmdbType = TmdbType.byCode(type),
-                    onBack = { navController.popBackStack() },
-                    onOpenTitle = { navController.navigate(Routes.watchTitle(it)) },
-                    onOpenWork = { workId, workType ->
-                        navController.navigate(Routes.watchWork(workId, workType.code))
-                    },
-                    onOpenLists = { navController.popBackStack() }
-                )
+                val imdbId = entry.arguments?.getString("imdbId").orEmpty()
+                WatchOmdbDetailScreen(imdbId = imdbId)
             }
 
             composable(Routes.WATCH_SETTINGS) {

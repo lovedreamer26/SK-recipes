@@ -14,7 +14,15 @@ import com.sk.app.domain.MediaStatus
 import com.sk.app.domain.MediaTitle
 import com.sk.app.domain.MediaType
 import com.sk.app.domain.MediaWork
+import com.sk.app.domain.OmdbMatchCandidate
+import com.sk.app.domain.OmdbMatchCodec
+import com.sk.app.domain.OmdbType
+import com.sk.app.domain.OmdbWork
 import com.sk.app.domain.TmdbType
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -49,7 +57,20 @@ data class MediaTitleInput(
     val tmdbStatus: String? = null,
     val collectionId: Int? = null,
     val collectionName: String? = null,
-    val matchCandidates: List<MediaMatchCandidate> = emptyList()
+    val matchCandidates: List<MediaMatchCandidate> = emptyList(),
+    val imdbId: String? = null,
+    val imdbRating: Double? = null,
+    val imdbVotes: String? = null,
+    val metascore: String? = null,
+    val rottenTomatoes: String? = null,
+    val rated: String? = null,
+    val released: String? = null,
+    val director: String? = null,
+    val actors: String? = null,
+    val imdbUrl: String? = null,
+    val omdbPosterUrl: String? = null,
+    val omdbType: OmdbType? = null,
+    val omdbCandidates: List<OmdbMatchCandidate> = emptyList()
 )
 
 /** Итог импорта рекомендаций. */
@@ -68,9 +89,11 @@ data class MediaImportOutcome(
  */
 class MediaRepository(
     private val db: SkDatabase,
-    private val photoStorage: PhotoStorage
+    private val photoStorage: PhotoStorage,
+    private val downloadPoster: (String) -> ByteArray? = photoStorage::downloadImage
 ) {
 
+    private val omdbCreationMutex = Mutex()
     private val dao = db.mediaDao()
     private val episodeDao = db.mediaEpisodeDao()
 
@@ -93,6 +116,17 @@ class MediaRepository(
     /** Тайтлы с указанными статусами — потоком. */
     fun observeByStatuses(statuses: List<MediaStatus>): Flow<List<MediaTitle>> =
         dao.observeByStatuses(statuses.map { it.code }).map { list -> list.map { it.toDomain() } }
+
+    suspend fun renameTitle(id: Long, title: String) {
+        val name = title.trim()
+        if (name.isNotEmpty()) dao.renameTitle(id, name, System.currentTimeMillis())
+    }
+
+    /** Изменение отзыва сохраняет все прежние внешние и личные данные карточки. */
+    suspend fun updatePersonal(id: Long, rating: Int?, comment: String, now: Long = System.currentTimeMillis()) {
+        val current = dao.getById(id) ?: return
+        dao.update(current.copy(rating = rating?.takeIf { it in 1..10 }, comment = comment.trim(), updatedAt = now))
+    }
 
     /** Создание или изменение карточки. */
     suspend fun save(input: MediaTitleInput, now: Long = System.currentTimeMillis()): Long {
@@ -132,7 +166,21 @@ class MediaRepository(
             collectionId = input.collectionId,
             collectionName = input.collectionName,
             lastSyncedAt = if (input.tmdbId != null) now else existing?.lastSyncedAt,
-            matchCandidates = MediaMatchCodec.encode(input.matchCandidates)
+            matchCandidates = MediaMatchCodec.encode(input.matchCandidates),
+            imdbId = input.imdbId?.trim()?.takeIf { it.isNotEmpty() },
+            imdbRating = input.imdbRating,
+            imdbVotes = input.imdbVotes,
+            metascore = input.metascore,
+            rottenTomatoes = input.rottenTomatoes,
+            rated = input.rated,
+            released = input.released,
+            director = input.director,
+            actors = input.actors,
+            imdbUrl = input.imdbUrl,
+            omdbPosterUrl = input.omdbPosterUrl,
+            omdbType = input.omdbType?.code,
+            omdbSyncedAt = if (input.imdbId != null) now else existing?.omdbSyncedAt,
+            omdbCandidates = OmdbMatchCodec.encode(input.omdbCandidates)
         )
         return if (existing == null) {
             dao.insert(entity)
@@ -344,6 +392,87 @@ class MediaRepository(
         dao.findByTmdb(tmdbId, tmdbType.code)?.toDomain()
 
     /**
+     * Создание карточки по данным OMDb.
+     *
+     * Если карточка с таким IMDb ID уже есть — она обновляется, а новая не
+     * создаётся: дубликатов не появляется.
+     */
+    suspend fun createFromOmdb(
+        work: OmdbWork,
+        status: MediaStatus = MediaStatus.PLANNED,
+        now: Long = System.currentTimeMillis()
+    ): Long = omdbCreationMutex.withLock {
+        val existing = dao.findByImdb(work.imdbId)
+        if (existing != null) {
+            linkToOmdb(existing.id, work, now = now)
+            return@withLock existing.id
+        }
+        val id = save(work.toInput(status = status), now = now)
+        val poster = fetchOmdbPoster(work, id)
+        if (poster != null) {
+            val current = dao.getById(id) ?: return@withLock id
+            dao.update(current.copy(posterPath = poster, updatedAt = now))
+        }
+        id
+    }
+
+    /**
+     * Сверка карточки с OMDb.
+     *
+     * Личные оценка, комментарий, статус, избранное и отметки о просмотре
+     * не перезаписываются: обновляются только данные из базы.
+     */
+    suspend fun linkToOmdb(id: Long, work: OmdbWork, now: Long = System.currentTimeMillis()): Long {
+        val current = dao.getById(id) ?: return id
+        val poster = if (current.posterPath.isNullOrBlank()) fetchOmdbPoster(work, id) else null
+        dao.update(
+            current.copy(
+                title = current.title.ifBlank { work.title },
+                originalTitle = current.originalTitle ?: work.title.takeIf { it != current.title },
+                type = if (current.type == MediaType.OTHER.code) work.type.code else current.type,
+                year = work.year ?: current.year,
+                genres = if (current.genres.isEmpty()) work.genres else current.genres,
+                description = current.description.ifBlank { work.plot },
+                posterPath = poster ?: current.posterPath,
+                omdbPosterUrl = work.posterUrl ?: current.omdbPosterUrl,
+                imdbId = work.imdbId,
+                omdbType = work.type.code,
+                imdbRating = work.imdbRating ?: current.imdbRating,
+                imdbVotes = work.imdbVotes ?: current.imdbVotes,
+                metascore = work.metascore ?: current.metascore,
+                rottenTomatoes = work.rottenTomatoes ?: current.rottenTomatoes,
+                rated = work.rated ?: current.rated,
+                released = work.released ?: current.released,
+                runtime = work.runtimeMinutes ?: current.runtime,
+                director = work.director ?: current.director,
+                actors = work.actors ?: current.actors,
+                imdbUrl = work.imdbUrl ?: current.imdbUrl,
+                totalEpisodes = current.totalEpisodes ?: work.totalEpisodes,
+                omdbSyncedAt = now,
+                omdbCandidates = null,
+                updatedAt = now
+            )
+        )
+        return id
+    }
+
+    /** Карточка, уже связанная с произведением IMDb. */
+    suspend fun findByImdb(imdbId: String): MediaTitle? =
+        dao.findByImdb(imdbId.trim())?.toDomain()
+
+    /**
+     * Скачивание постера OMDb в приватный каталог.
+     *
+     * Картинка хранится рядом с карточкой: постер виден без сети.
+     */
+    private suspend fun fetchOmdbPoster(work: OmdbWork, titleId: Long): String? =
+        withContext(Dispatchers.IO) {
+            val url = work.posterUrl ?: return@withContext null
+            val bytes = downloadPoster(url) ?: return@withContext null
+            photoStorage.savePosterBytes(bytes, titleId)
+        }
+
+    /**
      * Сохранение кандидатов неоднозначного совпадения.
      *
      * Кандидаты показываются в карточке: пользователь сам выбирает, какое
@@ -369,6 +498,38 @@ class MediaRepository(
             posterPath = candidate.posterPath
         )
         linkToWork(id, work, now = now)
+    }
+
+    /**
+     * Сохранение кандидатов неоднозначного совпадения с базой кино.
+     *
+     * Кандидаты показываются в карточке: пользователь сам выбирает, какое
+     * произведение имелось в виду.
+     */
+    suspend fun setOmdbMatchCandidates(
+        id: Long,
+        candidates: List<OmdbMatchCandidate>,
+        now: Long = System.currentTimeMillis()
+    ) {
+        val current = dao.getById(id) ?: return
+        dao.update(current.copy(omdbCandidates = OmdbMatchCodec.encode(candidates), updatedAt = now))
+    }
+
+    /** Привязка карточки к конкретному произведению IMDb по выбору пользователя. */
+    suspend fun applyOmdbMatchCandidate(
+        id: Long,
+        candidate: OmdbMatchCandidate,
+        now: Long = System.currentTimeMillis()
+    ) {
+        val work = OmdbWork(
+            imdbId = candidate.imdbId,
+            title = candidate.title,
+            year = candidate.year,
+            type = candidate.type,
+            posterUrl = candidate.posterUrl,
+            imdbUrl = com.sk.app.domain.ImdbIds.link(candidate.imdbId)
+        )
+        linkToOmdb(id, work, now = now)
     }
 
     // ------------------------------------------------------------- эпизоды
@@ -438,9 +599,39 @@ class MediaRepository(
     }
 }
 
+/**
+ * Данные OMDb в форму ввода карточки.
+ *
+ * Тип OMDb переносится в тип коллекции: `movie` — фильм, `series` — сериал.
+ * Аниме, мультфильмы и мультсериалы в базе лежат среди фильмов и сериалов,
+ * поэтому отдельная классификация для них не заводится.
+ */
+fun OmdbWork.toInput(status: MediaStatus = MediaStatus.PLANNED): MediaTitleInput = MediaTitleInput(
+    title = titleRu ?: title,
+    originalTitle = title,
+    type = if (type == OmdbType.SERIES) MediaType.SERIES else MediaType.MOVIE,
+    year = year,
+    genres = genres,
+    description = plot,
+    status = status,
+    totalEpisodes = totalEpisodes,
+    runtime = runtimeMinutes,
+    imdbId = imdbId,
+    imdbRating = imdbRating,
+    imdbVotes = imdbVotes,
+    metascore = metascore,
+    rottenTomatoes = rottenTomatoes,
+    rated = rated,
+    released = released,
+    director = director,
+    actors = actors,
+    imdbUrl = imdbUrl,
+    omdbPosterUrl = posterUrl,
+    omdbType = type
+)
+
 /** Данные TMDB в форму ввода карточки. */
-fun MediaWork.toInput(status: MediaStatus = MediaStatus.PLANNED): MediaTitleInput = MediaTitleInput(
-    title = title,
+fun MediaWork.toInput(status: MediaStatus = MediaStatus.PLANNED): MediaTitleInput = MediaTitleInput(    title = title,
     originalTitle = originalTitle,
     type = mediaType,
     year = year,
@@ -494,5 +685,19 @@ fun MediaTitleEntity.toDomain(): MediaTitle = MediaTitle(
     collectionId = collectionId,
     collectionName = collectionName,
     lastSyncedAt = lastSyncedAt,
-    matchCandidates = MediaMatchCodec.decode(matchCandidates)
+    matchCandidates = MediaMatchCodec.decode(matchCandidates),
+    imdbId = imdbId,
+    imdbRating = imdbRating,
+    imdbVotes = imdbVotes,
+    metascore = metascore,
+    rottenTomatoes = rottenTomatoes,
+    rated = rated,
+    released = released,
+    director = director,
+    actors = actors,
+    imdbUrl = imdbUrl,
+    omdbPosterUrl = omdbPosterUrl,
+    omdbType = omdbType?.let { OmdbType.byCode(it) },
+    omdbSyncedAt = omdbSyncedAt,
+    omdbCandidates = OmdbMatchCodec.decode(omdbCandidates)
 )

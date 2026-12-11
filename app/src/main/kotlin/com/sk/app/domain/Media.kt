@@ -44,7 +44,8 @@ enum class MediaSort(val title: String) {
     NAME("По названию"),
     ADDED("По дате добавления"),
     FINISHED("По дате завершения"),
-    RATING("По оценке"),
+    RATING("По личной оценке"),
+    IMDB_RATING("По рейтингу IMDb"),
     YEAR("По году выпуска")
 }
 
@@ -96,10 +97,41 @@ data class MediaTitle(
     /** Когда карточка последний раз сверялась с TMDB. */
     val lastSyncedAt: Long? = null,
     /** Кандидаты TMDB при неоднозначном совпадении. */
-    val matchCandidates: List<MediaMatchCandidate> = emptyList()
+    val matchCandidates: List<MediaMatchCandidate> = emptyList(),
+    /** Идентификатор IMDb — основной внешний идентификатор произведения. */
+    val imdbId: String? = null,
+    /** Рейтинг IMDb — главный рейтинг карточки. */
+    val imdbRating: Double? = null,
+    /** Число голосов IMDb. */
+    val imdbVotes: String? = null,
+    /** Оценка Metacritic. */
+    val metascore: String? = null,
+    /** Оценка Rotten Tomatoes. */
+    val rottenTomatoes: String? = null,
+    /** Возрастной рейтинг. */
+    val rated: String? = null,
+    /** Дата выхода. */
+    val released: String? = null,
+    /** Режиссёр. */
+    val director: String? = null,
+    /** Актёрский состав одной строкой. */
+    val actors: String? = null,
+    /** Ссылка на страницу IMDb. */
+    val imdbUrl: String? = null,
+    /** Адрес постера в OMDb. */
+    val omdbPosterUrl: String? = null,
+    /** Тип произведения в OMDb: movie | series. */
+    val omdbType: OmdbType? = null,
+    /** Когда карточка последний раз сверялась с OMDb. */
+    val omdbSyncedAt: Long? = null,
+    /** Кандидаты OMDb при неоднозначном совпадении. */
+    val omdbCandidates: List<OmdbMatchCandidate> = emptyList()
 ) {
     /** Связана ли карточка с базой TMDB. */
     val hasTmdb: Boolean get() = tmdbId != null
+
+    /** Связана ли карточка с базой кино OMDb. */
+    val hasOmdb: Boolean get() = imdbId != null
 
     /** Подпись внешнего рейтинга. */
     val externalRatingLabel: String?
@@ -287,6 +319,7 @@ object MediaCollection {
             MediaSort.ADDED -> compareBy { it.addedAt }
             MediaSort.FINISHED -> compareBy { it.finishedAt ?: 0L }
             MediaSort.RATING -> compareBy { it.rating ?: 0 }
+            MediaSort.IMDB_RATING -> compareBy { it.imdbRating ?: 0.0 }
             MediaSort.YEAR -> compareBy { it.year ?: 0 }
         }
         val directed = if (ascending) comparator else comparator.reversed()

@@ -1,3 +1,5 @@
+> **SK 1.9.0 — предварительная сборка.** [Скачать APK с русскоязычным поиском](https://github.com/lovedreamer26/SK-recipes/releases/tag/v1.9.0) · [Результаты проверки](docs/OMDB_RUSSIAN_SEARCH.md). APK использует тестовую подпись. Если установлен публичный релиз 1.7.1, сначала экспортируйте резервную копию. Ссылка ниже ведёт на стабильный релиз.
+
 <a href="https://github.com/lovedreamer26/SK-recipes/releases/download/v1.7.1/SK-1.7.1-release.apk" download><img src="docs/images/download-android.svg" alt="Скачать SK для Android — готовый APK" width="330" height="78"></a>
 
 # SK — семейная кулинарная библиотека

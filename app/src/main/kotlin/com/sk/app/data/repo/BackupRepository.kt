@@ -259,7 +259,21 @@ class BackupRepository(
                 collectionId = title.collectionId,
                 collectionName = title.collectionName,
                 lastSyncedAt = title.lastSyncedAt,
-                matchCandidates = title.matchCandidates
+                matchCandidates = title.matchCandidates,
+                imdbId = title.imdbId,
+                imdbRating = title.imdbRating,
+                imdbVotes = title.imdbVotes,
+                metascore = title.metascore,
+                rottenTomatoes = title.rottenTomatoes,
+                rated = title.rated,
+                released = title.released,
+                director = title.director,
+                actors = title.actors,
+                imdbUrl = title.imdbUrl,
+                omdbPosterUrl = title.omdbPosterUrl,
+                omdbType = title.omdbType,
+                omdbSyncedAt = title.omdbSyncedAt,
+                omdbCandidates = title.omdbCandidates
             )
         }
 
@@ -897,7 +911,21 @@ class BackupRepository(
                             collectionId = title.collectionId,
                             collectionName = title.collectionName,
                             lastSyncedAt = title.lastSyncedAt,
-                            matchCandidates = title.matchCandidates
+                            matchCandidates = title.matchCandidates,
+                            imdbId = title.imdbId,
+                            imdbRating = title.imdbRating,
+                            imdbVotes = title.imdbVotes,
+                            metascore = title.metascore,
+                            rottenTomatoes = title.rottenTomatoes,
+                            rated = title.rated,
+                            released = title.released,
+                            director = title.director,
+                            actors = title.actors,
+                            imdbUrl = title.imdbUrl,
+                            omdbPosterUrl = title.omdbPosterUrl,
+                            omdbType = title.omdbType,
+                            omdbSyncedAt = title.omdbSyncedAt,
+                            omdbCandidates = title.omdbCandidates
                         )
                     )
                     restoredTitleIds.add(id)

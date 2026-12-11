@@ -17,10 +17,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.outlined.FavoriteBorder
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.VideoLibrary
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -42,7 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.sk.app.domain.MediaTitle
 import com.sk.app.domain.MediaWork
 import com.sk.app.domain.TmdbType
@@ -52,34 +50,30 @@ import com.sk.app.ui.leisure.watchlist.MediaPoster
 
 /** Пункты нижней навигации раздела. */
 enum class WatchTab(val title: String) {
-    HOME("Главная"),
     SEARCH("Поиск"),
-    COLLECTION("Коллекция"),
-    LISTS("Подборки")
+    PLANNED("Хочу посмотреть"),
+    WATCHED("Посмотрел")
 }
 
 /**
  * Раздел «Что посмотреть?».
  *
- * Главный экран раздела: витрины, поиск, коллекция и подборки. Всё
- * локально; онлайн-витрины появляются, когда задан ключ TMDB.
+ * Три вкладки: поиск в базе кино и два личных списка. Всё, что не относится
+ * к этим трём вещам, из интерфейса убрано: сложные витрины, подборки,
+ * франшизы, статистика и выбор между несколькими базами. Данные этих
+ * функций остаются в базе и не удаляются.
  */
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 @Composable
 fun WatchApp(
     onBack: () -> Unit,
     onOpenTitle: (Long) -> Unit,
-    onOpenWork: (Int, TmdbType) -> Unit,
+    onOpenWork: (String) -> Unit,
     onOpenTool: (String) -> Unit,
     onOpenSettings: () -> Unit
 ) {
-    var tab by remember { mutableStateOf(WatchTab.HOME) }
+    var tab by remember { mutableStateOf(WatchTab.SEARCH) }
     var menuOpen by remember { mutableStateOf(false) }
-
-    val viewModel = skViewModel(key = "watch") { WatchViewModel(it) }
-    val browseViewModel = skViewModel(key = "watch-browse") { WatchBrowseViewModel(it) }
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val browse by browseViewModel.state.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -91,11 +85,6 @@ fun WatchApp(
                     }
                 },
                 actions = {
-                    if (tab == WatchTab.HOME || tab == WatchTab.SEARCH) {
-                        IconButton(onClick = { browseViewModel.retry() }) {
-                            Icon(Icons.Filled.MoreVert, contentDescription = "Обновить")
-                        }
-                    }
                     Box {
                         IconButton(onClick = { menuOpen = true }) {
                             Icon(Icons.Filled.MoreVert, contentDescription = "Ещё")
@@ -130,20 +119,6 @@ fun WatchApp(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Случайный выбор") },
-                                onClick = {
-                                    menuOpen = false
-                                    onOpenTool("random")
-                                }
-                            )
-                            DropdownMenuItem(
-                                text = { Text("Статистика") },
-                                onClick = {
-                                    menuOpen = false
-                                    onOpenTool("stats")
-                                }
-                            )
-                            DropdownMenuItem(
                                 text = { Text("Экспорт коллекции") },
                                 onClick = {
                                     menuOpen = false
@@ -151,7 +126,7 @@ fun WatchApp(
                                 }
                             )
                             DropdownMenuItem(
-                                text = { Text("Настройки TMDB") },
+                                text = { Text("Подключение базы кино") },
                                 onClick = {
                                     menuOpen = false
                                     onOpenSettings()
@@ -171,10 +146,9 @@ fun WatchApp(
                         icon = {
                             Icon(
                                 imageVector = when (item) {
-                                    WatchTab.HOME -> Icons.Filled.Home
                                     WatchTab.SEARCH -> Icons.Filled.Search
-                                    WatchTab.COLLECTION -> Icons.Filled.VideoLibrary
-                                    WatchTab.LISTS -> Icons.Filled.PlaylistPlay
+                                    WatchTab.PLANNED -> Icons.Filled.PlaylistAdd
+                                    WatchTab.WATCHED -> Icons.Filled.Visibility
                                 },
                                 contentDescription = item.title
                             )
@@ -186,33 +160,22 @@ fun WatchApp(
         }
     ) { padding ->
         when (tab) {
-            WatchTab.HOME -> WatchHomeScreen(
-                modifier = Modifier.padding(padding),
-                state = state,
-                browse = browse,
-                onOpenTitle = onOpenTitle,
-                onOpenWork = onOpenWork,
-                onOpenLists = { tab = WatchTab.LISTS },
-                onOpenSettings = onOpenSettings,
-                onRefresh = { browseViewModel.retry() }
-            )
             WatchTab.SEARCH -> WatchSearchScreen(
                 modifier = Modifier.padding(padding),
-                browse = browse,
-                viewModel = browseViewModel,
+                onOpenWork = onOpenWork,
+                onOpenSettings = onOpenSettings
+            )
+            WatchTab.PLANNED -> WatchMyListScreen(
+                watched = false,
+                modifier = Modifier.padding(padding),
+                onOpenTitle = onOpenTitle,
                 onOpenWork = onOpenWork
             )
-            WatchTab.COLLECTION -> WatchCollectionScreen(
+            WatchTab.WATCHED -> WatchMyListScreen(
+                watched = true,
                 modifier = Modifier.padding(padding),
-                state = state,
-                viewModel = viewModel,
-                onOpenTitle = onOpenTitle
-            )
-            WatchTab.LISTS -> WatchListsScreen(
-                modifier = Modifier.padding(padding),
-                state = state,
-                viewModel = viewModel,
-                onOpenTitle = onOpenTitle
+                onOpenTitle = onOpenTitle,
+                onOpenWork = onOpenWork
             )
         }
     }

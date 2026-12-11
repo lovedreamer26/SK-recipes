@@ -68,13 +68,39 @@ class AppContainer(context: Context) {
     val tmdbImages = com.sk.app.data.tmdb.TmdbImageStore(context)
 
     /**
-     * Обогащение карточек данными TMDB.
+     * База кино OMDb: единственный активный внешний источник раздела
+     * «Что посмотреть?».
+     *
+     * Ключ принадлежит пользователю и хранится отдельно от остальных настроек:
+     * он не попадает ни в резервную копию, ни в экспорт коллекции. Пока ключа
+     * нет, приложение работает офлайн — на локальной коллекции.
+     */
+    val omdbSettings = com.sk.app.data.omdb.OmdbSettingsStore(context)
+    val omdbClient = com.sk.app.data.omdb.OmdbClient(
+        keyProvider = { omdbSettings.settings.first().apiKey }
+    )
+    val omdb = com.sk.app.data.repo.OmdbRepository(database, omdbClient, omdbSettings)
+    val movieSearch = com.sk.app.data.repo.LocalizedMovieSearch(database.omdbCacheDao(), omdb)
+
+    /** Постеры OMDb: скачиваются один раз и хранятся локально. */
+    val omdbImages = com.sk.app.data.omdb.OmdbImageStore(context)
+
+    /**
+     * Обогащение карточек данными базы кино OMDb.
      *
      * После импорта рекомендаций каждое произведение ищется в базе: при
      * однозначном совпадении карточка заполняется, при неоднозначном —
      * пользователь выбирает, при отсутствии — остаётся локальной.
      */
-    val mediaEnricher = com.sk.app.data.repo.MediaTmdbEnricher(media, tmdb)
+    val mediaEnricher = com.sk.app.data.repo.MediaOmdbEnricher(media, omdb)
+
+    /**
+     * Обогащение карточек данными TMDB — прежняя интеграция.
+     *
+     * Связь с TMDB отключена в интерфейсе, но сам модуль и данные в базе
+     * сохранены: удалять их нельзя, пока не подтверждена сохранность данных.
+     */
+    val mediaTmdbEnricher = com.sk.app.data.repo.MediaTmdbEnricher(media, tmdb)
 
     /**
      * Раздел «Чеки»: фото чека, распознавание через ChatGPT и запись цен.

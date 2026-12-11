@@ -204,7 +204,7 @@ class MediaImportViewModel(private val container: AppContainer) : ViewModel() {
                             )
                         )
                         created++
-                        // Сразу ищем произведение в базе TMDB и заполняем карточку.
+                        // Сразу ищем произведение в базе кино и заполняем карточку.
                         when (container.mediaEnricher.enrich(id, item.draft)) {
                             com.sk.app.data.repo.MediaEnrichOutcome.FILLED -> filled++
                             com.sk.app.data.repo.MediaEnrichOutcome.AMBIGUOUS -> ambiguous++
