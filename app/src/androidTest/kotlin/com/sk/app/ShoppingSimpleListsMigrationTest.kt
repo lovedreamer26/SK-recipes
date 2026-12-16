@@ -76,7 +76,7 @@ class ShoppingSimpleListsMigrationTest {
                 SkDatabase.MIGRATION_8_9,
                 SkDatabase.MIGRATION_9_10,
                 SkDatabase.MIGRATION_10_11,
-                SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13, SkDatabase.MIGRATION_13_14
+                SkDatabase.MIGRATION_11_12, SkDatabase.MIGRATION_12_13, SkDatabase.MIGRATION_13_14, SkDatabase.MIGRATION_14_15
             )
             .build()
         db.openHelper.writableDatabase

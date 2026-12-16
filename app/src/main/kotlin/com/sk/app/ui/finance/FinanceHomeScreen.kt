@@ -92,6 +92,7 @@ fun FinanceHomeScreen(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+            item { SyncEntry(compact = true) }
             item {
                 FinanceCard {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

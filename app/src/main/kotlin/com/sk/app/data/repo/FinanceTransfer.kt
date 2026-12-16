@@ -274,6 +274,13 @@ class FinanceTransfer(private val db: SkDatabase) {
      * восстановления резервной копии.
      */
     suspend fun restore(payload: FinanceExport): Int {
+        check(!db.openHelper.writableDatabase.query("SELECT 1 FROM sqlite_master WHERE name='sync_session'").use { it.moveToFirst() } ||
+            !db.openHelper.writableDatabase.query("SELECT 1 FROM sync_session").use { it.moveToFirst() }) {
+            "Для восстановления финансов отключите синхронизацию"
+        }
+        if (db.openHelper.writableDatabase.query("SELECT 1 FROM sqlite_master WHERE name='sync_meta'").use { it.moveToFirst() }) {
+            db.openHelper.writableDatabase.execSQL("DELETE FROM sync_meta")
+        }
         val dao = db.financeDao()
         val paymentDao = db.financePaymentDao()
         val budgetDao = db.financeBudgetDao()

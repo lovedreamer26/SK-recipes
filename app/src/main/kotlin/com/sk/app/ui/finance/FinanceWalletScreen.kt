@@ -381,6 +381,7 @@ fun FinanceTransactionRow(
     onClick: () -> Unit,
     onDelete: (() -> Unit)? = null
 ) {
+    val author = syncState().authors[transaction.id]
     var confirmDelete by remember { mutableStateOf(false) }
     androidx.compose.material3.Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -408,6 +409,7 @@ fun FinanceTransactionRow(
                 Text(
                     text = buildString {
                         append(FinancePeriod.transactionTitle(transaction.date, transaction.createdAt))
+                        author?.let { append(" · $it") }
                         transaction.walletSourceName?.let { append(" · $it") }
                         transaction.categoryName?.let { append(" · $it") }
                         transaction.incomeSourceName?.let { append(" · $it") }

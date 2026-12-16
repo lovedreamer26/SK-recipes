@@ -127,7 +127,7 @@ fun FinancePaymentsScreen(
                     )
                 }
             } else {
-                items(state.templates, key = { it.id }) { template ->
+                items(state.templates, key = { "template-${it.id}" }) { template ->
                     FinanceTemplateRow(
                         name = template.name,
                         amountMinor = template.amountMinor,
@@ -163,13 +163,15 @@ fun FinancePaymentsScreen(
                     )
                 }
             } else {
-                items(state.instances, key = { it.id }) { payment ->
+                items(state.instances, key = { "bill-${it.id}" }) { payment ->
                     FinancePaymentInstanceCard(
                         payment = payment,
                         currency = state.currency,
                         onMarkPaid = { viewModel.markPaid(payment.id) },
                         onUnmarkPaid = { viewModel.unmarkPaid(payment.id) },
-                        onSkip = { viewModel.skip(payment.id) }
+                        onSkip = { viewModel.skip(payment.id) },
+                        onAmount = { viewModel.updateAmount(payment.id, it) },
+                        onDate = { viewModel.updateDueDate(payment.id, it) }
                     )
                 }
             }
@@ -184,8 +186,24 @@ private fun FinancePaymentInstanceCard(
     currency: String,
     onMarkPaid: () -> Unit,
     onUnmarkPaid: () -> Unit,
-    onSkip: () -> Unit
+    onSkip: () -> Unit,
+    onAmount: (Long) -> Unit,
+    onDate: (java.time.LocalDate) -> Unit
 ) {
+    var editAmount by remember { mutableStateOf(false) }
+    var editDate by remember { mutableStateOf(false) }
+    if (editAmount) FinanceAmountDialog(
+        title = "Изменить сумму платежа",
+        initialAmount = java.math.BigDecimal.valueOf(payment.amountMinor, 2).toPlainString(),
+        onDismiss = { editAmount = false },
+        onConfirm = { if (it > 0) { editAmount = false; onAmount(it) } }
+    )
+    if (editDate) FinanceDatePickerDialog(
+        initial = FinancePeriod.toLocalDate(payment.dueDate),
+        onDismiss = { editDate = false },
+        onPick = { editDate = false; onDate(it) }
+    )
+    val provisional = payment.id in syncState().pendingBills
     val status = payment.displayStatus()
     val statusColor = when (status) {
         FinancePaymentDisplayStatus.PAID -> FinanceIncome
@@ -209,7 +227,7 @@ private fun FinancePaymentInstanceCard(
                     )
                     Text(
                         text = FinancePeriod.dayTitle(FinancePeriod.toLocalDate(payment.dueDate)) +
-                            " · ${status.title}",
+                            " · ${status.title}" + if (provisional) " · ожидает отправки" else "",
                         style = MaterialTheme.typography.bodySmall,
                         color = statusColor
                     )
@@ -226,6 +244,10 @@ private fun FinancePaymentInstanceCard(
                     style = MaterialTheme.typography.titleMedium,
                     color = MaterialTheme.colorScheme.onSurface
                 )
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                androidx.compose.material3.TextButton(onClick = { editAmount = true }) { Text("Изменить сумму") }
+                androidx.compose.material3.TextButton(onClick = { editDate = true }) { Text("Перенести") }
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 if (payment.status == FinancePaymentStatus.PAID.key) {

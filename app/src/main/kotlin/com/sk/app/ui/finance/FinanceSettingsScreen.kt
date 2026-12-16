@@ -104,6 +104,7 @@ fun FinanceSettingsScreen(
             contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            item { SyncEntry(compact = false) }
             item {
                 FinanceCard(title = "Валюта") {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {

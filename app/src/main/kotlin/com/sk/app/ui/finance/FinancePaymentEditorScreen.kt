@@ -53,6 +53,7 @@ fun FinancePaymentEditorScreen(
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val snackbar = remember { SnackbarHostState() }
 
+    var confirmDelete by remember { mutableStateOf(false) }
     var showDate by remember { mutableStateOf(false) }
     var showCategories by remember { mutableStateOf(false) }
     var showPeriod by remember { mutableStateOf(false) }
@@ -196,8 +197,21 @@ fun FinancePaymentEditorScreen(
                     onClick = { viewModel.stop() },
                     modifier = Modifier.fillMaxWidth()
                 ) { Text("Прекратить повторение") }
+                OutlinedButton(onClick = { confirmDelete = true }, modifier = Modifier.fillMaxWidth()) {
+                    Text("Удалить шаблон")
+                }
             }
         }
+    }
+
+    if (confirmDelete) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { confirmDelete = false },
+            title = { Text("Удалить шаблон?") },
+            text = { Text("Неоплаченные экземпляры будут удалены. Оплаченные останутся в истории.") },
+            confirmButton = { OutlinedButton(onClick = { confirmDelete = false; viewModel.deleteTemplate(onSaved) }) { Text("Удалить") } },
+            dismissButton = { OutlinedButton(onClick = { confirmDelete = false }) { Text("Отмена") } }
+        )
     }
 
     if (showDate) {

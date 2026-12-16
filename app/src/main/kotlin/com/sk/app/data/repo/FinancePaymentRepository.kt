@@ -103,7 +103,12 @@ class FinancePaymentRepository(private val db: SkDatabase) {
         dao.deletePendingOfTemplate(id)
     }
 
-    suspend fun deleteTemplate(id: Long) = dao.deleteTemplate(id)
+    suspend fun deleteTemplate(id: Long) = db.withTransaction {
+        // Keep paid history and its stable expense when removing the recurrence.
+        db.openHelper.writableDatabase.execSQL(
+            "UPDATE finance_payment_instances SET templateId=NULL WHERE templateId=? AND status='paid'", arrayOf(id))
+        dao.deleteTemplate(id)
+    }
 
     // ----------------------------------------------------- генерация платежей
 
@@ -132,6 +137,7 @@ class FinancePaymentRepository(private val db: SkDatabase) {
                 dates.forEach { date ->
                     val dueDate = FinancePeriod.startOfDay(date)
                     if (dao.byTemplateAndDate(template.id, dueDate) != null) return@forEach
+                    if (com.sk.app.finance.sync.SyncSchema.generated(db.openHelper.writableDatabase, template.id, date)) return@forEach
                     val inserted = dao.insertInstance(
                         FinancePaymentInstanceEntity(
                             templateId = template.id,
@@ -232,9 +238,9 @@ class FinancePaymentRepository(private val db: SkDatabase) {
     }
 
     /** Изменение суммы конкретного платежа — остальные платежи не затрагиваются. */
-    suspend fun updateInstanceAmount(instanceId: Long, amountMinor: Long) {
+    suspend fun updateInstanceAmount(instanceId: Long, amountMinor: Long) = db.withTransaction {
         require(amountMinor > 0) { "Сумма платежа должна быть больше нуля" }
-        val instance = dao.instance(instanceId) ?: return
+        val instance = dao.instance(instanceId) ?: return@withTransaction
         val now = System.currentTimeMillis()
         dao.updateInstance(instance.copy(amountMinor = amountMinor, updatedAt = now))
         // Оплаченный платёж меняет и свой расход.

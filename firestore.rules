@@ -1,0 +1,160 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() {
+      return request.auth != null && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    function me() { return request.auth.uid; }
+    function room(id) { return /databases/$(database)/documents/financeSpaces/$(id); }
+    function invitation(key) { return /databases/$(database)/documents/financeInvitations/$(key); }
+    function uuid(s) { return s is string && s.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}'); }
+    function link(s) { return s == null || uuid(s); }
+    function label(s) { return s is string && s.size() > 0 && s.size() <= 100; }
+    function fresh(d) { return request.time < d.issued + duration.value(24,'h'); }
+    function member(s) { return s.owner == me() || (s.ready && s.member == me()); }
+    function changed(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    match /financeSpaces/{id} {
+      function valid(s) {
+        return s.keys().hasOnly(['title','owner','ownerName','member','memberName','invite','ready'])
+          && label(s.title) && label(s.ownerName) && s.owner == me()
+          && s.ready is bool && link(s.invite) && s.member != s.owner
+          && ((s.member == null && s.memberName == null) ||
+             (s.ready && s.member is string && label(s.memberName) && s.invite == null));
+      }
+      function opened(s) {
+        let a = getAfter(invitation(s.invite)).data;
+        return s.ready && a.owner == me() && a.space == id && a.state == 'open';
+      }
+      function closed(old,s) {
+        let a = getAfter(invitation(old.invite)).data;
+        return s.invite == null && a.space == id && a.owner == me() &&
+          ((a.state == 'cancelled' && s.member == null) ||
+           (a.state == 'approved' && fresh(a) && s.member == a.applicant && s.memberName == a.name));
+      }
+      function transition(old,s) {
+        return (changed(['title']) ||
+          (changed(['ready']) && s.ready) ||
+          (changed(['member','memberName']) && s.member == null) ||
+          (changed(['invite']) && old.invite == null && s.invite != null && opened(s)) ||
+          (changed(['invite','member','memberName']) && old.invite != null && closed(old,s)));
+      }
+      allow read: if signed() && (resource.data.owner == me() || resource.data.member == me());
+      allow create: if signed() && uuid(id) && valid(request.resource.data)
+        && request.resource.data.member == null && request.resource.data.invite == null && !request.resource.data.ready;
+      allow update: if signed() && resource.data.owner == me() && valid(request.resource.data)
+        && transition(resource.data,request.resource.data);
+
+      match /records/{doc} {
+        function access() { return signed() && member(get(room(id)).data); }
+        function tx(t) {
+          return t.keys().hasOnly(['type','amountMinor','date','categoryId','incomeSourceId','walletSourceId',
+              'comment','origin','currency','createdAt','updatedAt']) &&
+            t.type in ['expense','income','adjustment'] && t.amountMinor is int &&
+            (t.type == 'adjustment' || t.amountMinor > 0) && t.date is int &&
+            link(t.categoryId) && link(t.incomeSourceId) && link(t.walletSourceId) &&
+            t.comment is string && t.currency is string && t.currency.size() <= 12 &&
+            t.createdAt is int && t.updatedAt is int;
+        }
+        function bill(d,b) {
+          return b.keys().hasOnly(['name','templateId','amountMinor','categoryId','dueDate','status','paidAt',
+              'comment','createdAt','updatedAt']) && link(b.templateId) && link(b.categoryId) &&
+            b.amountMinor is int && b.amountMinor >= 0 && b.dueDate is int && b.comment is string &&
+            ((b.status in ['pending','skipped'] && b.paidAt == null && d.expenseId == null && d.expense == {}) ||
+            (b.status == 'paid' && b.paidAt is int && uuid(d.expenseId) && tx(d.expense) &&
+             d.expense.type == 'expense' && d.expense.origin == 'payment' && d.expense.amountMinor == b.amountMinor));
+        }
+        function directory(k,b) {
+          return b.sortOrder is int &&
+            ((k == 'wallet_sources' && b.keys().hasOnly(['name','kind','sortOrder','createdAt','updatedAt']) && b.kind is string) ||
+             (k == 'income_sources' && b.keys().hasOnly(['name','isArchived','sortOrder','createdAt','updatedAt']) && b.isArchived in [0,1]) ||
+             (k == 'expense_categories' && b.keys().hasOnly(['name','iconKey','colorArgb','isBuiltIn','isArchived','sortOrder','createdAt','updatedAt'])
+               && b.iconKey is string && b.colorArgb is int && b.isBuiltIn in [0,1] && b.isArchived in [0,1]));
+        }
+        function recurring(b) {
+          return b.keys().hasOnly(['name','amountMinor','categoryId','startDate','dayOfMonth','dayOfWeek','period',
+            'comment','remindDaysBefore','remindEnabled','isActive','createdAt','updatedAt']) &&
+            b.amountMinor is int && b.amountMinor >= 0 && link(b.categoryId) && b.startDate is int &&
+            b.dayOfMonth is int && b.dayOfMonth >= 1 && b.dayOfMonth <= 31 &&
+            b.dayOfWeek is int && b.dayOfWeek >= 1 && b.dayOfWeek <= 7 && b.period in ['weekly','monthly','yearly','once'] &&
+            b.comment is string && b.remindDaysBefore is int && b.remindEnabled in [0,1] && b.isActive in [0,1];
+        }
+        function budget(k,b) {
+          return (k == 'budget_plans' && b.keys().hasOnly(['name','description','startDate','endDate','initialAmountMinor',
+            'importedWalletBalanceMinor','importedWalletAt','expectedIncomeMinor','isArchived','createdAt','updatedAt']) &&
+            b.description is string && b.startDate is int && b.endDate is int && b.initialAmountMinor is int &&
+            (b.importedWalletBalanceMinor == null || b.importedWalletBalanceMinor is int) &&
+            (b.importedWalletAt == null || b.importedWalletAt is int) && b.expectedIncomeMinor is int && b.isArchived in [0,1]) ||
+            (k == 'budget_items' && b.keys().hasOnly(['name','planId','categoryId','plannedMinor','linkedPaymentInstanceId',
+              'isDeferred','sortOrder','createdAt','updatedAt']) && uuid(b.planId) && link(b.categoryId) &&
+              b.plannedMinor is int && link(b.linkedPaymentInstanceId) && b.isDeferred in [0,1] && b.sortOrder is int);
+        }
+        function body(d,k,b) {
+          return b.createdAt is int && b.updatedAt is int &&
+            ((k == 'settings' && b.keys().hasOnly(['currency','createdAt','updatedAt']) && b.currency is string && b.currency.size() <= 12) ||
+             (k == 'wallet' && b.keys().hasOnly(['initialBalanceMinor','initialBalanceDate','createdAt','updatedAt'])
+                && b.initialBalanceMinor is int && b.initialBalanceDate is int) ||
+             (k == 'transactions' && tx(b) && (b.origin in ['manual','import','kitchen'] ||
+                 (b.origin == 'payment' && !get(room(id)).data.ready))) ||
+             (!(k in ['settings','wallet','transactions']) && b.name is string &&
+              ((k == 'payment_instances' && bill(d,b)) ||
+               (k == 'recurring_payments' && recurring(b)) ||
+               (k in ['budget_items','budget_plans'] && budget(k,b)) ||
+               (k in ['expense_categories','wallet_sources','income_sources'] && directory(k,b)))));
+        }
+        function validRecord(d) {
+          return uuid(doc) && d.keys().hasOnly(['kind','body','expense','expenseId','deleted','version','token','author',
+            'authorName','device','editor','edited','server']) && d.kind in ['settings','wallet','transactions','expense_categories',
+            'wallet_sources','income_sources','recurring_payments','payment_instances','budget_items','budget_plans'] &&
+            (d.kind != 'wallet' || doc == '402c5a6f-e4c0-3c7d-a69c-4532baecc8ee') &&
+            (d.kind != 'settings' || doc == '2e5d8aa3-dfa8-3f34-8a51-31d20f9dad51') &&
+            d.token is string && d.token.size() >= 32 && d.token.size() <= 36 && d.server == request.time &&
+            d.editor == me() && d.edited is int && d.version is int && d.deleted is bool &&
+            d.body is map && d.expense is map && (d.kind == 'payment_instances' || (d.expense == {} && d.expenseId == null)) &&
+            ((d.deleted && d.body == {} && d.expense == {} && d.expenseId == null) ||
+            (!d.deleted && body(d,d.kind,d.body)));
+        }
+        function own(d) {
+          let s = get(room(id)).data;
+          return (d.author == null && d.authorName == null && d.device == null &&
+             (!s.ready || d.deleted || (d.kind != 'transactions' && d.expenseId == null))) ||
+            (d.author == me() && uuid(d.device) && d.authorName == (s.owner == me() ? s.ownerName : s.memberName));
+        }
+        function edits(a,d) {
+          return a.kind == d.kind && d.version == a.version + 1 && d.token != a.token &&
+            ((a.kind == 'payment_instances' && a.expenseId != d.expenseId && (a.expenseId == null || d.expenseId == null) && own(d)) ||
+             (a.author == d.author && a.authorName == d.authorName && a.device == d.device && a.expenseId == d.expenseId &&
+              (d.deleted || a.deleted ||
+                ((a.kind != 'transactions' || (a.body.createdAt == d.body.createdAt && a.body.origin == d.body.origin)) &&
+                 (a.expenseId == null || a.expense.createdAt == d.expense.createdAt)))));
+        }
+        allow read: if access();
+        allow create: if access() && validRecord(request.resource.data) && request.resource.data.version == 1 && own(request.resource.data);
+        allow update: if access() && validRecord(request.resource.data) && edits(resource.data,request.resource.data);
+      }
+    }
+
+    match /financeInvitations/{key} {
+      function issue(d) {
+        let s = getAfter(room(d.space)).data;
+        return d.keys().hasOnly(['owner','space','issued','state','applicant','name']) && uuid(key) &&
+          d.owner == me() && d.issued == request.time && d.state == 'open' && d.applicant == null && d.name == null &&
+          s.owner == me() && s.invite == key && s.member == null && s.ready;
+      }
+      function applyFor(a,b) {
+        return changed(['state','applicant','name']) && a.state == 'open' && fresh(a) && me() != a.owner &&
+          b.applicant == me() && label(b.name) && b.state == 'requested' && get(room(a.space)).data.invite == key;
+      }
+      function close(a,b) {
+        let s = getAfter(room(a.space)).data;
+        return changed(['state']) && a.owner == me() && s.owner == me() && s.invite == null &&
+          ((b.state == 'cancelled' && a.state in ['open','requested']) ||
+           (b.state == 'approved' && a.state == 'requested' && fresh(a) && s.member == a.applicant));
+      }
+      allow get: if signed() && (resource.data.owner == me() || resource.data.applicant == me() ||
+        (resource.data.state == 'open' && fresh(resource.data)));
+      allow create: if signed() && issue(request.resource.data);
+      allow update: if signed() && (applyFor(resource.data,request.resource.data) || close(resource.data,request.resource.data));
+    }
+  }
+}

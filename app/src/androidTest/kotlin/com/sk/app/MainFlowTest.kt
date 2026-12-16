@@ -1,6 +1,10 @@
 package com.sk.app
 
 import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollTo
+import androidx.test.espresso.Espresso
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
@@ -66,6 +70,22 @@ class MainFlowTest {
         // Нижние карточки главного экрана могут быть за пределами экрана.
         scrollUntilVisible("Что посмотреть?")
         composeRule.onAllNodesWithText("Что посмотреть?").onFirst().assertExists()
+    }
+
+    @Test
+    fun firebaseGuideWithoutLogin() {
+        openAppSection("Финансы")
+        composeRule.onNodeWithText("Синхронизация финансов").performClick()
+        val guide = "Firebase · инструкция и консоль"
+        composeRule.onNodeWithText(guide).performScrollTo().performClick()
+        composeRule.onNodeWithText("Firebase в SK").assertIsDisplayed()
+        for (text in listOf("Открыть консоль Firebase", "Как проверить обмен",
+            "Актуальные лимиты Firestore", "Как подключить два телефона", "Как сохранить данные")) {
+            composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+        }
+        Espresso.pressBack()
+        composeRule.onNodeWithText("Firebase в SK").assertDoesNotExist()
+        composeRule.onNodeWithText(guide).assertIsDisplayed()
     }
 
     @Test

@@ -211,9 +211,16 @@ class FinanceRepository(private val db: SkDatabase) {
         categoryId: Long?,
         incomeSourceId: Long?,
         comment: String
-    ) {
+    ) = db.withTransaction {
         require(amountMinor > 0) { "Сумма должна быть больше нуля" }
-        val existing = dao.byId(id) ?: return
+        val existing = dao.byId(id) ?: return@withTransaction
+        if (existing.origin == "payment") {
+            existing.originId?.substringAfter("payment:")?.toLongOrNull()?.let { paymentId ->
+                db.financePaymentDao().instance(paymentId)?.let {
+                    db.financePaymentDao().updateInstance(it.copy(amountMinor = amountMinor, updatedAt = System.currentTimeMillis()))
+                }
+            }
+        }
         val now = System.currentTimeMillis()
         dao.update(
             existing.copy(
@@ -236,13 +243,20 @@ class FinanceRepository(private val db: SkDatabase) {
      * Если операция была создана из покупки кухни, отметка «Учтено в
      * финансах» у позиции списка снимается.
      */
-    suspend fun deleteTransaction(id: Long) {
+    suspend fun deleteTransaction(id: Long) = db.withTransaction {
         val existing = dao.byId(id)
         if (existing != null && existing.origin == FinanceTransactionOrigin.KITCHEN.key) {
             val parts = existing.originId?.split(":")
             if (parts != null && parts.size == 3 && parts[0] == "kitchen") {
                 parts[2].toLongOrNull()?.let { itemId ->
                     db.shoppingDao().setFinanceTransaction(itemId, null)
+                }
+            }
+        }
+        if (existing?.origin == "payment") {
+            existing.originId?.substringAfter("payment:")?.toLongOrNull()?.let { paymentId ->
+                db.financePaymentDao().instance(paymentId)?.let {
+                    db.financePaymentDao().updateInstance(it.copy(status = "pending", paidAt = null, updatedAt = System.currentTimeMillis()))
                 }
             }
         }
@@ -340,6 +354,8 @@ class FinanceRepository(private val db: SkDatabase) {
 
     /** Встроенные категории создаются один раз и не дублируются. */
     suspend fun seedCategoriesIfEmpty() {
+        if (db.openHelper.writableDatabase.query("SELECT 1 FROM sqlite_master WHERE name='sync_session'").use { it.moveToFirst() } &&
+            db.openHelper.writableDatabase.query("SELECT 1 FROM sync_session").use { it.moveToFirst() }) return
         if (dao.categories().any { it.isBuiltIn }) return
         val now = System.currentTimeMillis()
         BuiltInFinanceCategories.all.forEachIndexed { index, spec ->

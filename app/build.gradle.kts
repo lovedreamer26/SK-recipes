@@ -8,6 +8,26 @@ plugins {
     alias(libs.plugins.ksp)
 }
 
+// Firebase is opt-in. Keep the public Android client configuration outside Git.
+fun firebaseConfig(variant: String, packageId: String): Map<String, String> {
+    val config = file("src/$variant/google-services.json").takeIf { it.exists() }
+        ?: file("google-services.json").takeIf { it.exists() } ?: return emptyMap()
+    val root = groovy.json.JsonSlurper().parse(config) as Map<*, *>
+    val project = root["project_info"] as Map<*, *>
+    val client = (root["client"] as List<*>).filterIsInstance<Map<*, *>>().firstOrNull {
+        ((it["client_info"] as Map<*, *>)["android_client_info"] as Map<*, *>)["package_name"] == packageId
+    } ?: return emptyMap()
+    val web = (client["oauth_client"] as List<*>).filterIsInstance<Map<*, *>>().firstOrNull {
+        it["client_type"] == 3
+    } ?: error("Enable Google Sign-In and download google-services.json again")
+    return mapOf(
+        "PROJECT" to project["project_id"].toString(),
+        "APP" to (client["client_info"] as Map<*, *>)["mobilesdk_app_id"].toString(),
+        "KEY" to ((client["api_key"] as List<*>).first() as Map<*, *>)["current_key"].toString(),
+        "WEB" to web["client_id"].toString()
+    )
+}
+
 android {
     namespace = "com.sk.app"
     compileSdk = 35
@@ -16,8 +36,8 @@ android {
         applicationId = "com.sk.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "1.16.0"
+        versionCode = 21
+        versionName = "1.17.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
@@ -44,8 +64,15 @@ android {
     }
 
     buildTypes {
+        all {
+            val config = if (name == "debug" && providers.gradleProperty("skPhoneTests").orNull == "true")
+                emptyMap() else firebaseConfig(name, if (name == "debug") "com.sk.app.debug" else "com.sk.app")
+            for (key in listOf("PROJECT", "APP", "KEY", "WEB")) {
+                buildConfigField("String", "FIREBASE_$key", groovy.json.JsonOutput.toJson(config[key].orEmpty()))
+            }
+        }
         debug {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = if (providers.gradleProperty("skPhoneTests").orNull == "true") ".synccheck" else ".debug"
             versionNameSuffix = "-debug"
         }
         release {
@@ -86,6 +113,9 @@ android {
         getByName("main").kotlin.srcDir("src/main/kotlin")
         getByName("test").kotlin.srcDir("src/test/kotlin")
         getByName("androidTest").kotlin.srcDir("src/androidTest/kotlin")
+        if (providers.gradleProperty("skEmulators").orNull == "true") {
+            getByName("debug").res.srcDir("src/firebaseEmulator/res")
+        }
         getByName("androidTest").assets.srcDirs(files("$projectDir/schemas"))
     }
 }
@@ -96,6 +126,15 @@ ksp {
 }
 
 dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:33.12.0"))
+    implementation("com.google.firebase:firebase-auth")
+    implementation("com.google.firebase:firebase-firestore")
+    implementation("androidx.credentials:credentials:1.3.0")
+    implementation("androidx.credentials:credentials-play-services-auth:1.3.0")
+    implementation("com.google.android.libraries.identity.googleid:googleid:1.1.1")
+    implementation("androidx.work:work-runtime-ktx:2.10.0")
+    implementation("androidx.lifecycle:lifecycle-process:2.8.7")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-play-services:1.9.0")
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)

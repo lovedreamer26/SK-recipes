@@ -79,6 +79,7 @@ import com.sk.app.data.db.entity.UnitFactorEntity
 
 @Database(
     entities = [
+        com.sk.app.finance.sync.SyncQueueItem::class,
         RecipeEntity::class,
         RecipeIngredientEntity::class,
         RecipeStepEntity::class,
@@ -131,7 +132,7 @@ import com.sk.app.data.db.entity.UnitFactorEntity
         WatchHistoryEntry::class,
         ShoppingListSequenceEntity::class
     ],
-    version = 14,
+    version = 15,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -901,6 +902,10 @@ abstract class SkDatabase : RoomDatabase() {
             }
         }
 
+        val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) = com.sk.app.finance.sync.SyncSchema.migrate(db)
+        }
+
         fun build(context: Context): SkDatabase =
             Room.databaseBuilder(context.applicationContext, SkDatabase::class.java, NAME)
                 .addMigrations(
@@ -916,8 +921,9 @@ abstract class SkDatabase : RoomDatabase() {
                     MIGRATION_10_11,
                     MIGRATION_11_12,
                     MIGRATION_12_13,
-                    MIGRATION_13_14
+                    MIGRATION_13_14, MIGRATION_14_15
                 )
+                .addCallback(com.sk.app.finance.sync.SyncSchema)
                 .build()
     }
 }

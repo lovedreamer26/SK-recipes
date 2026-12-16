@@ -835,6 +835,13 @@ class FinancePaymentsViewModel(private val container: AppContainer) : ViewModel(
         }
     }
 
+    fun updateDueDate(id: Long, date: LocalDate) {
+        viewModelScope.launch {
+            runCatching { container.financePayments.updateInstanceDate(id, date) }
+                .onFailure { message.value = "Проверьте дату. На этот день уже может быть назначен платёж." }
+        }
+    }
+
     fun updateAmount(id: Long, amountMinor: Long) {
         viewModelScope.launch {
             container.financePayments.updateInstanceAmount(id, amountMinor)
@@ -938,6 +945,14 @@ class FinancePaymentEditorViewModel(
                 remindEnabled = current.remindEnabled
             )
             onSaved()
+        }
+    }
+
+    fun deleteTemplate(done: () -> Unit) {
+        val id = state.value.id ?: return
+        viewModelScope.launch {
+            container.financePayments.deleteTemplate(id)
+            done()
         }
     }
 

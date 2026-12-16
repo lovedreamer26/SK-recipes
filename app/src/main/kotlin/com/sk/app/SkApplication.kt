@@ -35,8 +35,9 @@ class AppContainer(context: Context) {
      * статистика.
      *
      * Средства считаются из журнала операций, поэтому расход всегда виден
-     * и в кошельке, и в статистике. Данные полностью локальные.
+     * и в кошельке, и в статистике. Синхронизация подключается отдельно.
      */
+    val sync = com.sk.app.finance.sync.SyncEngine(appContext, database)
     val finance = com.sk.app.data.repo.FinanceRepository(database)
     val financePayments = com.sk.app.data.repo.FinancePaymentRepository(database)
     val financeBudgets = com.sk.app.data.repo.FinanceBudgetRepository(database, finance)
@@ -205,9 +206,9 @@ class AppContainer(context: Context) {
     /**
      * Проверка обновлений на GitHub.
      *
-     * Единственное место в приложении, где используется сеть: один запрос
+     * Один запрос
      * к публичному API GitHub, чтобы узнать, не вышла ли новая версия.
-     * Остальные данные приложения по-прежнему полностью локальны.
+     * Обмен финансовыми данными управляется отдельно.
      */
     val updates = com.sk.app.data.update.UpdateRepository(
         source = com.sk.app.data.update.UpdateChecker(),
@@ -226,6 +227,7 @@ class SkApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        container.sync.start()
         Notifications.createChannel(this)
         // Канал напоминаний об обязательных платежах и ежедневная проверка сроков.
         com.sk.app.finance.FinanceNotifications.createChannel(this)
