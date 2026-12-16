@@ -139,16 +139,16 @@ interface FinanceDao {
 
     // ------------------------------------------------------------ операции
 
-    @Query("SELECT * FROM finance_transactions ORDER BY date DESC, id DESC")
+    @Query("SELECT * FROM finance_transactions ORDER BY date DESC, createdAt DESC, id DESC")
     fun observeAll(): Flow<List<FinanceTransactionEntity>>
 
-    @Query("SELECT * FROM finance_transactions ORDER BY date DESC, id DESC")
+    @Query("SELECT * FROM finance_transactions ORDER BY date DESC, createdAt DESC, id DESC")
     suspend fun all(): List<FinanceTransactionEntity>
 
-    @Query("SELECT * FROM finance_transactions WHERE date BETWEEN :from AND :to ORDER BY date DESC, id DESC")
+    @Query("SELECT * FROM finance_transactions WHERE date BETWEEN :from AND :to ORDER BY date DESC, createdAt DESC, id DESC")
     fun observeBetween(from: Long, to: Long): Flow<List<FinanceTransactionEntity>>
 
-    @Query("SELECT * FROM finance_transactions WHERE date BETWEEN :from AND :to ORDER BY date DESC, id DESC")
+    @Query("SELECT * FROM finance_transactions WHERE date BETWEEN :from AND :to ORDER BY date DESC, createdAt DESC, id DESC")
     suspend fun between(from: Long, to: Long): List<FinanceTransactionEntity>
 
     @Query("SELECT * FROM finance_transactions WHERE id = :id")

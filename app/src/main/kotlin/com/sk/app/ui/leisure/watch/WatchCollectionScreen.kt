@@ -16,7 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.FilterList
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material.icons.filled.Sort
+import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -54,11 +54,15 @@ fun WatchCollectionScreen(
     state: WatchUiState,
     viewModel: WatchViewModel,
     onOpenTitle: (Long) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    initialWatching: Boolean = false,
+    initialFavorites: Boolean = false
 ) {
-    var status by remember { mutableStateOf<MediaStatus?>(null) }
-    var favoritesOnly by remember { mutableStateOf(false) }
-    var query by remember { mutableStateOf("") }
+    var status by androidx.compose.runtime.saveable.rememberSaveable {
+        mutableStateOf(if (initialWatching) MediaStatus.WATCHING else null)
+    }
+    var favoritesOnly by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(initialFavorites) }
+    var query by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     var filter by remember { mutableStateOf(MediaFilter()) }
     var sort by remember { mutableStateOf(MediaSort.NAME) }
     var ascending by remember { mutableStateOf(true) }
@@ -139,7 +143,7 @@ fun WatchCollectionScreen(
             }
             Column {
                 IconButton(onClick = { sortOpen = true }) {
-                    Icon(Icons.Filled.Sort, contentDescription = "Сортировка")
+                    Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = "Сортировка")
                 }
                 DropdownMenu(expanded = sortOpen, onDismissRequest = { sortOpen = false }) {
                     MediaSort.entries.forEach { option ->

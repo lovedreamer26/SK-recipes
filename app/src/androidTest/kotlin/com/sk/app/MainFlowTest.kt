@@ -91,17 +91,21 @@ class MainFlowTest {
     fun открываетсяРазделДосуга() {
         scrollUntilVisible("Что посмотреть?")
         openAppSection("Что посмотреть?")
-        // Раздел открывается сразу на поиске по базе кино.
-        composeRule.onAllNodesWithText("Поиск").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Моя медиатека").onFirst().assertExists()
+        scrollUntilVisible("Поиск произведений")
+        composeRule.onAllNodesWithText("Поиск произведений").onFirst().performClick()
+        composeRule.onAllNodesWithText("Название, год или IMDb ID").onFirst().assertExists()
+        composeRule.onNodeWithContentDescription("Назад").performClick()
+        composeRule.onAllNodesWithText("Поиск произведений").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Внешние ресурсы").onFirst().assertExists()
     }
 
     @Test
     fun открываетсяКоллекцияПроизведений() {
         scrollUntilVisible("Что посмотреть?")
         openAppSection("Что посмотреть?")
-        // Два личных списка доступны в нижней панели раздела.
         composeRule.onAllNodesWithText("Хочу посмотреть").onFirst().assertExists()
-        composeRule.onAllNodesWithText("Посмотрел").onFirst().assertExists()
+        composeRule.onAllNodesWithText("Посмотренное").onFirst().assertExists()
     }
 
     @Test

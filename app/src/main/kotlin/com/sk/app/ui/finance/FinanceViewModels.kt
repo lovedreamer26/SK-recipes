@@ -37,6 +37,7 @@ data class FinanceTransactionUi(
     val type: String,
     val amountMinor: Long,
     val date: Long,
+    val createdAt: Long,
     val categoryId: Long?,
     val categoryName: String?,
     val incomeSourceId: Long?,
@@ -132,6 +133,7 @@ private fun FinanceTransactionEntity.toUi(
     type = type,
     amountMinor = amountMinor,
     date = date,
+    createdAt = createdAt,
     categoryId = categoryId,
     categoryName = categoryId?.let { categories[it] },
     incomeSourceId = incomeSourceId,
@@ -444,7 +446,7 @@ class FinanceIncomeViewModel(private val container: AppContainer) : ViewModel() 
 
         val dayItems = day?.let { dayNumber ->
             inMonth.filter { FinancePeriod.toLocalDate(it.date).dayOfMonth == dayNumber }
-                .sortedByDescending { it.id }
+                .sortedByDescending { it.createdAt }
                 .map { it.toUi(base.categoryNames, base.sourceNames, base.currency, base.walletSourceNames) }
         } ?: emptyList()
 
@@ -600,7 +602,7 @@ class FinanceExpensesViewModel(private val container: AppContainer) : ViewModel(
 
         val sorted = when (filters.sort) {
             FinanceSortOrder.DATE_DESC -> filtered.sortedByDescending { it.date }
-            FinanceSortOrder.DATE_ASC -> filtered.sortedBy { it.date }
+            FinanceSortOrder.DATE_ASC -> filtered.sortedWith(compareBy({ it.date }, { -it.createdAt }))
             FinanceSortOrder.AMOUNT_DESC -> filtered.sortedByDescending { it.amountMinor }
             FinanceSortOrder.AMOUNT_ASC -> filtered.sortedBy { it.amountMinor }
         }

@@ -171,9 +171,6 @@ fun FinanceIncomeScreen(
     if (showAdd) {
         FinanceIncomeEditorDialog(
             sources = state.sources.map { it.id to it.name },
-            initialDate = state.selectedDay?.let { day ->
-                state.selection.month.atDay(day)
-            } ?: FinancePeriod.today(),
             title = "Добавить доход",
             onDismiss = { showAdd = false },
             onAddSource = { name -> viewModel.addSource(name) },
@@ -205,18 +202,15 @@ fun FinanceIncomeScreen(
 @Composable
 private fun FinanceIncomeEditorDialog(
     sources: List<Pair<Long, String>>,
-    initialDate: LocalDate,
     title: String,
     onDismiss: () -> Unit,
     onAddSource: (String) -> Unit,
     onSave: (Long, LocalDate, Long?, String) -> Unit
 ) {
     var amount by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf(initialDate) }
     var sourceId by remember { mutableStateOf<Long?>(null) }
     var comment by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    var showDate by remember { mutableStateOf(false) }
     var showSources by remember { mutableStateOf(false) }
     var showNewSource by remember { mutableStateOf(false) }
 
@@ -237,9 +231,6 @@ private fun FinanceIncomeEditorDialog(
                     supportingText = error?.let { { Text(it) } },
                     modifier = Modifier.fillMaxWidth()
                 )
-                OutlinedButton(onClick = { showDate = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Дата получения: " + FinancePeriod.dayTitle(date))
-                }
                 OutlinedButton(onClick = { showSources = true }, modifier = Modifier.fillMaxWidth()) {
                     Text(
                         "Источник: " + (sources.firstOrNull { it.first == sourceId }?.second ?: "не выбран")
@@ -259,7 +250,7 @@ private fun FinanceIncomeEditorDialog(
                 if (parsed == null || parsed <= 0) {
                     error = "Введите сумму больше нуля"
                 } else {
-                    onSave(parsed, date, sourceId, comment)
+                    onSave(parsed, FinancePeriod.today(), sourceId, comment)
                 }
             }) { Text("Сохранить") }
         },
@@ -267,14 +258,6 @@ private fun FinanceIncomeEditorDialog(
             TextButton(onClick = onDismiss) { Text("Отмена") }
         }
     )
-
-    if (showDate) {
-        FinanceDatePickerDialog(
-            initial = date,
-            onDismiss = { showDate = false },
-            onPick = { date = it }
-        )
-    }
 
     if (showSources) {
         FinanceChoiceDialog(
@@ -321,7 +304,7 @@ private fun FinanceMonthIncomeDialog(
     var amount by remember { mutableStateOf("") }
     var year by remember { mutableStateOf(month.year) }
     var monthNumber by remember { mutableStateOf(month.monthValue) }
-    var date by remember { mutableStateOf(month.atDay(1)) }
+    var date by remember { mutableStateOf<LocalDate?>(null) }
     var sourceId by remember { mutableStateOf<Long?>(null) }
     var comment by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
@@ -361,7 +344,7 @@ private fun FinanceMonthIncomeDialog(
                     ) { Text("+1 год") }
                 }
                 OutlinedButton(onClick = { showDate = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Фактическая дата получения: " + FinancePeriod.dayTitle(date))
+                    Text("Фактическая дата получения: " + (date?.let { FinancePeriod.dayTitle(it) } ?: "сегодня"))
                 }
                 OutlinedButton(onClick = { showSources = true }, modifier = Modifier.fillMaxWidth()) {
                     Text(
@@ -382,7 +365,7 @@ private fun FinanceMonthIncomeDialog(
                 if (parsed == null || parsed <= 0) {
                     error = "Введите сумму больше нуля"
                 } else {
-                    onSave(parsed, date, sourceId, comment)
+                    onSave(parsed, date ?: FinancePeriod.today(), sourceId, comment)
                 }
             }) { Text("Сохранить") }
         },
@@ -393,7 +376,7 @@ private fun FinanceMonthIncomeDialog(
 
     if (showDate) {
         FinanceDatePickerDialog(
-            initial = date,
+            initial = date ?: FinancePeriod.today(),
             onDismiss = { showDate = false },
             onPick = { date = it }
         )

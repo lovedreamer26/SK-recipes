@@ -407,7 +407,7 @@ fun FinanceTransactionRow(
                 )
                 Text(
                     text = buildString {
-                        append(FinancePeriod.dateShort(transaction.date))
+                        append(FinancePeriod.transactionTitle(transaction.date, transaction.createdAt))
                         transaction.walletSourceName?.let { append(" · $it") }
                         transaction.categoryName?.let { append(" · $it") }
                         transaction.incomeSourceName?.let { append(" · $it") }

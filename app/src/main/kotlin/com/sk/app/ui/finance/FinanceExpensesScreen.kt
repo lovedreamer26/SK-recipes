@@ -235,16 +235,13 @@ fun FinanceExpensesScreen(
 @Composable
 fun FinanceExpenseEditorDialog(
     categories: List<Pair<Long, String>>,
-    initialDate: LocalDate = FinancePeriod.today(),
     onDismiss: () -> Unit,
     onSave: (Long, LocalDate, Long?, String) -> Unit
 ) {
     var amount by remember { mutableStateOf("") }
-    var date by remember { mutableStateOf(initialDate) }
     var categoryId by remember { mutableStateOf<Long?>(null) }
     var comment by remember { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    var showDate by remember { mutableStateOf(false) }
     var showCategories by remember { mutableStateOf(false) }
 
     AlertDialog(
@@ -269,9 +266,6 @@ fun FinanceExpenseEditorDialog(
                         "Категория: " + (categories.firstOrNull { it.first == categoryId }?.second ?: "не выбрана")
                     )
                 }
-                OutlinedButton(onClick = { showDate = true }, modifier = Modifier.fillMaxWidth()) {
-                    Text("Дата: " + FinancePeriod.dayTitle(date))
-                }
                 OutlinedTextField(
                     value = comment,
                     onValueChange = { comment = it },
@@ -286,7 +280,7 @@ fun FinanceExpenseEditorDialog(
                 if (parsed == null || parsed <= 0) {
                     error = "Введите сумму больше нуля"
                 } else {
-                    onSave(parsed, date, categoryId, comment)
+                    onSave(parsed, FinancePeriod.today(), categoryId, comment)
                 }
             }) { Text("Сохранить") }
         },
@@ -294,14 +288,6 @@ fun FinanceExpenseEditorDialog(
             TextButton(onClick = onDismiss) { Text("Отмена") }
         }
     )
-
-    if (showDate) {
-        FinanceDatePickerDialog(
-            initial = date,
-            onDismiss = { showDate = false },
-            onPick = { date = it }
-        )
-    }
 
     if (showCategories) {
         FinanceChoiceDialog(

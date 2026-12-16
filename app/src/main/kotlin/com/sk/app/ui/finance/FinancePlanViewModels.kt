@@ -544,6 +544,7 @@ data class FinanceTransactionEditorUiState(
     val type: String = FinanceTransactionType.EXPENSE.key,
     val amount: String = "",
     val date: LocalDate = FinancePeriod.today(),
+    val createdAt: Long = 0,
     val categoryId: Long? = null,
     val incomeSourceId: Long? = null,
     val comment: String = "",
@@ -587,6 +588,7 @@ class FinanceTransactionEditorViewModel(
                     type = existing.type,
                     amount = (existing.amountMinor / 100.0).toString().replace('.', ','),
                     date = FinancePeriod.toLocalDate(existing.date),
+                    createdAt = existing.createdAt,
                     categoryId = existing.categoryId,
                     incomeSourceId = existing.incomeSourceId,
                     comment = existing.comment,
@@ -632,7 +634,7 @@ class FinanceTransactionEditorViewModel(
             } else {
                 container.finance.addExpense(
                     amountMinor = amount,
-                    date = current.date,
+                    date = FinancePeriod.today(),
                     categoryId = current.categoryId,
                     comment = current.comment
                 )

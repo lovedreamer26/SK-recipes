@@ -9,6 +9,16 @@ import java.time.LocalDate
  * Периоды раздела «Финансы» и статусы обязательных платежей.
  */
 class FinancePeriodTest {
+    @Test fun registrationTimeUsesLocalClockAndKeepsUnknownTimeAbsent() {
+        val day = FinancePeriod.startOfDay(LocalDate.of(2026, 12, 16))
+        val stamp = day + (9 * 60 + 5) * 60_000L
+        assertEquals("16.12.2026", FinancePeriod.transactionTitle(day, 0))
+        assertEquals("16.12.2026 · 09:05", FinancePeriod.transactionTitle(day, stamp))
+        assertEquals("16.12.2026 · 00:00", FinancePeriod.transactionTitle(day, day))
+        assertEquals("16.12.2026 · внесено 17.12.2026 в 09:05",
+            FinancePeriod.transactionTitle(day, stamp + 86_400_000L))
+    }
+
 
     private val anchor = LocalDate.of(2026, 12, 11)
 

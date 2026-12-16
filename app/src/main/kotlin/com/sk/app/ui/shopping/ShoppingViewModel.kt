@@ -148,7 +148,7 @@ class ShoppingListViewModel(
     ) { list, items, summary, settings ->
         ShoppingListUiState(
             list = list,
-            items = items.map { it.toUi() },
+            items = items.sortedWith(compareBy({ it.sortOrder }, { it.id })).map { it.toUi() },
             summary = summary,
             currency = settings.activeCurrency,
             isLoading = false
@@ -242,8 +242,8 @@ class ShoppingListViewModel(
         }
     }
 
-    fun toggleBought(item: ShoppingListItemEntity, bought: Boolean) {
-        viewModelScope.launch { container.shopping.setBought(item.id, bought) }
+    fun toggleBought(itemId: Long, bought: Boolean) {
+        viewModelScope.launch { container.shopping.setBought(itemId, bought) }
     }
 
     fun setAtHome(itemId: Long, quantity: BigDecimal) {
@@ -262,8 +262,10 @@ class ShoppingListViewModel(
         viewModelScope.launch { container.shopping.deleteItem(itemId) }
     }
 
-    fun addManualItem(name: String, quantity: BigDecimal, unit: String) {
-        viewModelScope.launch { container.shopping.addManualItem(listId, name, quantity, unit) }
+    fun addManualItem(name: String, quantity: BigDecimal, unit: String, onAdded: (Long) -> Unit) {
+        viewModelScope.launch {
+            onAdded(container.shopping.addManualItemAndReturnId(listId, name, quantity.toPlainString(), unit))
+        }
     }
 
     /** Правка количества и единицы измерения уже добавленной позиции. */
@@ -299,8 +301,11 @@ class ShoppingListViewModel(
         viewModelScope.launch { container.shopping.renameList(listId, name) }
     }
 
-    fun deleteList() {
-        viewModelScope.launch { container.shopping.deleteList(listId) }
+    fun deleteList(onDeleted: () -> Unit) {
+        viewModelScope.launch {
+            container.shopping.deleteList(listId)
+            onDeleted()
+        }
     }
 
     fun duplicateList(onCreated: (Long) -> Unit) {

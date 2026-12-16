@@ -285,6 +285,17 @@ object FinancePeriod {
             String.format(Locale.US, "%02d:%02d", dateTime.hour, dateTime.minute)
     }
 
+    fun transactionTitle(date: Long, createdAt: Long): String {
+        if (createdAt <= 0L) return dateShort(date)
+        val stamp = toLocalDateTime(createdAt)
+        val time = String.format(Locale.US, "%02d:%02d", stamp.hour, stamp.minute)
+        return if (stamp.toLocalDate() == toLocalDate(date)) {
+            "${dateShort(date)} · $time"
+        } else {
+            "${dateShort(date)} · внесено ${dateShort(createdAt)} в $time"
+        }
+    }
+
     /** Короткая дата: «11.12.2026». */
     fun dateShort(millis: Long): String {
         val date = toLocalDate(millis)

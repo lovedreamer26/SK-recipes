@@ -61,6 +61,23 @@ class FinanceRepositoryTest {
     }
 
     @Test
+    fun registrationSurvivesEditsAndLegacyRestore() = runBlocking {
+        val before = System.currentTimeMillis()
+        val id = finance.addExpense(10000L, today)
+        val stamp = requireNotNull(finance.transaction(id)).createdAt
+        org.junit.Assert.assertTrue(stamp in before..System.currentTimeMillis())
+        finance.updateTransaction(id, 25000L, today, null, null, "Правка")
+        assertEquals(stamp, finance.transaction(id)?.createdAt)
+        val transfer = com.sk.app.data.repo.FinanceTransfer(db)
+        val backup = transfer.buildExport()
+        val entry = backup.transactions.single()
+        assertEquals(stamp, entry.createdAt)
+        transfer.restore(backup.copy(transactions = listOf(entry, entry.copy(createdAt = 0))))
+        assertEquals(listOf(stamp, 0L), finance.allTransactions().map { it.createdAt })
+        assertEquals(-50000L, finance.balanceMinor())
+    }
+
+    @Test
     fun incomeIncreasesBalance() = runBlocking {
         finance.addIncome(8500000L, today)
         assertEquals(8500000L, finance.balanceMinor())

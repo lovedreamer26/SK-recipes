@@ -3,7 +3,6 @@ package com.sk.app.ui.leisure.watch
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,36 +19,34 @@ import com.sk.app.data.omdb.OmdbSearchItem
 import com.sk.app.data.repo.MediaTitleInput
 import com.sk.app.domain.*
 import com.sk.app.ui.common.appContainer
-import com.sk.app.ui.common.openExternalUrl
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
-/** The browser handles this intent as a Custom Tab or as a regular web page. */
 internal fun openMoviePage(context: Context, url: String) {
     if (!MoviePlatforms.approvedUrl(url)) return
-    val view = Intent(Intent.ACTION_VIEW, Uri.parse(url))
-    val packageManager = context.packageManager
-    val support = packageManager.queryIntentServices(Intent("android.support.customtabs.action.CustomTabsService"), 0)
-        .map { it.serviceInfo.packageName }
-    val defaultBrowser = packageManager.resolveActivity(
-        Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com")), 0
-    )?.activityInfo?.packageName
-    val browser = defaultBrowser?.takeIf { it in support } ?: support.firstOrNull()
-    if (browser == null) {
-        openExternalUrl(context, url)
-        return
-    }
-    val intent = view.apply {
-        setPackage(browser)
-        putExtras(Bundle().apply { putBinder("android.support.customtabs.extra.SESSION", null) })
-        putExtra("android.support.customtabs.extra.TITLE_VISIBILITY", 1)
+    val manager = context.packageManager
+    val probe = Intent(Intent.ACTION_VIEW, Uri.parse("https://example.com"))
+        .addCategory(Intent.CATEGORY_BROWSABLE)
+    val browsers = manager.queryIntentActivities(probe, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+        .map { it.activityInfo.packageName }.distinct()
+    val preferred = manager.resolveActivity(probe, android.content.pm.PackageManager.MATCH_DEFAULT_ONLY)
+        ?.activityInfo?.packageName
+    val options = browsers.map { Intent(Intent.ACTION_VIEW, Uri.parse(url)).setPackage(it) }
+    val intent = options.find { it.`package` == preferred } ?: when (options.size) {
+        0 -> {
+            android.widget.Toast.makeText(context, "Браузер не найден", android.widget.Toast.LENGTH_SHORT).show()
+            return
+        }
+        1 -> options.first()
+        else -> Intent.createChooser(options.first(), "Открыть в браузере")
+            .putExtra(Intent.EXTRA_INITIAL_INTENTS, options.drop(1).toTypedArray())
     }
     try {
         context.startActivity(intent)
     } catch (_: android.content.ActivityNotFoundException) {
-        openExternalUrl(context, url)
+        android.widget.Toast.makeText(context, "Браузер недоступен", android.widget.Toast.LENGTH_SHORT).show()
     } catch (_: SecurityException) {
-        openExternalUrl(context, url)
+        android.widget.Toast.makeText(context, "Не удалось открыть браузер", android.widget.Toast.LENGTH_SHORT).show()
     }
 }
 
@@ -57,7 +54,7 @@ internal fun openMoviePage(context: Context, url: String) {
 fun ManualMovieSearchScreen(onBack: () -> Unit) {
     val context = LocalContext.current
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        item { DiaryHeading("Ручной поиск", onBack) }
+        item { DiaryHeading("Внешние ресурсы", onBack) }
         items(MoviePlatforms.all) { platform ->
             ElevatedCard(onClick = { openMoviePage(context, platform.url) }) {
                 ListItem(

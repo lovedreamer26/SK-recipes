@@ -104,7 +104,8 @@ fun FinanceTransactionScreen(
                         color = if (state.type == FinanceTransactionType.INCOME.key) FinanceIncome else FinanceExpense
                     )
                     Text(
-                        text = FinancePeriod.dayTitle(state.date),
+                        text = if (state.id == null) "Дата и время фиксируются при сохранении"
+                            else FinancePeriod.transactionTitle(FinancePeriod.startOfDay(state.date), state.createdAt),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -153,7 +154,7 @@ fun FinanceTransactionScreen(
                 }
             }
 
-            OutlinedButton(onClick = { showDate = true }, modifier = Modifier.fillMaxWidth()) {
+            if (state.id != null) OutlinedButton(onClick = { showDate = true }, modifier = Modifier.fillMaxWidth()) {
                 Text("Дата: " + FinancePeriod.dayTitle(state.date))
             }
 
