@@ -35,6 +35,7 @@ enum class MediaViewMode { GRID, LIST }
 /** Режим показа списка покупок: карточки или компактный список. */
 enum class PurchaseViewMode { CARDS, LIST }
 
+@kotlinx.serialization.Serializable
 data class AppSettings(
     val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val recipeViewMode: RecipeViewMode = RecipeViewMode.CARDS,

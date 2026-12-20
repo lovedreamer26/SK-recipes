@@ -35,6 +35,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -45,6 +46,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import com.sk.app.ui.personal.rememberPersonalAuthentication
 import com.sk.app.BuildConfig
 import com.sk.app.data.db.entity.RecipeCategoryEntity
 import com.sk.app.data.settings.RecipeSort
@@ -62,9 +66,10 @@ import java.util.Locale
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(onPersonalStorage: () -> Unit = {}) {
     val viewModel = skViewModel { SettingsViewModel(it) }
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val recoveryFiles by viewModel.recoveryFiles.collectAsStateWithLifecycle()
     val container = appContainer()
     val updateState by container.updates.state.collectAsStateWithLifecycle()
     val openRelease = rememberReleaseOpener()
@@ -77,15 +82,81 @@ fun SettingsScreen() {
     var renameTarget by remember { mutableStateOf<RecipeCategoryEntity?>(null) }
     var showSortDialog by remember { mutableStateOf(false) }
 
+    var backupDialog by remember { mutableStateOf<String?>(null) }
+    var backupPassword by remember { mutableStateOf("") }
+    var keyForTransfer by remember { mutableStateOf<CharArray?>(null) }
+    var awaitingSelection by remember { mutableStateOf(false) }
+    var selectedRecovery by remember { mutableStateOf<String?>(null) }
+    var confirmRecovery by remember { mutableStateOf<String?>(null) }
+    val authenticate = rememberPersonalAuthentication { error ->
+        keyForTransfer?.fill('\u0000'); keyForTransfer = null; awaitingSelection = false; selectedRecovery = null
+        scope.launch { snackbar.showSnackbar(error) }
+    }
     val exportLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/zip")
     ) { uri ->
-        if (uri != null) viewModel.exportBackup(uri)
+        awaitingSelection = false
+        val password = keyForTransfer
+        keyForTransfer = null
+        if (uri != null && password != null) viewModel.exportBackup(uri, password)
+        else password?.fill('\u0000')
     }
     val importLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->
-        if (uri != null) viewModel.importBackup(uri)
+        awaitingSelection = false
+        val password = keyForTransfer
+        keyForTransfer = null
+        if (uri != null && password != null) viewModel.importBackup(uri, password)
+        else password?.fill('\u0000')
+    }
+    val recoveryLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/zip")) { uri ->
+        val name = selectedRecovery; selectedRecovery = null; awaitingSelection = false
+        if (name != null && uri != null) viewModel.exportRecovery(name, uri)
+    }
+    confirmRecovery?.let { name ->
+        AlertDialog(onDismissRequest = { confirmRecovery = null }, title = { Text("Сохранить страховочную копию") },
+            text = { Text("Страховочная копия хранится локально и не зашифрована. Экспортируйте её только в безопасное место.") },
+            confirmButton = { TextButton(onClick = {
+                confirmRecovery = null; selectedRecovery = name; awaitingSelection = true
+                val launch: () -> Unit = { recoveryLauncher.launch(name) }
+                if (container.personal.anyProtected()) authenticate(launch) else launch()
+            }) { Text("Сохранить") } },
+            dismissButton = { TextButton(onClick = { confirmRecovery = null }) { Text("Отмена") } })
+    }
+    DisposableEffect(Unit) { onDispose { keyForTransfer?.fill('\u0000') } }
+    BackHandler(enabled = state.isBusy || awaitingSelection) {}
+    if (backupDialog != null) {
+        val exporting = backupDialog == "export"
+        AlertDialog(
+            onDismissRequest = { backupDialog = null; backupPassword = "" },
+            title = { Text(if (exporting) "Общая резервная копия SK" else "Восстановление SK") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(if (exporting)
+                        "Архив включает личные заметки, игры, работу и вложения. Пароль шифрует только блок личного пространства; остальные данные SK остаются незашифрованными. Без пароля весь архив читается свободно."
+                    else "Импорт заменит данные SK. Старый архив без личного пространства оставит ваши личные записи без изменений. Если личный блок защищён паролем, укажите его.")
+                    OutlinedTextField(
+                        value = backupPassword, onValueChange = { backupPassword = it },
+                        label = { Text("Пароль личного пространства (необязательно)") },
+                        visualTransformation = PasswordVisualTransformation(), singleLine = true
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    keyForTransfer?.fill('\u0000')
+                    keyForTransfer = backupPassword.toCharArray()
+                    backupPassword = ""; backupDialog = null; awaitingSelection = true
+                    val launch: () -> Unit = {
+                        if (exporting) exportLauncher.launch("sk_backup_${System.currentTimeMillis()}.zip")
+                        else importLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*"))
+                    }
+                    if (container.personal.anyProtected()) authenticate(launch) else launch()
+                }) { Text(if (exporting && backupPassword.isEmpty()) "Без шифрования" else "Продолжить") }
+            },
+            dismissButton = { TextButton(onClick = { backupDialog = null; backupPassword = "" }) { Text("Отмена") } }
+        )
     }
 
     Scaffold(
@@ -99,6 +170,12 @@ fun SettingsScreen() {
             contentPadding = androidx.compose.foundation.layout.PaddingValues(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
+            item {
+                SectionCard(title = "Личное пространство") {
+                    Text("Личные записи входят в общую резервную копию SK. Здесь можно сохранить их отдельно.")
+                    OutlinedButton(onClick = onPersonalStorage, modifier = Modifier.fillMaxWidth()) { Text("Хранилище и резервное копирование") }
+                }
+            }
             item {
                 SectionCard(title = "Оформление") {
                     Text("Тема", style = MaterialTheme.typography.labelLarge)
@@ -265,24 +342,37 @@ fun SettingsScreen() {
                     KeyValue("Списков покупок", state.listCount.toString())
                     KeyValue("Размер базы", formatSize(state.dbSizeBytes))
                     HorizontalDivider()
+                    if (state.isBusy) androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth())
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Button(
-                            onClick = {
-                                exportLauncher.launch("sk_backup_${System.currentTimeMillis()}.zip")
-                            },
+                            enabled = !state.isBusy && !awaitingSelection,
+                            onClick = { backupPassword = ""; backupDialog = "export" },
                             modifier = Modifier.weight(1f)
                         ) { Text("Экспорт") }
                         OutlinedButton(
-                            onClick = { importLauncher.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) },
+                            enabled = !state.isBusy && !awaitingSelection,
+                            onClick = { backupPassword = ""; backupDialog = "import" },
                             modifier = Modifier.weight(1f)
                         ) { Text("Импорт") }
                     }
                     Text(
-                        "Резервная копия включает рецепты, фотографии, продукты, цены, категории, списки покупок, настройки и коллекцию произведений с оценками, комментариями, прогрессом и постерами.",
+                        "Общая копия включает данные SK, заметник, игры, рабочие пространства и вложения. Пароль защищает только личный блок.",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    if (recoveryFiles.isNotEmpty()) {
+                        HorizontalDivider()
+                        Text("Страховочные копии", style = MaterialTheme.typography.titleMedium)
+                        Text("Сохраните нужную копию и выберите её при импорте.", style = MaterialTheme.typography.bodySmall)
+                        recoveryFiles.take(10).forEach { name ->
+                            val time = name.removePrefix("auto_before_restore_").substringBefore('_').substringBefore('.').toLongOrNull()
+                            OutlinedButton(enabled = !state.isBusy && !awaitingSelection, onClick = { confirmRecovery = name }, modifier = Modifier.fillMaxWidth()) {
+                                Text(time?.let { java.text.DateFormat.getDateTimeInstance().format(java.util.Date(it)) } ?: name)
+                            }
+                        }
+                    }
                     OutlinedButton(
+                        enabled = !state.isBusy && !awaitingSelection,
                         onClick = { showClearDialog = true },
                         modifier = Modifier.fillMaxWidth()
                     ) { Text("Очистить данные") }
@@ -395,8 +485,8 @@ fun SettingsScreen() {
     if (showClearDialog) {
         AlertDialog(
             onDismissRequest = { showClearDialog = false },
-            title = { Text("Очистить все данные?") },
-            text = { Text("Рецепты, продукты, списки покупок и настройки будут удалены. Действие необратимо.") },
+            title = { Text("Очистить основные данные SK?") },
+            text = { Text("Рецепты, продукты, списки покупок и настройки будут удалены. Личное пространство сохраняется. Действие необратимо.") },
             confirmButton = {
                 TextButton(onClick = {
                     viewModel.clearData()

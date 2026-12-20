@@ -16,6 +16,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Kitchen
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.SportsEsports
+import androidx.compose.material.icons.filled.Work
+import com.sk.app.ui.nav.Routes
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material.icons.filled.Settings
@@ -58,6 +62,9 @@ object SectionAccents {
     val Finance = Color(0xFF2E9E6B)
     val Leisure = Color(0xFF7A5AF8)
     val Purchases = Color(0xFF00897B)
+    val Notes = Color(0xFF557F8A)
+    val Games = Color(0xFF9669A8)
+    val Work = Color(0xFF8A7650)
 }
 
 /**
@@ -214,5 +221,8 @@ fun defaultSections(
         description = "Фильмы и сериалы, рейтинги IMDb и личные списки просмотра",
         icon = Icons.Filled.Movie,
         accent = SectionAccents.Leisure
-    )
+    ),
+    AppSection(Routes.PERSONAL_NOTES, "Заметник", "Дневник, заметки, задачи, цели и книги", Icons.Filled.EditNote, SectionAccents.Notes),
+    AppSection(Routes.PERSONAL_GAMES, "Игры", "Библиотека и личный игровой архив", Icons.Filled.SportsEsports, SectionAccents.Games),
+    AppSection(Routes.PERSONAL_WORK, "Работа", "Рабочие пространства и материалы", Icons.Filled.Work, SectionAccents.Work)
 )

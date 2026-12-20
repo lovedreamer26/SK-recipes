@@ -2,6 +2,7 @@ package com.sk.app.data.repo
 
 import android.content.Context
 import androidx.room.withTransaction
+import com.sk.app.data.backup.BackupArchiveIo
 import com.sk.app.data.backup.BackupWatchEntry
 import com.sk.app.data.db.entity.MediaDiaryProfile
 import com.sk.app.data.db.entity.WatchHistoryEntry
@@ -50,6 +51,13 @@ import com.sk.app.data.settings.RecipeSort
 import com.sk.app.data.settings.RecipeViewMode
 import com.sk.app.data.settings.ThemeMode
 import com.sk.app.domain.ProductMatcher
+import com.sk.app.personal.PersonalBackup
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -57,7 +65,8 @@ import java.io.File
 import java.io.InputStream
 import java.math.BigDecimal
 import java.util.zip.ZipEntry
-import java.util.zip.ZipInputStream
+import java.util.UUID
+import java.util.zip.ZipFile
 import java.util.zip.ZipOutputStream
 
 /** Результат операции с резервной копией. */
@@ -70,7 +79,8 @@ class BackupRepository(
     private val context: Context,
     private val db: SkDatabase,
     private val photoStorage: com.sk.app.data.PhotoStorage,
-    private val catalogs: CatalogRepository = CatalogRepository(db)
+    private val catalogs: CatalogRepository = CatalogRepository(db),
+    private val personal: PersonalBackup? = null
 ) {
 
     private val json = Json {
@@ -79,8 +89,17 @@ class BackupRepository(
         encodeDefaults = true
     }
 
+    private val transferMutex = Mutex()
+    private val journal = com.sk.app.personal.RestoreJournal(context, db)
+    internal val recoveryPending get() = journal.pending
+
+    internal suspend fun recoverInterruptedImport() = withContext(Dispatchers.IO) {
+        transferMutex.withLock { journal.recover(personal, photoStorage.photoDirectory()) }
+    }
     companion object {
-        const val FORMAT_VERSION = 1
+        const val FORMAT_VERSION = 2
+        const val PERSONAL_NAME = "personal/space.skpersonal"
+        private const val MAX_METADATA = 64L * 1024 * 1024
         const val MANIFEST_NAME = "manifest.json"
         const val PAYLOAD_NAME = "data/payload.json"
         const val PHOTOS_DIR = "photos/"
@@ -520,11 +539,23 @@ class BackupRepository(
     }
 
     /** Запись архива в файл. */
-    suspend fun exportTo(file: File): BackupResult = try {
+    suspend fun exportTo(file: File, personalPassword: CharArray = charArrayOf()): BackupResult = withContext(Dispatchers.IO) {
+        transferMutex.withLock { exportUnlocked(file, personalPassword) }
+    }
+
+    private suspend fun exportUnlocked(file: File, personalPassword: CharArray = charArrayOf()): BackupResult {
+        var nested: File? = null
+        var output: File? = null
+        return try {
+        if (personal != null) {
+            val temp = File.createTempFile("personal-", ".skpersonal", context.cacheDir)
+            nested = temp
+            personal.exportFile(temp, personalPassword)
+        }
         val payload = buildPayload()
         val manifest = BackupManifest(
-            format_version = FORMAT_VERSION,
-            app_version = "1.0.0",
+            format_version = if (nested != null) FORMAT_VERSION else 1,
+            app_version = com.sk.app.BuildConfig.VERSION_NAME,
             schema_version = 1,
             created_at = System.currentTimeMillis(),
             counts = mapOf(
@@ -544,11 +575,14 @@ class BackupRepository(
                 "finance_payment_templates" to payload.finance.templates.size,
                 "finance_budget_plans" to payload.finance.plans.size
             ),
-            files = listOf(MANIFEST_NAME, PAYLOAD_NAME)
+            files = listOf(MANIFEST_NAME, PAYLOAD_NAME) + if (nested != null) listOf(PERSONAL_NAME) else emptyList()
         )
 
-        file.parentFile?.mkdirs()
-        ZipOutputStream(file.outputStream().buffered()).use { zip ->
+        val parent = file.absoluteFile.parentFile ?: error("Не найден каталог назначения")
+        parent.mkdirs()
+        val staged = File.createTempFile("sk-backup-", ".part", parent)
+        output = staged
+        ZipOutputStream(staged.outputStream().buffered()).use { zip ->
             zip.putNextEntry(ZipEntry(MANIFEST_NAME))
             zip.write(json.encodeToString(BackupManifest.serializer(), manifest).toByteArray())
             zip.closeEntry()
@@ -557,147 +591,206 @@ class BackupRepository(
             zip.write(json.encodeToString(BackupPayload.serializer(), payload).toByteArray())
             zip.closeEntry()
 
-            payload.recipes.forEach { recipe ->
-                recipe.photoFile?.let { name ->
-                    val source = File(photoStorage.photoDirectory(), name)
-                    if (source.exists()) {
-                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
-                        source.inputStream().use { it.copyTo(zip) }
-                        zip.closeEntry()
-                    }
+            val photos = payload.recipes.mapNotNull { it.photoFile } +
+                payload.catalogs.mapNotNull { it.coverFile } +
+                payload.mediaTitles.mapNotNull { it.posterFile } +
+                payload.mediaLists.mapNotNull { it.coverFile } +
+                payload.purchaseItems.flatMap { listOfNotNull(it.mainPhotoFile) + it.extraPhotoFiles }
+            photos.distinct().forEach { name ->
+                require(BackupArchiveIo.safePhotoName(name)) { "Некорректное имя фотографии" }
+                val source = File(photoStorage.photoDirectory(), name)
+                if (source.isFile) {
+                    zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
+                    source.inputStream().use { it.copyTo(zip) }
+                    zip.closeEntry()
                 }
             }
-
-            // Обложки каталогов едут вместе с копией, иначе каталог останется без картинки.
-            payload.catalogs.forEach { catalog ->
-                catalog.coverFile?.let { name ->
-                    val source = File(photoStorage.photoDirectory(), name)
-                    if (source.exists()) {
-                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
-                        source.inputStream().use { it.copyTo(zip) }
-                        zip.closeEntry()
-                    }
-                }
-            }
-
-            // Постеры коллекции «Что посмотреть?».
-            payload.mediaTitles.forEach { title ->
-                title.posterFile?.let { name ->
-                    val source = File(photoStorage.photoDirectory(), name)
-                    if (source.exists()) {
-                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
-                        source.inputStream().use { it.copyTo(zip) }
-                        zip.closeEntry()
-                    }
-                }
-            }
-
-            // Фотографии товаров раздела «Покупки».
-            payload.purchaseItems.forEach { item ->
-                val names = listOfNotNull(item.mainPhotoFile) + item.extraPhotoFiles
-                names.distinct().forEach { name ->
-                    val source = File(photoStorage.photoDirectory(), name)
-                    if (source.exists()) {
-                        zip.putNextEntry(ZipEntry(PHOTOS_DIR + name))
-                        source.inputStream().use { it.copyTo(zip) }
-                        zip.closeEntry()
-                    }
-                }
+            nested?.let { source ->
+                zip.putNextEntry(ZipEntry(PERSONAL_NAME))
+                source.inputStream().use { it.copyTo(zip) }
+                zip.closeEntry()
             }
         }
+        require(staged.renameTo(file)) { "Не удалось завершить запись архива" }
         BackupResult.Success("Резервная копия создана: ${file.name}", file)
-    } catch (e: Exception) {
-        BackupResult.Failure("Не удалось создать резервную копию: ${e.message ?: "неизвестная ошибка"}")
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            BackupResult.Failure("Не удалось создать резервную копию: ${e.message ?: "неизвестная ошибка"}")
+        } finally {
+            nested?.delete(); output?.delete(); personalPassword.fill('\u0000')
+        }
     }
 
-    /** Локальная автоматическая копия перед восстановлением. */
-    suspend fun createAutoBackup(): File? = try {
+    /** Local app-private point, not copied to cloud. */
+    suspend fun createAutoBackup(): File? = withContext(Dispatchers.IO) {
+        transferMutex.withLock { createAutoBackupUnlocked() }
+    }
+
+    private suspend fun createAutoBackupUnlocked(): File? {
         val dir = File(context.filesDir, "backups").apply { mkdirs() }
-        val file = File(dir, "auto_before_restore_${System.currentTimeMillis()}.skbackup")
-        val result = exportTo(file)
-        if (result is BackupResult.Success) file else null
-    } catch (_: Exception) {
-        null
+        val file = File(dir, "auto_before_restore_${System.currentTimeMillis()}_${UUID.randomUUID()}.skbackup")
+        return if (exportUnlocked(file) is BackupResult.Success) file else null
+    }
+
+    /** App-private recovery archives, made visible only through the backup UI. */
+    suspend fun recoveryFiles(): List<String> = withContext(Dispatchers.IO) {
+        File(context.filesDir, "backups").listFiles()?.filter { it.isFile && BackupArchiveIo.safeRecoveryName(it.name) }
+            ?.sortedByDescending { it.lastModified() }?.map { it.name }.orEmpty()
+    }
+
+    suspend fun exportRecoveryToUri(name: String, uri: android.net.Uri): BackupResult = withContext(Dispatchers.IO) {
+        transferMutex.withLock {
+            try {
+                require(BackupArchiveIo.safeRecoveryName(name)) { "Некорректное имя копии" }
+                val source = File(context.filesDir, "backups/$name")
+                require(source.isFile) { "Страховочная копия не найдена" }
+                context.contentResolver.openOutputStream(uri, "w")?.use { out -> source.inputStream().use { it.copyTo(out) } }
+                    ?: error("Не удалось открыть выбранный файл")
+                BackupResult.Success("Страховочная копия сохранена.")
+            } catch (e: CancellationException) { throw e }
+            catch (e: Exception) { BackupResult.Failure("Не удалось экспортировать копию: ${e.message}") }
+        }
     }
 
     // ------------------------------------------------------------------ импорт
 
     /** Чтение и проверка архива без изменения данных. */
-    suspend fun inspect(file: File): BackupResult {
-        val parsed = readArchive(file)
-        return when (parsed) {
-            is ArchiveRead.Failure -> BackupResult.Failure(parsed.message)
-            is ArchiveRead.Ok -> BackupResult.Success(
-                "Архив корректен: рецептов ${parsed.payload.recipes.size}, продуктов ${parsed.payload.products.size}, " +
-                    "каталогов ${parsed.payload.catalogs.size}, списков ${parsed.payload.shoppingLists.size}, " +
-                    "произведений ${parsed.payload.mediaTitles.size}, товаров ${parsed.payload.purchaseItems.size}"
-            )
-        }
+    suspend fun inspect(file: File, personalPassword: CharArray = charArrayOf()): BackupResult = withContext(Dispatchers.IO) {
+        var nested: File? = null
+        try {
+            val parsed = readArchive(file)
+            if (parsed is ArchiveRead.Failure) return@withContext BackupResult.Failure(parsed.message)
+            val ok = parsed as ArchiveRead.Ok
+            if (ok.hasPersonal) {
+                val handler = requireNotNull(personal) { "Личное пространство недоступно" }
+                val temp = File.createTempFile("personal-inspect-", ".skpersonal", context.cacheDir)
+                nested = temp
+                ZipFile(file).use { zip -> temp.outputStream().use { BackupArchiveIo.copyChecked(zip, zip.getEntry(PERSONAL_NAME), it) } }
+                handler.validateFile(temp, personalPassword)
+            }
+            // Validate legacy photo entries without loading them all into memory.
+            ZipFile(file).use { zip ->
+                ok.photos.forEach { name ->
+                    BackupArchiveIo.copyChecked(zip, zip.getEntry(PHOTOS_DIR + name), object : java.io.OutputStream() {
+                        override fun write(b: Int) = Unit
+                        override fun write(b: ByteArray, off: Int, len: Int) = Unit
+                    })
+                }
+            }
+            BackupResult.Success("Архив корректен: рецептов ${ok.payload.recipes.size}, продуктов ${ok.payload.products.size}, " +
+                "каталогов ${ok.payload.catalogs.size}, списков ${ok.payload.shoppingLists.size}, " +
+                "произведений ${ok.payload.mediaTitles.size}, товаров ${ok.payload.purchaseItems.size}" +
+                if (ok.hasPersonal) ", личное пространство включено" else ", личное пространство не затрагивается")
+        } catch (e: CancellationException) { throw e }
+        catch (e: Exception) { BackupResult.Failure("Не удалось проверить архив: ${e.message}") }
+        finally { nested?.delete(); personalPassword.fill('\u0000') }
     }
 
     private sealed interface ArchiveRead {
-        data class Ok(val payload: BackupPayload, val photos: Map<String, ByteArray>) : ArchiveRead
+        data class Ok(val payload: BackupPayload, val photos: Set<String>, val hasPersonal: Boolean) : ArchiveRead
         data class Failure(val message: String) : ArchiveRead
     }
 
     private fun readArchive(file: File): ArchiveRead {
-        if (!file.exists()) return ArchiveRead.Failure("Файл резервной копии не найден.")
+        if (!file.isFile) return ArchiveRead.Failure("Файл резервной копии не найден.")
         return try {
-            val entries = mutableMapOf<String, ByteArray>()
-            ZipInputStream(file.inputStream().buffered()).use { zip ->
-                var entry: ZipEntry? = zip.nextEntry
-                while (entry != null) {
-                    if (!entry.isDirectory) {
-                        entries[entry.name] = zip.readBytes()
-                    }
-                    zip.closeEntry()
-                    entry = zip.nextEntry
+            ZipFile(file).use { zip ->
+                val names = BackupArchiveIo.names(zip)
+                fun metadata(name: String): String {
+                    val bytes = java.io.ByteArrayOutputStream()
+                    BackupArchiveIo.copyChecked(zip, zip.getEntry(name), bytes, MAX_METADATA)
+                    return bytes.toString(Charsets.UTF_8.name())
                 }
+                val manifest = json.decodeFromString<BackupManifest>(metadata(MANIFEST_NAME))
+                require(manifest.format_version in 1..FORMAT_VERSION) { "Формат архива не поддерживается" }
+                require(manifest.files.all { it in names }) { "В архиве отсутствуют обязательные файлы" }
+                val hasPersonal = PERSONAL_NAME in names
+                require(!hasPersonal || (manifest.format_version >= 2 && PERSONAL_NAME in manifest.files)) { "Некорректный манифест личного пространства" }
+                require(manifest.format_version != 2 || hasPersonal) { "В архиве отсутствует личное пространство" }
+                val photos = names.filter { it.startsWith(PHOTOS_DIR) }.map { it.removePrefix(PHOTOS_DIR) }.toSet()
+                require(photos.all(BackupArchiveIo::safePhotoName)) { "Некорректное имя фотографии в архиве" }
+                val payload = json.decodeFromString<BackupPayload>(metadata(PAYLOAD_NAME))
+                ArchiveRead.Ok(payload, photos, hasPersonal)
             }
-
-            val manifestBytes = entries[MANIFEST_NAME]
-                ?: return ArchiveRead.Failure("В архиве отсутствует манифест ($MANIFEST_NAME).")
-            val manifest = runCatching {
-                json.decodeFromString(BackupManifest.serializer(), manifestBytes.toString(Charsets.UTF_8))
-            }.getOrElse { return ArchiveRead.Failure("Манифест повреждён: ${it.message}") }
-
-            if (manifest.format_version > FORMAT_VERSION) {
-                return ArchiveRead.Failure("Формат архива новее приложения (${manifest.format_version} > $FORMAT_VERSION).")
-            }
-
-            val payloadBytes = entries[PAYLOAD_NAME]
-                ?: return ArchiveRead.Failure("В архиве отсутствует файл данных ($PAYLOAD_NAME).")
-            val payload = runCatching {
-                json.decodeFromString(BackupPayload.serializer(), payloadBytes.toString(Charsets.UTF_8))
-            }.getOrElse { return ArchiveRead.Failure("Данные архива повреждены: ${it.message}") }
-
-            val missing = manifest.files.filter { !entries.containsKey(it) }
-            if (missing.isNotEmpty()) {
-                return ArchiveRead.Failure("В архиве отсутствуют файлы: ${missing.joinToString(", ")}.")
-            }
-
-            // Фотографии хранятся по имени файла — без префикса каталога.
-            val photos = entries
-                .filterKeys { it.startsWith(PHOTOS_DIR) }
-                .mapKeys { (key, _) -> key.removePrefix(PHOTOS_DIR) }
-            ArchiveRead.Ok(payload, photos)
         } catch (e: Exception) {
             ArchiveRead.Failure("Не удалось прочитать архив: ${e.message ?: "повреждённый файл"}")
         }
     }
 
     /**
-     * Восстановление данных из архива.
-     * Сначала создаётся локальная копия текущего состояния, затем данные заменяются транзакционно.
+     * Old archives never touch Personal Space. New archives validate and stage all content first.
+     * The two Room databases remain isolated; a normal main-store failure compensates personal rows.
      */
-    suspend fun importFrom(file: File): BackupResult {
-        val parsed = readArchive(file)
-        if (parsed is ArchiveRead.Failure) return BackupResult.Failure(parsed.message)
-        val ok = parsed as ArchiveRead.Ok
+    suspend fun importFrom(file: File, personalPassword: CharArray = charArrayOf()): BackupResult = withContext(Dispatchers.IO) {
+        transferMutex.withLock { importUnlocked(file, personalPassword) }
+    }
 
-        createAutoBackup()
+    private suspend fun importUnlocked(file: File, personalPassword: CharArray): BackupResult {
+        var nested: File? = null
+        var recovery: File? = null
+        val newPhotos = mutableMapOf<String, File>()
+        var committed = false
+        try {
+            val parsed = readArchive(file)
+            if (parsed is ArchiveRead.Failure) return BackupResult.Failure(parsed.message)
+            val ok = parsed as ArchiveRead.Ok
+            if (ok.hasPersonal) {
+                requireNotNull(personal) { "Личное пространство недоступно в этой сборке" }
+                val temp = File.createTempFile("personal-import-", ".skpersonal", context.cacheDir)
+                nested = temp
+                ZipFile(file).use { zip -> temp.outputStream().use { BackupArchiveIo.copyChecked(zip, zip.getEntry(PERSONAL_NAME), it) } }
+            }
+            // Copy new photos to independent paths. Old rows/files remain intact if the transaction fails.
+            ZipFile(file).use { zip ->
+                for (name in ok.photos) {
+                    val target = File(photoStorage.photoDirectory(), "restore_${UUID.randomUUID()}_" + name.takeLast(170))
+                    newPhotos[name] = target
+                    target.outputStream().use { BackupArchiveIo.copyChecked(zip, zip.getEntry(PHOTOS_DIR + name), it) }
+                }
+            }
+            recovery = createAutoBackupUnlocked() ?: error("Не удалось создать страховочную копию. Восстановление отменено")
+            val previousSettings = com.sk.app.data.settings.SettingsRepository(context).snapshot()
+            var token: String? = null
+            withContext(NonCancellable) {
+                try {
+                    val restoreMain: suspend () -> Unit = {
+                        restoreMainRows(ok, newPhotos, requireNotNull(token))
+                        committed = true
+                    }
+                    val personalFile = nested
+                    if (personalFile != null) {
+                        requireNotNull(personal).withRestoredFile(personalFile, personalPassword,
+                            prepare = { previous, added ->
+                                token = journal.prepare(previousSettings, previous, added, newPhotos.values.toList())
+                            }) { restoreMain() }
+                    } else {
+                        token = journal.prepare(previousSettings, null, emptyList(), newPhotos.values.toList())
+                        restoreMain()
+                    }
+                    journal.finish()
+                } catch (e: Exception) {
+                    if (token != null && journal.pending) {
+                        runCatching { journal.recover(personal, photoStorage.photoDirectory()) }
+                            .onFailure { e.addSuppressed(it) }
+                    }
+                    if (!committed || journal.pending) throw e
+                }
+            }
+            return BackupResult.Success(if (ok.hasPersonal) "Резервная копия SK и личное пространство восстановлены."
+                else "Резервная копия восстановлена. Личное пространство не изменено.")
+        } catch (e: CancellationException) { throw e }
+        catch (e: Exception) {
+            return BackupResult.Failure("Не удалось восстановить данные: ${e.message ?: "неизвестная ошибка"}." +
+                (recovery?.let { " Страховочная копия: ${it.name}." } ?: ""))
+        } finally {
+            if (!committed) newPhotos.values.forEach { it.delete() }
+            nested?.delete(); personalPassword.fill('\u0000')
+        }
+    }
 
-        return try {
+    private suspend fun restoreMainRows(ok: ArchiveRead.Ok, photos: Map<String, File>, token: String) {
+        fun restoredPhoto(name: String): String? = photos[name]?.absolutePath
             db.withTransaction {
                 val recipeDao = db.recipeDao()
                 val productDao = db.productDao()
@@ -747,7 +840,7 @@ class BackupRepository(
                             name = catalog.name,
                             description = catalog.description,
                             coverPath = catalog.coverFile?.let { name ->
-                                photoStorage.restorePhoto(name, ok.photos[name])
+                                restoredPhoto(name)
                             },
                             type = catalog.type,
                             createdAt = catalog.createdAt,
@@ -796,7 +889,7 @@ class BackupRepository(
                             description = recipe.description,
                             categoryId = recipe.categoryName?.let { recipeCategoryIds[it] },
                             photoPath = recipe.photoFile?.let { name ->
-                                photoStorage.restorePhoto(name, ok.photos[name])
+                                restoredPhoto(name)
                             },
                             tags = recipe.tags,
                             difficulty = recipe.difficulty,
@@ -944,7 +1037,7 @@ class BackupRepository(
                             currentEpisode = title.currentEpisode,
                             totalEpisodes = title.totalEpisodes,
                             posterPath = title.posterFile?.let { name ->
-                                photoStorage.restorePhoto(name, ok.photos[name])
+                                restoredPhoto(name)
                             },
                             isFavorite = title.isFavorite,
                             addedAt = title.addedAt,
@@ -1012,7 +1105,7 @@ class BackupRepository(
                             name = list.name,
                             description = list.description,
                             coverPath = list.coverFile?.let { name ->
-                                photoStorage.restorePhoto(name, ok.photos[name])
+                                restoredPhoto(name)
                             },
                             createdAt = list.createdAt,
                             updatedAt = list.updatedAt,
@@ -1128,10 +1221,10 @@ class BackupRepository(
                             discountAmount = item.discountPrice?.toBigDecimalOrNull(),
                             cardAmount = item.cardPrice?.toBigDecimalOrNull(),
                             mainPhotoPath = item.mainPhotoFile?.let { name ->
-                                photoStorage.restorePhoto(name, ok.photos[name])
+                                restoredPhoto(name)
                             },
                             extraPhotoPaths = item.extraPhotoFiles.mapNotNull { name ->
-                                photoStorage.restorePhoto(name, ok.photos[name])
+                                restoredPhoto(name)
                             },
                             description = item.description,
                             characteristics = item.characteristics,
@@ -1267,14 +1360,10 @@ class BackupRepository(
                 // Раздел «Финансы»: кошелёк, журнал операций, справочники,
                 // обязательные платежи и планы бюджета.
                 com.sk.app.data.repo.FinanceTransfer(db).restore(ok.payload.finance)
+                // Include catalogue invariants in the same main Room transaction.
+                catalogs.bootstrapCatalogs()
+                journal.markCommitted(token)
             }
-            // Инварианты каталогов: системные каталоги на месте,
-            // рецепт без каталога не остаётся, «избранное» согласовано с флагом.
-            catalogs.bootstrapCatalogs()
-            BackupResult.Success("Резервная копия восстановлена.")
-        } catch (e: Exception) {
-            BackupResult.Failure("Не удалось восстановить данные: ${e.message ?: "неизвестная ошибка"}. Текущие данные не изменены.")
-        }
     }
 
     /** Размер базы данных в байтах. */
@@ -1285,37 +1374,34 @@ class BackupRepository(
     }
 
     /** Экспорт в файл, выбранный пользователем через системный диалог (Storage Access Framework). */
-    suspend fun exportToUri(uri: android.net.Uri): BackupResult {
-        return try {
-            val temp = File(context.cacheDir, "export_${System.currentTimeMillis()}.skbackup")
-            val result = exportTo(temp)
+    suspend fun exportToUri(uri: android.net.Uri, personalPassword: CharArray = charArrayOf()): BackupResult = withContext(Dispatchers.IO) {
+        val temp = File.createTempFile("export-", ".skbackup", context.cacheDir)
+        try {
+            val result = exportTo(temp, personalPassword)
             if (result is BackupResult.Success) {
-                val stream = context.contentResolver.openOutputStream(uri)
-                if (stream == null) {
-                    return BackupResult.Failure("Не удалось открыть выбранный файл для записи.")
-                }
-                stream.use { output -> temp.inputStream().use { it.copyTo(output) } }
-            }
-            result
-        } catch (e: Exception) {
-            BackupResult.Failure("Не удалось сохранить резервную копию: ${e.message ?: "ошибка записи"}")
-        }
+                val stream = context.contentResolver.openOutputStream(uri, "w")
+                    ?: return@withContext BackupResult.Failure("Не удалось открыть выбранный файл для записи.")
+                stream.use { out -> temp.inputStream().use { it.copyTo(out) } }
+                BackupResult.Success("Резервная копия сохранена.")
+            } else result
+        } catch (e: CancellationException) { throw e }
+        catch (e: Exception) { BackupResult.Failure("Не удалось сохранить резервную копию: ${e.message ?: "ошибка записи"}") }
+        finally { temp.delete(); personalPassword.fill('\u0000') }
     }
 
-    /** Импорт из файла, выбранного пользователем через системный диалог. */
-    suspend fun importFromUri(uri: android.net.Uri): BackupResult {
-        return try {
-            val temp = File(context.cacheDir, "import_${System.currentTimeMillis()}.skbackup")
+    /** Импорт из файла, выбранного через Storage Access Framework. */
+    suspend fun importFromUri(uri: android.net.Uri, personalPassword: CharArray = charArrayOf()): BackupResult = withContext(Dispatchers.IO) {
+        val temp = File.createTempFile("import-", ".skbackup", context.cacheDir)
+        try {
             val stream = context.contentResolver.openInputStream(uri)
-            if (stream == null) {
-                return BackupResult.Failure("Не удалось прочитать выбранный файл.")
-            }
+                ?: return@withContext BackupResult.Failure("Не удалось прочитать выбранный файл.")
             stream.use { input -> temp.outputStream().use { output -> input.copyTo(output) } }
-            importFrom(temp)
-        } catch (e: Exception) {
-            BackupResult.Failure("Не удалось прочитать резервную копию: ${e.message ?: "ошибка чтения"}")
-        }
+            importFrom(temp, personalPassword)
+        } catch (e: CancellationException) { throw e }
+        catch (e: Exception) { BackupResult.Failure("Не удалось прочитать резервную копию: ${e.message ?: "ошибка чтения"}") }
+        finally { temp.delete(); personalPassword.fill('\u0000') }
     }
+
 }
 
 private fun String.toBigDecimalOrNull(): BigDecimal? = runCatching { BigDecimal(this) }.getOrNull()

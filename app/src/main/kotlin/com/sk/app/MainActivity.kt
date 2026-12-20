@@ -106,6 +106,16 @@ import kotlinx.coroutines.flow.collect
 
 class MainActivity : ComponentActivity() {
 
+    override fun onStop() {
+        com.sk.app.ui.personal.PersonalActivityClock.background()
+        super.onStop()
+    }
+
+    override fun onUserInteraction() {
+        super.onUserInteraction()
+        com.sk.app.ui.personal.PersonalActivityClock.touch()
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val container = (application as SkApplication).container
@@ -115,7 +125,12 @@ class MainActivity : ComponentActivity() {
                 initialValue = com.sk.app.data.settings.AppSettings()
             )
             SkTheme(themeMode = settings.themeMode) {
-                SkApp()
+                val recovery by (application as SkApplication).recoveryState.collectAsStateWithLifecycle()
+                val message = recovery
+                if (message == null) SkApp()
+                else androidx.compose.material3.Surface {
+                    androidx.compose.material3.Text(message)
+                }
             }
         }
     }
@@ -252,6 +267,17 @@ fun SkApp() {
                     onOpenSettings = { navController.navigate(Routes.KITCHEN_SETTINGS) }
                 )
             }
+
+            composable(Routes.PERSONAL_NOTES) {
+                com.sk.app.ui.personal.PersonalScreen(com.sk.app.personal.PersonalSection.NOTES, onBack = { navController.popBackStack() }, onStorage = { navController.navigate(Routes.PERSONAL_STORAGE) })
+            }
+            composable(Routes.PERSONAL_GAMES) {
+                com.sk.app.ui.personal.PersonalScreen(com.sk.app.personal.PersonalSection.GAMES, onBack = { navController.popBackStack() }, onStorage = { navController.navigate(Routes.PERSONAL_STORAGE) })
+            }
+            composable(Routes.PERSONAL_WORK) {
+                com.sk.app.ui.personal.PersonalScreen(com.sk.app.personal.PersonalSection.WORK, onBack = { navController.popBackStack() }, onStorage = { navController.navigate(Routes.PERSONAL_STORAGE) })
+            }
+            composable(Routes.PERSONAL_STORAGE) { com.sk.app.ui.personal.PersonalStorageScreen(onBack = { navController.popBackStack() }) }
 
             // --------------------------------------------------------- финансы
 
@@ -884,7 +910,7 @@ fun SkApp() {
             }
 
             composable(Routes.KITCHEN_SETTINGS) {
-                SettingsScreen()
+                SettingsScreen(onPersonalStorage = { navController.navigate(Routes.PERSONAL_STORAGE) })
             }
 
             composable(

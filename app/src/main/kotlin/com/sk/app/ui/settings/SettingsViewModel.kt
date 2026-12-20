@@ -13,6 +13,7 @@ import com.sk.app.domain.Money
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -38,6 +39,8 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
     private val message = MutableStateFlow<String?>(null)
     private val error = MutableStateFlow<String?>(null)
     private val busy = MutableStateFlow(false)
+    private val _recoveryFiles = MutableStateFlow<List<String>>(emptyList())
+    val recoveryFiles = _recoveryFiles.asStateFlow()
 
     val uiState: StateFlow<SettingsUiState> = combine(
         container.settings.settings,
@@ -63,6 +66,7 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     init {
         refreshStats()
+        refreshRecoveryFiles()
     }
 
     fun refreshStats() {
@@ -135,29 +139,46 @@ class SettingsViewModel(private val container: AppContainer) : ViewModel() {
 
     // -------------------------------------------------------- резервные копии
 
-    fun exportBackup(uri: android.net.Uri) {
+    fun exportBackup(uri: android.net.Uri, password: CharArray = charArrayOf()) {
+        if (busy.value) { password.fill('\u0000'); return }
+        busy.value = true
         viewModelScope.launch {
-            busy.value = true
-            when (val result = container.backup.exportToUri(uri)) {
-                is BackupResult.Success -> message.value = result.message
-                is BackupResult.Failure -> error.value = result.message
-            }
-            busy.value = false
+            try {
+                when (val result = container.backup.exportToUri(uri, password)) {
+                    is BackupResult.Success -> message.value = result.message
+                    is BackupResult.Failure -> error.value = result.message
+                }
+            } finally { password.fill('\u0000'); busy.value = false }
         }
     }
 
-    fun importBackup(uri: android.net.Uri) {
+    fun importBackup(uri: android.net.Uri, password: CharArray = charArrayOf()) {
+        if (busy.value) { password.fill('\u0000'); return }
+        busy.value = true
         viewModelScope.launch {
-            busy.value = true
-            when (val result = container.backup.importFromUri(uri)) {
-                is BackupResult.Success -> {
-                    message.value = result.message
-                    refreshStats()
+            try {
+                when (val result = container.backup.importFromUri(uri, password)) {
+                    is BackupResult.Success -> { message.value = result.message; refreshStats() }
+                    is BackupResult.Failure -> error.value = result.message
                 }
+            } finally { password.fill('\u0000'); busy.value = false; refreshRecoveryFiles() }
+        }
+    }
 
-                is BackupResult.Failure -> error.value = result.message
-            }
-            busy.value = false
+    fun refreshRecoveryFiles() {
+        viewModelScope.launch { _recoveryFiles.value = container.backup.recoveryFiles() }
+    }
+
+    fun exportRecovery(name: String, uri: android.net.Uri) {
+        if (busy.value) return
+        busy.value = true
+        viewModelScope.launch {
+            try {
+                when (val result = container.backup.exportRecoveryToUri(name, uri)) {
+                    is BackupResult.Success -> message.value = result.message
+                    is BackupResult.Failure -> error.value = result.message
+                }
+            } finally { busy.value = false }
         }
     }
 

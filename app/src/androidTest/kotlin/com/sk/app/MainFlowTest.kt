@@ -81,7 +81,15 @@ class MainFlowTest {
         composeRule.onNodeWithText("Firebase в SK").assertIsDisplayed()
         for (text in listOf("Открыть консоль Firebase", "Как проверить обмен",
             "Актуальные лимиты Firestore", "Как подключить два телефона", "Как сохранить данные")) {
-            composeRule.onNodeWithText(text).performScrollTo().assertIsDisplayed()
+            val item = composeRule.onNodeWithText(text)
+            item.assertExists()
+            val scroll = composeRule.onNode(hasScrollAction() and androidx.compose.ui.test.hasAnyDescendant(hasText(text)))
+            for (attempt in 0..8) {
+                if (runCatching { item.assertIsDisplayed() }.isSuccess) break
+                scroll.performTouchInput { swipeUp() }
+                composeRule.waitForIdle()
+            }
+            item.assertIsDisplayed()
         }
         Espresso.pressBack()
         composeRule.onNodeWithText("Firebase в SK").assertDoesNotExist()

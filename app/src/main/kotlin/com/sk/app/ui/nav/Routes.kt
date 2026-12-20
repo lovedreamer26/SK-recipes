@@ -21,6 +21,10 @@ object Routes {
 
     /** Главный экран: выбор тематического раздела. */
     const val HOME = "home"
+    const val PERSONAL_NOTES = "personal/notes"
+    const val PERSONAL_GAMES = "personal/games"
+    const val PERSONAL_WORK = "personal/work"
+    const val PERSONAL_STORAGE = "personal/storage"
 
     // ------------------------------------------------------------------ кухня
 

@@ -23,6 +23,8 @@ class AppContainer(context: Context) {
 
     val database: SkDatabase = SkDatabase.build(context)
 
+    val personal by lazy { com.sk.app.personal.PersonalRepository(appContext, com.sk.app.personal.PersonalDatabase.build(appContext)) }
+
     val photoStorage = com.sk.app.data.PhotoStorage(context)
 
     val settings = SettingsRepository(context)
@@ -176,7 +178,9 @@ class AppContainer(context: Context) {
     /** Ссылка, полученная из меню «Поделиться» для раздела «Покупки». */
     val purchaseShareSession = com.sk.app.ui.purchases.PurchaseShareSession()
 
-    val backup = com.sk.app.data.repo.BackupRepository(context, database, photoStorage, catalogs)
+    val backup by lazy { com.sk.app.data.repo.BackupRepository(
+        context, database, photoStorage, catalogs, com.sk.app.personal.PersonalBackup(appContext, personal)
+    ) }
 
     /**
      * Обмен содержимым между пользователями.
@@ -221,12 +225,31 @@ class AppContainer(context: Context) {
 
 class SkApplication : Application() {
 
+    val recoveryState = kotlinx.coroutines.flow.MutableStateFlow<String?>(null)
     lateinit var container: AppContainer
         private set
 
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        if (!container.backup.recoveryPending) {
+            startServices()
+        } else {
+            recoveryState.value = "Завершаем восстановление данных…"
+            CoroutineScope(SupervisorJob() + Dispatchers.Main).launch {
+                try {
+                    container.backup.recoverInterruptedImport()
+                } catch (_: Exception) {
+                    recoveryState.value = "Не удалось завершить восстановление. Освободите место и перезапустите SK. Не удаляйте приложение."
+                    return@launch
+                }
+                startServices()
+                recoveryState.value = null
+            }
+        }
+    }
+
+    private fun startServices() {
         container.sync.start()
         Notifications.createChannel(this)
         // Канал напоминаний об обязательных платежах и ежедневная проверка сроков.
